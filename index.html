@@ -1,718 +1,587 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elikya Énergies — Bornes, Maintenance, Éclairage &amp; Photovoltaïque</title>
-  <style>
-    :root {
-      --bleu-nuit: #0B1F3A;
-      --bleu-royal: #143D7A;
-      --bleu-ciel: #0095DA;
-      --ambre: #F59E0B;
-      --ambre-fonce: #D97706;
-      --vert-energie: #10B981;
-      --fond-clair: #F8FAFC;
-      --blanc: #FFFFFF;
-      --texte: #1E293B;
-      --texte-doux: #475569;
-      --bordure: #E2E8F0;
-      --erreur: #DC2626;
-      --succes: #059669;
-    }
+  <title>Elikya Énergies | Infrastructures Électriques, Solaire & Éclairage Public</title>
+  <meta name="description" content="Elikya Énergies accompagne les entreprises, collectivités et particuliers : bornes de recharge électrique, panneaux solaires, éclairage public et maintenance technique." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--texte);
-      background-color: var(--fond-clair);
-      line-height: 1.6;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* En-tête */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--bordure);
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 74px;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--bleu-nuit);
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .brand img {
-      height: 46px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--texte);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--bleu-royal);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.7rem 1.35rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s, background-color 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-ambre {
-      background: var(--ambre);
-      color: var(--bleu-nuit);
-    }
-
-    .btn-ambre:hover {
-      background: var(--ambre-fonce);
-      color: var(--blanc);
-    }
-
-    .btn-bleu {
-      background: var(--bleu-royal);
-      color: var(--blanc);
-    }
-
-    .btn-bleu:hover {
-      background: var(--bleu-nuit);
-    }
-
-    .btn-contour {
-      background: transparent;
-      color: var(--blanc);
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-    }
-
-    .btn-contour:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--bleu-nuit) 0%, var(--bleu-royal) 60%, #0E5A8A 100%);
-      color: var(--blanc);
-      padding: 4.5rem 0 4rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.18);
-      color: #FCD34D;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-      font-weight: 800;
-    }
-
-    .hero p {
-      font-size: 1.05rem;
-      color: #E2E8F0;
-      margin-bottom: 1.75rem;
-      max-width: 600px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-    }
-
-    .stats-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .stat-item {
-      padding: 0.5rem;
-    }
-
-    .stat-number {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #FBBF24;
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: #CBD5E1;
-      margin-top: 0.25rem;
-    }
-
-    /* Sections */
-    section {
-      padding: 4rem 0;
-    }
-
-    .section-header {
-      max-width: 680px;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-kicker {
-      color: var(--bleu-ciel);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 0.82rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      color: var(--bleu-nuit);
-      margin-bottom: 0.6rem;
-    }
-
-    .section-header p {
-      color: var(--texte-doux);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--blanc);
-      border: 1px solid var(--bordure);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .card h3 {
-      color: var(--bleu-nuit);
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: var(--texte-doux);
-      font-size: 0.95rem;
-    }
-
-    /* Formulaires */
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .field {
-      margin-bottom: 1rem;
-    }
-
-    .field label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--bleu-nuit);
-      margin-bottom: 0.35rem;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 0.7rem 0.85rem;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--texte);
-      background: var(--blanc);
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: 2px solid rgba(20, 61, 122, 0.25);
-      border-color: var(--bleu-royal);
-    }
-
-    .feedback {
-      margin-top: 0.9rem;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .feedback.ok,
-    .ok {
-      color: var(--succes);
-    }
-
-    .feedback.err,
-    .err {
-      color: var(--erreur);
-    }
-
-    /* Pied de page */
-    footer {
-      background: var(--bleu-nuit);
-      color: #CBD5E1;
-      padding: 1.75rem 0;
-      margin-top: 2rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      nav {
-        gap: 0.9rem;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0B1F3A',
+              blue: '#13315C',
+              accent: '#F59E0B',
+              accentHover: '#D97706',
+              light: '#F8FAFC'
+            }
+          }
+        }
       }
     }
-  </style>
+  </script>
 </head>
-<body>
-  <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">
-        <img src="logo-elikya.png" alt="Logo Elikya Énergies" />
-        <span>ELIKYA ÉNERGIES</span>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="logo-elikya.png" alt="Logo Elikya Énergies" class="h-11 w-auto object-contain" onerror="this.style.display='none'" />
+        <div>
+          <span class="block text-lg font-extrabold tracking-tight text-brand-navy leading-none">ELIKYA ÉNERGIES</span>
+          <span class="block text-[11px] font-medium text-slate-500 tracking-wider uppercase mt-0.5">Transition & Infrastructures</span>
+        </div>
       </a>
-      <nav>
-        <a href="#activites">Nos activités</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="#carrieres">Carrières</a>
-        <a href="#devis" class="btn btn-ambre">Demander un devis</a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#activites" class="hover:text-brand-navy transition">Nos activités</a>
+        <a href="#realisations" class="hover:text-brand-navy transition">Réalisations</a>
+        <a href="#carrieres" class="hover:text-brand-navy transition">Offres d'emploi</a>
+        <a href="#devis" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-accent text-brand-navy font-bold hover:bg-brand-accentHover hover:text-white transition shadow-sm">
+          Demander un devis
+        </a>
       </nav>
+
+      <!-- Bouton Menu Mobile -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Déroulant -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-3">
+      <a href="#activites" class="block py-2 text-sm font-semibold text-slate-700">Nos activités</a>
+      <a href="#realisations" class="block py-2 text-sm font-semibold text-slate-700">Réalisations</a>
+      <a href="#carrieres" class="block py-2 text-sm font-semibold text-slate-700">Offres d'emploi</a>
+      <a href="#devis" class="block w-full text-center py-2.5 rounded-lg bg-brand-accent text-brand-navy font-bold text-sm">Demander un devis</a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">Infrastructures Énergétiques &amp; Mobilité Durable</span>
-        <h1>L'énergie fiable et durable au service de vos projets</h1>
-        <p>
-          Elikya Énergies accompagne les entreprises, collectivités et particuliers dans
-          l'installation de bornes de recharge électriques, la maintenance technique,
-          l'éclairage public et les solutions photovoltaïques.
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative bg-brand-navy text-white overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_#1e40af_0%,_transparent_55%)] opacity-40"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-400 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Solutions Énergétiques Durables en France
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
+            L'énergie fiable et durable au service de vos projets
+          </h1>
+          <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Elikya Énergies accompagne les entreprises, collectivités et particuliers dans le déploiement de bornes de recharge électrique, d'installations photovoltaïques, d'éclairage public et de maintenance technique.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#devis" class="px-6 py-3.5 rounded-xl bg-brand-accent text-brand-navy font-bold text-sm hover:bg-brand-accentHover hover:text-white transition shadow-lg shadow-amber-500/20">
+              Obtenir un devis gratuit
+            </a>
+            <a href="#activites" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition">
+              Découvrir nos expertises
+            </a>
+          </div>
+        </div>
+
+        <!-- Encart Chiffres Clés -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 grid grid-cols-2 gap-6">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-3xl font-extrabold text-amber-400">4</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Pôles d'expertise technique</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-3xl font-extrabold text-white">100%</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Conformité normes IRVE & NFC</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-3xl font-extrabold text-white">24/7</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Suivi & maintenance réactive</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-3xl font-extrabold text-amber-400">Clé en main</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Étude, pose & mise en service</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOS 4 ACTIVITÉS ================= -->
+  <section id="activites" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Nos Métiers</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Quatre piliers pour votre transition énergétique</h2>
+        <p class="text-slate-600 mt-3 leading-relaxed">
+          De l'étude technique jusqu'à l'exploitation sur le terrain, nos équipes qualifiées assurent la performance et la sécurité de vos équipements.
         </p>
-        <div class="hero-actions">
-          <a href="#devis" class="btn btn-ambre">Obtenir un devis</a>
-          <a href="#activites" class="btn btn-contour">Découvrir nos pôles</a>
-        </div>
       </div>
 
-      <div class="stats-box">
-        <div class="stat-item">
-          <div class="stat-number" data-target="4">0</div>
-          <div class="stat-label">Pôles d'expertise intégrés</div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <!-- Pilier 1 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+          <div class="w-12 h-12 rounded-xl bg-brand-navy text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Bornes Électriques (IRVE)</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+            Installation de bornes de recharge AC/DC pour parkings d'entreprises, copropriétés, flottes professionnelles et particuliers.
+          </p>
         </div>
-        <div class="stat-item">
-          <div class="stat-number" data-target="100">0</div>
-          <div class="stat-label">Engagement qualité &amp; sécurité (%)</div>
+
+        <!-- Pilier 2 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+          <div class="w-12 h-12 rounded-xl bg-brand-navy text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Panneaux Solaires</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+            Dimensionnement et pose de centrales photovoltaïques en autoconsommation ou revente pour réduire durablement vos coûts énergétiques.
+          </p>
         </div>
-        <div class="stat-item">
-          <div class="stat-number" data-target="24">0</div>
-          <div class="stat-label">Suivi &amp; disponibilité (h/24)</div>
+
+        <!-- Pilier 3 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+          <div class="w-12 h-12 rounded-xl bg-brand-navy text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Éclairage Public</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+            Modernisation LED, candélabres autonomes solaires et mise aux normes des réseaux d'éclairage extérieur et voiries.
+          </p>
         </div>
-        <div class="stat-item">
-          <div class="stat-number" data-target="1">0</div>
-          <div class="stat-label">Interlocuteur dédié de l'étude à la pose</div>
+
+        <!-- Pilier 4 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+          <div class="w-12 h-12 rounded-xl bg-brand-navy text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Maintenance Technique</h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+            Contrats de maintenance préventive, diagnostic électrique, dépannage rapide et supervision de vos infrastructures.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="activites">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Nos métiers</div>
-        <h2>Quatre piliers pour votre transition énergétique</h2>
-        <p>Des équipements performants, installés dans les normes et maintenus dans la durée.</p>
+  <!-- ================= NOS RÉALISATIONS (DYNAMIQUE SUPABASE) ================= -->
+  <section id="realisations" class="py-20 bg-slate-50 border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Projets & Références</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Nos réalisations récentes</h2>
+          <p class="text-slate-600 mt-2">Aperçu de nos chantiers et déploiements techniques sur le terrain.</p>
+        </div>
+
+        <!-- Filtres -->
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-brand-navy text-white transition">Tous</button>
+          <button data-filter="Bornes électriques" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Bornes électriques</button>
+          <button data-filter="Panneaux solaires" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Panneaux solaires</button>
+          <button data-filter="Éclairage public" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Éclairage public</button>
+          <button data-filter="Maintenance" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Maintenance</button>
+        </div>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Bornes de recharge électriques</h3>
-          <p>Étude, fourniture et raccordement de bornes AC et rapides pour parkings d'entreprises, sites commerciaux et flottes.</p>
-        </article>
-        <article class="card">
-          <h3>Maintenance &amp; exploitation</h3>
-          <p>Maintenance préventive et curative, supervision et contrôle périodique de vos équipements électriques et énergétiques.</p>
-        </article>
-        <article class="card">
-          <h3>Éclairage public</h3>
-          <p>Solutions d'éclairage urbain et de voirie haute efficacité énergétique pour sécuriser les espaces publics et privés.</p>
-        </article>
-        <article class="card">
-          <h3>Panneaux solaires &amp; photovoltaïque</h3>
-          <p>Conception et pose d'installations solaires pour l'autoconsommation, la réduction des coûts et l'autonomie énergétique.</p>
-        </article>
+
+      <!-- Grille des réalisations -->
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        <!-- Rempli dynamiquement par JS -->
       </div>
     </div>
   </section>
 
-  <section id="realisations">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Projets &amp; références</div>
-        <h2>Nos réalisations</h2>
-        <p>Projets et déploiements chargés dynamiquement depuis votre base Supabase.</p>
+  <!-- ================= OFFRES D'EMPLOI & CANDIDATURES ================= -->
+  <section id="carrieres" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Rejoignez l'équipe</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Offres d'emploi & candidatures</h2>
+        <p class="text-slate-600 mt-2">Consultez nos postes ouverts ou déposez votre candidature en quelques clics.</p>
       </div>
-      <div id="liste-realisations" class="grid-3">
-        <div class="card"><p>Chargement des réalisations...</p></div>
+
+      <div class="grid lg:grid-cols-12 gap-10 mt-12 items-start">
+        <!-- Liste des offres (7 colonnes) -->
+        <div class="lg:col-span-7 space-y-4" id="jobs-list">
+          <!-- Rempli dynamiquement par JS -->
+        </div>
+
+        <!-- Formulaire de candidature (5 colonnes) -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h3 class="text-xl font-bold text-brand-navy">Postuler chez Elikya Énergies</h3>
+          <p class="text-xs text-slate-500 mt-1">Sélectionnez un poste ou envoyez une candidature spontanée.</p>
+
+          <form id="application-form" class="space-y-4 mt-6">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nom complet *</label>
+              <input type="text" name="nom_complet" required placeholder="Ex. Jean Dupont" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email *</label>
+                <input type="email" name="email" required placeholder="nom@email.fr" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Téléphone *</label>
+                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Poste souhaité *</label>
+              <input type="text" id="poste-input" name="poste_vise" required value="Candidature spontanée" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Expérience & habilitations / Lien CV</label>
+              <textarea name="message" rows="3" placeholder="Précisez vos habilitations électriques (BR, B2V, IRVE...), votre ville et un lien vers votre CV si disponible..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy text-white font-bold text-sm hover:bg-brand-blue transition">
+              Envoyer ma candidature
+            </button>
+
+            <div id="application-feedback" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+          </form>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="carrieres">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Rejoignez l'équipe</div>
-        <h2>Offres d'emploi &amp; candidatures</h2>
-        <p>Consultez nos postes ouverts ou envoyez votre candidature spontanée.</p>
-      </div>
-
-      <div id="liste-offres" class="grid-3" style="margin-bottom: 2rem;">
-        <div class="card"><p>Chargement des offres...</p></div>
-      </div>
-
-      <div class="card">
-        <h3>Déposer une candidature</h3>
-        <form id="form-candidature">
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="cand-poste">Poste visé *</label>
-              <input type="text" id="cand-poste" name="poste_vise" required placeholder="Ex. Technicien bornes / photovoltaïque" />
+  <!-- ================= DEMANDE DE DEVIS / CONTACT ================= -->
+  <section id="devis" class="py-20 bg-brand-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Étude & Chiffrage</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold">Un projet d'installation ou de maintenance ?</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Décrivez-nous votre besoin. Un chargé d'affaires Elikya Énergies vous recontacte rapidement pour une étude technique adaptée à votre site.
+          </p>
+          <div class="space-y-3 pt-2 text-sm text-slate-300">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
+              <span>Intervention en Normandie, Grand Est & partout en France</span>
             </div>
-            <div class="field">
-              <label for="cand-nom">Nom complet *</label>
-              <input type="text" id="cand-nom" name="nom_complet" required placeholder="Votre nom et prénom" />
-            </div>
-            <div class="field">
-              <label for="cand-email">Email *</label>
-              <input type="email" id="cand-email" name="email" required placeholder="exemple@domaine.com" />
-            </div>
-            <div class="field">
-              <label for="cand-tel">Téléphone *</label>
-              <input type="tel" id="cand-tel" name="telephone" required placeholder="+33 ... ou +221 ..." />
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
+              <span>Entreprises, collectivités, syndics & particuliers</span>
             </div>
           </div>
-          <div class="field">
-            <label for="cand-cv">Lien CV / Portfolio (optionnel)</label>
-            <input type="url" id="cand-cv" name="lien_cv" placeholder="https://..." />
-          </div>
-          <div class="field">
-            <label for="cand-msg">Message / Motivation</label>
-            <textarea id="cand-msg" name="message" rows="3" placeholder="Présentez brièvement votre expérience..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-bleu">Envoyer ma candidature</button>
-          <div id="feedback-candidature" class="feedback"></div>
-        </form>
-      </div>
-    </div>
-  </section>
+        </div>
 
-  <section id="devis">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Étude personnalisée</div>
-        <h2>Demande de devis</h2>
-        <p>Décrivez votre besoin pour recevoir une proposition adaptée à votre projet.</p>
-      </div>
+        <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <form id="quote-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nom / Contact *</label>
+                <input type="text" name="nom" required placeholder="Votre nom" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Entreprise / Collectivité</label>
+                <input type="text" name="entreprise" placeholder="Optionnel (si particulier)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
 
-      <div class="card">
-        <form id="form-devis">
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="devis-pole">Pôle concerné *</label>
-              <select id="devis-pole" name="pole" required>
-                <option value="">Sélectionner...</option>
-                <option value="Bornes électriques">Bornes électriques</option>
-                <option value="Maintenance">Maintenance</option>
-                <option value="Éclairage public">Éclairage public</option>
-                <option value="Panneaux solaires">Panneaux solaires</option>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email *</label>
+                <input type="email" name="email" required placeholder="contact@entreprise.fr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Téléphone *</label>
+                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Domaine concerné *</label>
+              <select name="service" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy">
+                <option value="Bornes électriques">Bornes de recharge électrique (IRVE)</option>
+                <option value="Panneaux solaires">Panneaux solaires photovoltaïques</option>
+                <option value="Éclairage public">Éclairage public & extérieur</option>
+                <option value="Maintenance">Maintenance & dépannage technique</option>
               </select>
             </div>
-            <div class="field">
-              <label for="devis-profil">Profil client *</label>
-              <select id="devis-profil" name="profil_client" required>
-                <option value="">Sélectionner...</option>
-                <option value="Entreprise">Entreprise</option>
-                <option value="Collectivité">Collectivité</option>
-                <option value="Particulier">Particulier</option>
-              </select>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Détails de votre besoin *</label>
+              <textarea name="message" rows="3" required placeholder="Lieu du chantier, nombre de bornes ou puissance estimée, délais souhaités..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy"></textarea>
             </div>
-            <div class="field">
-              <label for="devis-nom">Nom du contact *</label>
-              <input type="text" id="devis-nom" name="nom_contact" required placeholder="Votre nom" />
-            </div>
-            <div class="field">
-              <label for="devis-lieu">Localisation</label>
-              <input type="text" id="devis-lieu" name="localisation" placeholder="Ville, région ou pays" />
-            </div>
-            <div class="field">
-              <label for="devis-email">Email *</label>
-              <input type="email" id="devis-email" name="email" required placeholder="contact@entreprise.com" />
-            </div>
-            <div class="field">
-              <label for="devis-tel">Téléphone *</label>
-              <input type="tel" id="devis-tel" name="telephone" required placeholder="+33 ... ou +221 ..." />
-            </div>
-          </div>
-          <div class="field">
-            <label for="devis-details">Détails du besoin</label>
-            <textarea id="devis-details" name="details" rows="4" placeholder="Nombre de bornes, puissance souhaitée, surface, délais..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-ambre">Transmettre ma demande</button>
-          <div id="feedback-devis" class="feedback"></div>
-        </form>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-accent text-brand-navy font-extrabold text-sm hover:bg-brand-accentHover hover:text-white transition">
+              Envoyer ma demande de devis
+            </button>
+
+            <div id="quote-feedback" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+          </form>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>© 2026 Elikya Énergies — Tous droits réservés.</span>
-      <span>Bornes • Maintenance • Éclairage public • Photovoltaïque</span>
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-950 text-slate-400 py-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="logo-elikya.png" alt="Elikya Énergies" class="h-8 w-auto" onerror="this.style.display='none'" />
+        <span class="font-bold text-white">ELIKYA ÉNERGIES FRANCE</span>
+      </div>
+      <p>© <span id="year"></span> Elikya Énergies — Bornes électriques, Solaire, Éclairage public & Maintenance.</p>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- ================= SCRIPT SUPABASE & INTERACTIONS ================= -->
   <script>
-    const SUPABASE_URL = 'https://phfkelhyokqvovswyijf.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xJG8h23wFDYOQCuesXfxBg_aySSHVA4';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    // 1. CONFIGURATION SUPABASE (À remplir après création de la nouvelle BD)
+    const SUPABASE_URL = "";      // Ex: "https://votre-projet.supabase.co"
+    const SUPABASE_ANON_KEY = ""; // Ex: "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
 
-    // Compteurs animés
-    document.querySelectorAll('.stat-number').forEach((el) => {
-      const target = Number(el.dataset.target || 0);
-      let current = 0;
-      const step = Math.max(1, Math.ceil(target / 35));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) {
-          el.textContent = String(target);
-          clearInterval(timer);
-        } else {
-          el.textContent = String(current);
-        }
-      }, 30);
-    });
+    const isSupabaseConfigured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
+    const supabaseClient = isSupabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
-    // Chargement des réalisations depuis Supabase
-    async function chargerRealisations() {
-      const box = document.getElementById('liste-realisations');
-      const { data, error } = await supabaseClient
-        .from('realisations')
-        .select('*')
-        .order('created_at', { ascending: false });
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-      if (error) {
-        box.innerHTML = `<div class="card"><p class="err">Erreur : ${error.message}</p></div>`;
+    // Menu mobile
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+    // Données de secours propres (affichées tant que la BD n'est pas branchée ou est vide)
+    const FALLBACK_PROJECTS = [
+      {
+        titre: "Déploiement de 6 bornes doubles 22 kW",
+        categorie: "Bornes électriques",
+        lieu: "Normandie",
+        description: "Installation complète, raccordement TGBT, gestion dynamique de charge et mise en service pour une flotte d'entreprise."
+      },
+      {
+        titre: "Centrale photovoltaïque en autoconsommation 100 kWc",
+        categorie: "Panneaux solaires",
+        lieu: "Grand Est (Nancy)",
+        description: "Pose sur toiture industrielle avec suivi de production en temps réel et réduction de 45 % de la facture électrique."
+      },
+      {
+        titre: "Rénovation LED & candélabres solaires",
+        categorie: "Éclairage public",
+        lieu: "Zone d'activités",
+        description: "Remplacement de 45 points lumineux énergivores par des luminaires LED haute efficacité avec abaissement nocturne."
+      }
+    ];
+
+    const FALLBACK_JOBS = [
+      {
+        titre: "Technicien Installateur Bornes IRVE & Électricité",
+        type_contrat: "CDI",
+        localisation: "Normandie / Déplacements",
+        description: "Pose et raccordement de bornes de recharge électrique, tirage de câbles, essais et mise en service. Habilitations électriques requises."
+      },
+      {
+        titre: "Technicien de Maintenance Électrique & Solaire",
+        type_contrat: "CDI / CDD",
+        localisation: "Nancy & Grand Est",
+        description: "Maintenance préventive et curative sur installations photovoltaïques, armoires électriques et réseaux d'éclairage extérieur."
+      }
+    ];
+
+    let allProjects = [];
+
+    // Rendu des réalisations
+    function renderProjects(filter = "all") {
+      const grid = document.getElementById("projects-grid");
+      const filtered = filter === "all"
+        ? allProjects
+        : allProjects.filter(p => (p.categorie || "").toLowerCase() === filter.toLowerCase());
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">Aucune réalisation dans cette catégorie pour le moment.</div>`;
         return;
       }
-      if (!data || data.length === 0) {
-        box.innerHTML = `<div class="card"><h3>Aucune réalisation</h3><p>Ajoutez une ligne dans <code>realisations</code> sur Supabase pour l'afficher ici.</p></div>`;
-        return;
-      }
 
-      box.innerHTML = data.map((r) => `
-        <article class="card">
-          <div class="section-kicker">${r.categorie || 'Projet'}</div>
-          <h3>${r.titre}</h3>
-          <p>${r.resume}</p>
-          ${r.lieu ? `<p style="margin-top:0.5rem;font-size:0.85rem;">📍 ${r.lieu}</p>` : ''}
+      grid.innerHTML = filtered.map(proj => `
+        <article class="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">
+                ${proj.categorie || "Infrastructure"}
+              </span>
+              <span class="text-xs font-medium text-slate-400">📍 ${proj.lieu || "France"}</span>
+            </div>
+            <h3 class="text-lg font-bold text-brand-navy">${proj.titre}</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${proj.description || ""}</p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-navy">
+            <span>Installation certifiée</span>
+            <a href="#devis" class="text-amber-600 hover:underline">Un projet similaire ? →</a>
+          </div>
         </article>
-      `).join('');
+      `).join("");
     }
 
-    // Chargement des offres actives depuis Supabase
-    async function chargerOffres() {
-      const box = document.getElementById('liste-offres');
-      const { data, error } = await supabaseClient
-        .from('offres_emploi')
-        .select('*')
-        .eq('active', true)
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        box.innerHTML = `<div class="card"><p class="err">Erreur : ${error.message}</p></div>`;
-        return;
-      }
-      if (!data || data.length === 0) {
-        box.innerHTML = `<div class="card"><h3>Candidatures spontanées</h3><p>Aucune offre publiée pour l'instant ; vous pouvez envoyer une candidature spontanée via le formulaire.</p></div>`;
+    // Rendu des offres d'emploi
+    function renderJobs(jobs) {
+      const list = document.getElementById("jobs-list");
+      if (!jobs.length) {
+        list.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600">Aucune offre publiée actuellement. Vous pouvez déposer une candidature spontanée via le formulaire ci-contre.</div>`;
         return;
       }
 
-      box.innerHTML = data.map((o) => `
-        <article class="card">
-          <h3>${o.titre}</h3>
-          <p><strong>${o.pole}</strong> • ${o.type_contrat} • ${o.localisation}</p>
-          ${o.description ? `<p style="margin-top:0.4rem;">${o.description}</p>` : ''}
-          <button type="button" class="btn btn-ambre btn-postuler" data-poste="${String(o.titre || '').replace(/"/g, '&quot;')}" style="margin-top:0.75rem;padding:0.45rem 0.9rem;font-size:0.85rem;">
-            Postuler
+      list.innerHTML = jobs.map(job => `
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-brand-navy/40 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-brand-navy">${job.titre}</h3>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-brand-navy text-white text-xs font-bold">${job.type_contrat || "CDI"}</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs font-semibold">📍 ${job.localisation || "France"}</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">${job.description || ""}</p>
+          <button type="button" onclick="selectJob('${job.titre.replace(/'/g, "\\'")}')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:text-amber-700">
+            Postuler à cette offre →
           </button>
-        </article>
-      `).join('');
-
-      document.querySelectorAll('.btn-postuler').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const champ = document.getElementById('cand-poste');
-          champ.value = btn.dataset.poste || '';
-          champ.focus();
-        });
-      });
+        </div>
+      `).join("");
     }
 
-    // Envoi de la demande de devis
-    const formDevis = document.getElementById('form-devis');
-    const fbDevis = document.getElementById('feedback-devis');
-    formDevis.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      fbDevis.className = 'feedback';
-      fbDevis.textContent = 'Envoi en cours...';
+    // Pré-remplir le poste dans le formulaire
+    function selectJob(titre) {
+      const input = document.getElementById("poste-input");
+      input.value = titre;
+      input.focus();
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
 
-      const fd = new FormData(formDevis);
-      const reference = `ELK-${Date.now().toString().slice(-6)}`;
-      const payload = {
-        reference,
-        pole: fd.get('pole'),
-        profil_client: fd.get('profil_client'),
-        localisation: fd.get('localisation') || null,
-        nom_contact: fd.get('nom_contact'),
-        email: fd.get('email'),
-        telephone: fd.get('telephone'),
-        details: fd.get('details') || null
-      };
-
-      const { error } = await supabaseClient.from('demandes_devis').insert([payload]);
-      if (error) {
-        fbDevis.className = 'feedback err';
-        fbDevis.textContent = `Erreur : ${error.message}`;
+    // Chargement initial depuis Supabase (avec repli silencieux)
+    async function loadData() {
+      if (!supabaseClient) {
+        allProjects = FALLBACK_PROJECTS;
+        renderProjects();
+        renderJobs(FALLBACK_JOBS);
         return;
       }
 
-      fbDevis.className = 'feedback ok';
-      fbDevis.textContent = `Demande enregistrée ! Référence : ${reference}`;
-      formDevis.reset();
+      try {
+        const { data: realisations, error: errProj } = await supabaseClient
+          .from("realisations")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        allProjects = (!errProj && realisations && realisations.length) ? realisations : FALLBACK_PROJECTS;
+      } catch (e) {
+        console.warn("Repli réalisations :", e);
+        allProjects = FALLBACK_PROJECTS;
+      }
+      renderProjects();
+
+      try {
+        const { data: offres, error: errJobs } = await supabaseClient
+          .from("offres_emploi")
+          .select("*")
+          .eq("active", true)
+          .order("created_at", { ascending: false });
+
+        renderJobs((!errJobs && offres && offres.length) ? offres : FALLBACK_JOBS);
+      } catch (e) {
+        console.warn("Repli offres :", e);
+        renderJobs(FALLBACK_JOBS);
+      }
+    }
+
+    // Gestion des boutons de filtre
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-brand-navy", "text-white");
+          b.classList.add("bg-white", "text-slate-600");
+        });
+        btn.classList.remove("bg-white", "text-slate-600");
+        btn.classList.add("bg-brand-navy", "text-white");
+        renderProjects(btn.dataset.filter);
+      });
     });
 
-    // Envoi de la candidature
-    const formCand = document.getElementById('form-candidature');
-    const fbCand = document.getElementById('feedback-candidature');
-    formCand.addEventListener('submit', async (e) => {
+    // Helper d'affichage des messages de formulaire
+    function showFeedback(el, message, isSuccess) {
+      el.textContent = message;
+      el.classList.remove("hidden", "bg-emerald-50", "text-emerald-700", "bg-red-50", "text-red-700");
+      if (isSuccess) {
+        el.classList.add("bg-emerald-50", "text-emerald-700");
+      } else {
+        el.classList.add("bg-red-50", "text-red-700");
+      }
+    }
+
+    // Envoi formulaire Candidature
+    document.getElementById("application-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      fbCand.className = 'feedback';
-      fbCand.textContent = 'Envoi en cours...';
+      const form = e.target;
+      const feedback = document.getElementById("application-feedback");
+      const payload = Object.fromEntries(new FormData(form).entries());
 
-      const fd = new FormData(formCand);
-      const payload = {
-        poste_vise: fd.get('poste_vise'),
-        nom_complet: fd.get('nom_complet'),
-        email: fd.get('email'),
-        telephone: fd.get('telephone'),
-        lien_cv: fd.get('lien_cv') || null,
-        message: fd.get('message') || null
-      };
-
-      const { error } = await supabaseClient.from('candidatures').insert([payload]);
-      if (error) {
-        fbCand.className = 'feedback err';
-        fbCand.textContent = `Erreur : ${error.message}`;
+      if (!supabaseClient) {
+        showFeedback(feedback, "Mode démo : configurez Supabase pour enregistrer les candidatures en base.", true);
         return;
       }
 
-      fbCand.className = 'feedback ok';
-      fbCand.textContent = 'Candidature enregistrée avec succès !';
-      formCand.reset();
+      const { error } = await supabaseClient.from("candidatures").insert([payload]);
+      if (error) {
+        showFeedback(feedback, "Erreur lors de l'envoi : " + error.message, false);
+      } else {
+        showFeedback(feedback, "Votre candidature a bien été transmise à l'équipe Elikya Énergies.", true);
+        form.reset();
+        document.getElementById("poste-input").value = "Candidature spontanée";
+      }
     });
 
-    chargerRealisations();
-    chargerOffres();
+    // Envoi formulaire Devis
+    document.getElementById("quote-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const feedback = document.getElementById("quote-feedback");
+      const payload = Object.fromEntries(new FormData(form).entries());
+
+      if (!supabaseClient) {
+        showFeedback(feedback, "Mode démo : configurez Supabase pour enregistrer les demandes de devis en base.", true);
+        return;
+      }
+
+      const { error } = await supabaseClient.from("devis").insert([payload]);
+      if (error) {
+        showFeedback(feedback, "Erreur lors de l'envoi : " + error.message, false);
+      } else {
+        showFeedback(feedback, "Votre demande de devis a été enregistrée. Nous vous recontactons sous 24 à 48h.", true);
+        form.reset();
+      }
+    });
+
+    loadData();
   </script>
 </body>
 </html>
