@@ -268,8 +268,8 @@
         <div class="reveal rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
           <div class="relative h-48 overflow-hidden bg-brand-navy">
             <img
-              src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80"
-              alt="Éclairage public et voiries"
+              src="image-ep.jfif"
+              alt="Éclairage public LED et solaire"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
@@ -485,9 +485,8 @@
 
   <!-- ================= SCRIPT SUPABASE & INTERACTIONS ================= -->
   <script>
-    // 1. CONFIGURATION SUPABASE (À remplir après création de la nouvelle BD)
-    const SUPABASE_URL = "https://biylldokfmkrhznnswfc.supabase.co";      // Ex: "https://votre-projet.supabase.co"
-    const SUPABASE_ANON_KEY = "sb_publishable_jCIQt3KuL-OpL3kVh4_SeQ_33_q0LFG"; // Ex: "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+    const SUPABASE_URL = "https://biy1tdokfmkhrznnswfc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_jCIQt3KuL-OpL3kVh4_SeQ_33_q0LFG";
 
     const isSupabaseConfigured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
     const supabaseClient = isSupabaseConfigured
@@ -515,16 +514,17 @@
     const CATEGORY_IMAGES = {
       "Bornes électriques": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80",
       "Panneaux solaires": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80",
-      "Éclairage public": "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80",
+      "Éclairage public": "image-ep.jfif",
       "Maintenance": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80"
     };
 
     function getProjectImage(proj) {
-      if (proj.image_url && proj.image_url.startsWith("http")) return proj.image_url;
+      if (proj.image_url && (proj.image_url.startsWith("http") || proj.image_url.endsWith(".jfif") || proj.image_url.endsWith(".jpg") || proj.image_url.endsWith(".png") || proj.image_url.endsWith(".webp"))) {
+        return proj.image_url;
+      }
       return CATEGORY_IMAGES[proj.categorie] || "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80";
     }
 
-    // Données de secours propres (affichées tant que la BD n'est pas branchée ou est vide)
     const FALLBACK_PROJECTS = [
       {
         titre: "Déploiement de 6 bornes doubles 22 kW",
@@ -549,190 +549,172 @@
     const FALLBACK_JOBS = [
       {
         titre: "Technicien Installateur Bornes IRVE & Électricité",
-        type_contrat: "CDI",
-        localisation: "Normandie / Déplacements",
-        description: "Pose et raccordement de bornes de recharge électrique, tirage de câbles, essais et mise en service. Habilitations électriques requises."
+        lieu: "Normandie / Grand Est",
+        type_contrat: "CDI / Chantier",
+        description: "Pose, câblage, raccordement et mise en service de bornes de recharge électrique et équipements solaires/éclairage."
       },
       {
-        titre: "Technicien de Maintenance Électrique & Solaire",
-        type_contrat: "CDI / CDD",
-        localisation: "Nancy & Grand Est",
-        description: "Maintenance préventive et curative sur installations photovoltaïques, armoires électriques et réseaux d'éclairage extérieur."
+        titre: "Électricien Équipement / Maintenance",
+        lieu: "France",
+        type_contrat: "CDI",
+        description: "Maintenance préventive et curative, contrôle des installations et dépannage technique."
       }
     ];
 
-    let allProjects = [];
+    let allProjects = [...FALLBACK_PROJECTS];
+    let currentFilter = "all";
 
-    // Rendu des réalisations avec photos
-    function renderProjects(filter = "all") {
+    function renderProjects() {
       const grid = document.getElementById("projects-grid");
-      const filtered = filter === "all"
+      const filtered = currentFilter === "all"
         ? allProjects
-        : allProjects.filter(p => (p.categorie || "").toLowerCase() === filter.toLowerCase());
+        : allProjects.filter(p => p.categorie === currentFilter);
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">Aucune réalisation dans cette catégorie pour le moment.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">Aucune réalisation enregistrée dans cette catégorie pour le moment.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(proj => `
-        <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition duration-300 group">
-          <div>
-            <div class="relative h-48 overflow-hidden bg-brand-navy">
-              <img
-                src="${getProjectImage(proj)}"
-                alt="${proj.titre}"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent"></div>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-sm">
-                ${proj.categorie || "Infrastructure"}
-              </span>
-              <span class="absolute bottom-3 left-3 text-xs font-semibold text-white">
-                📍 ${proj.lieu || "France"}
-              </span>
-            </div>
-            <div class="p-6">
-              <h3 class="text-lg font-bold text-brand-navy">${proj.titre}</h3>
+        <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+          <div class="relative h-48 bg-brand-navy overflow-hidden">
+            <img
+              src="${getProjectImage(proj)}"
+              alt="${proj.titre || 'Réalisation Elikya Énergies'}"
+              class="w-full h-full object-cover"
+              onerror="this.src='${CATEGORY_IMAGES[proj.categorie] || CATEGORY_IMAGES['Éclairage public']}'"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">
+              ${proj.categorie || "Projet"}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold text-slate-400">${proj.lieu || "France"}</div>
+              <h3 class="text-lg font-bold text-brand-navy mt-1">${proj.titre}</h3>
               <p class="text-sm text-slate-600 mt-2 leading-relaxed">${proj.description || ""}</p>
             </div>
-          </div>
-          <div class="px-6 pb-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-navy">
-            <span>Installation certifiée</span>
-            <a href="#devis" class="text-amber-600 hover:underline">Un projet similaire ? →</a>
+            <a href="#devis" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-amber-600 hover:text-amber-700">
+              Demander une étude similaire →
+            </a>
           </div>
         </article>
       `).join("");
     }
 
-    // Rendu des offres d'emploi
     function renderJobs(jobs) {
       const list = document.getElementById("jobs-list");
-      if (!jobs.length) {
-        list.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600">Aucune offre publiée actuellement. Vous pouvez déposer une candidature spontanée via le formulaire ci-contre.</div>`;
-        return;
-      }
+      const data = jobs && jobs.length ? jobs : FALLBACK_JOBS;
 
-      list.innerHTML = jobs.map(job => `
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-brand-navy/40 hover:shadow-md transition">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-brand-navy">${job.titre}</h3>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-brand-navy text-white text-xs font-bold">${job.type_contrat || "CDI"}</span>
-              <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs font-semibold">📍 ${job.localisation || "France"}</span>
+      list.innerHTML = data.map(job => `
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-0.5 rounded bg-brand-navy text-white">${job.type_contrat || "Poste"}</span>
+              <span class="text-amber-600">${job.lieu || "France"}</span>
             </div>
+            <h3 class="text-base font-bold text-brand-navy mt-2">${job.titre}</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${job.description || ""}</p>
           </div>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed">${job.description || ""}</p>
-          <button type="button" onclick="selectJob('${job.titre.replace(/'/g, "\\'")}')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:text-amber-700">
-            Postuler à cette offre →
+          <button
+            type="button"
+            data-poste="${(job.titre || '').replace(/"/g, '&quot;')}"
+            class="select-job-btn shrink-0 px-4 py-2 rounded-lg bg-brand-accent text-brand-navy font-bold text-xs hover:bg-brand-accentHover hover:text-white transition"
+          >
+            Postuler
           </button>
         </div>
       `).join("");
+
+      document.querySelectorAll(".select-job-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const posteInput = document.getElementById("poste-input");
+          posteInput.value = btn.getAttribute("data-poste");
+          posteInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          posteInput.focus();
+        });
+      });
     }
 
-    // Pré-remplir le poste dans le formulaire
-    function selectJob(titre) {
-      const input = document.getElementById("poste-input");
-      input.value = titre;
-      input.focus();
-      input.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    // Chargement initial depuis Supabase (avec repli silencieux)
-    async function loadData() {
-      if (!supabaseClient) {
-        allProjects = FALLBACK_PROJECTS;
+    // Filtres projets
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-brand-navy", "text-white", "active");
+          b.classList.add("bg-white", "text-slate-600", "border", "border-slate-200");
+        });
+        btn.classList.remove("bg-white", "text-slate-600", "border", "border-slate-200");
+        btn.classList.add("bg-brand-navy", "text-white", "active");
+        currentFilter = btn.getAttribute("data-filter");
         renderProjects();
-        renderJobs(FALLBACK_JOBS);
-        return;
-      }
+      });
+    });
+
+    async function loadSupabaseData() {
+      renderProjects();
+      renderJobs(FALLBACK_JOBS);
+
+      if (!supabaseClient) return;
 
       try {
-        const { data: realisations, error: errProj } = await supabaseClient
-          .from("realisations")
+        const { data: projets, error: errProj } = await supabaseClient
+          .from("projets")
           .select("*")
-          .order("created_at", { ascending: false });
+          .order("id", { ascending: false });
 
-        allProjects = (!errProj && realisations && realisations.length) ? realisations : FALLBACK_PROJECTS;
+        if (!errProj && projets && projets.length > 0) {
+          allProjects = projets;
+          renderProjects();
+        }
       } catch (e) {
-        console.warn("Repli réalisations :", e);
-        allProjects = FALLBACK_PROJECTS;
+        console.warn("Chargement projets Supabase ignoré :", e.message);
       }
-      renderProjects();
 
       try {
         const { data: offres, error: errJobs } = await supabaseClient
           .from("offres_emploi")
           .select("*")
-          .eq("active", true)
-          .order("created_at", { ascending: false });
+          .order("id", { ascending: false });
 
-        renderJobs((!errJobs && offres && offres.length) ? offres : FALLBACK_JOBS);
+        if (!errJobs && offres && offres.length > 0) {
+          renderJobs(offres);
+        }
       } catch (e) {
-        console.warn("Repli offres :", e);
-        renderJobs(FALLBACK_JOBS);
+        console.warn("Chargement offres Supabase ignoré :", e.message);
       }
     }
 
-    // Gestion des boutons de filtre
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.classList.remove("bg-brand-navy", "text-white");
-          b.classList.add("bg-white", "text-slate-600");
-        });
-        btn.classList.remove("bg-white", "text-slate-600");
-        btn.classList.add("bg-brand-navy", "text-white");
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // Helper d'affichage des messages de formulaire
     function showFeedback(el, message, isSuccess) {
-      el.textContent = message;
-      el.classList.remove("hidden", "bg-emerald-50", "text-emerald-700", "bg-red-50", "text-red-700");
+      el.classList.remove("hidden", "bg-emerald-50", "text-emerald-700", "border", "border-emerald-200", "bg-red-50", "text-red-700", "border-red-200");
       if (isSuccess) {
-        el.classList.add("bg-emerald-50", "text-emerald-700");
+        el.classList.add("bg-emerald-50", "text-emerald-700", "border", "border-emerald-200");
       } else {
-        el.classList.add("bg-red-50", "text-red-700");
+        el.classList.add("bg-red-50", "text-red-700", "border", "border-red-200");
       }
+      el.textContent = message;
     }
 
-    // Envoi formulaire Candidature
-    document.getElementById("application-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const feedback = document.getElementById("application-feedback");
-      const payload = Object.fromEntries(new FormData(form).entries());
-
-      if (!supabaseClient) {
-        showFeedback(feedback, "Mode démo : configurez Supabase pour enregistrer les candidatures en base.", true);
-        return;
-      }
-
-      const { error } = await supabaseClient.from("candidatures").insert([payload]);
-      if (error) {
-        showFeedback(feedback, "Erreur lors de l'envoi : " + error.message, false);
-      } else {
-        showFeedback(feedback, "Votre candidature a bien été transmise à l'équipe Elikya Énergies.", true);
-        form.reset();
-        document.getElementById("poste-input").value = "Candidature spontanée";
-      }
-    });
-
-    // Envoi formulaire Devis
+    // Soumission demande de devis
     document.getElementById("quote-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const form = e.target;
       const feedback = document.getElementById("quote-feedback");
-      const payload = Object.fromEntries(new FormData(form).entries());
+      const payload = {
+        nom: form.nom.value.trim(),
+        entreprise: form.entreprise.value.trim() || null,
+        email: form.email.value.trim(),
+        telephone: form.telephone.value.trim(),
+        service: form.service.value,
+        message: form.message.value.trim()
+      };
 
       if (!supabaseClient) {
-        showFeedback(feedback, "Mode démo : configurez Supabase pour enregistrer les demandes de devis en base.", true);
+        showFeedback(feedback, "Demande préparée. Configurez vos clés Supabase dans le code pour l'enregistrement en base.", true);
+        form.reset();
         return;
       }
 
-      const { error } = await supabaseClient.from("devis").insert([payload]);
+      const { error } = await supabaseClient.from("demandes_devis").insert([payload]);
       if (error) {
         showFeedback(feedback, "Erreur lors de l'envoi : " + error.message, false);
       } else {
@@ -741,7 +723,37 @@
       }
     });
 
-    loadData();
+    // Soumission candidature
+    document.getElementById("application-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const feedback = document.getElementById("application-feedback");
+      const payload = {
+        nom_complet: form.nom_complet.value.trim(),
+        email: form.email.value.trim(),
+        telephone: form.telephone.value.trim(),
+        poste_vise: form.poste_vise.value.trim(),
+        message: form.message.value.trim() || null
+      };
+
+      if (!supabaseClient) {
+        showFeedback(feedback, "Candidature préparée. Configurez vos clés Supabase dans le code pour l'enregistrement en base.", true);
+        form.reset();
+        document.getElementById("poste-input").value = "Candidature spontanée";
+        return;
+      }
+
+      const { error } = await supabaseClient.from("candidatures").insert([payload]);
+      if (error) {
+        showFeedback(feedback, "Erreur lors de l'envoi : " + error.message, false);
+      } else {
+        showFeedback(feedback, "Candidature envoyée avec succès. Merci pour votre intérêt envers Elikya Énergies.", true);
+        form.reset();
+        document.getElementById("poste-input").value = "Candidature spontanée";
+      }
+    });
+
+    loadSupabaseData();
   </script>
 </body>
 </html>
