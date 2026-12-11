@@ -714,7 +714,7 @@
         return;
       }
 
-      const { error } = await supabaseClient.from("demandes_devis").insert([payload]);
+      const { error } = await supabaseClient.from("devis").insert([payload]);
       if (error) {
         showFeedback(feedback, "Erreur lors de l'envoi : " + error.message, false);
       } else {
