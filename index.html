@@ -1,11 +1,559 @@
-ll h-full flex flex-col items-center justify-center gap-1 py-2">
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elikya Énergies | Bornes Électriques, Solaire, Éclairage Public & Maintenance</title>
+  <meta name="description" content="Elikya Énergies accompagne les entreprises, collectivités et particuliers : bornes de recharge électrique, panneaux solaires, éclairage public et maintenance technique." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0B1F3A',
+              blue: '#13315C',
+              accent: '#F59E0B',
+              accentHover: '#D97706',
+              light: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes heroZoom {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .hero-bg-motion {
+      animation: heroZoom 22s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    body.isolated-section {
+      overflow-x: hidden;
+      overflow-y: auto !important;
+      height: auto !important;
+      min-height: 100vh;
+    }
+    body.isolated-section .page-section,
+    body.isolated-section footer {
+      display: none !important;
+    }
+    body.isolated-section .page-section.is-isolated-target {
+      display: block !important;
+      min-height: calc(100vh - 5rem);
+      padding-bottom: 5rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#accueil" id="brand-home-link" class="flex items-center gap-3 shrink-0">
+        <img src="logo-elikya.png" alt="Logo Elikya Énergies" class="h-11 w-auto object-contain" onerror="this.style.display='none'" />
+        <div>
+          <span class="block text-lg font-extrabold tracking-tight text-brand-navy leading-none">ELIKYA ÉNERGIES</span>
+          <span class="block text-[11px] font-medium text-slate-500 tracking-wider uppercase mt-0.5">Transition &amp; Infrastructures</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#accueil" id="nav-home-link" class="hover:text-brand-navy transition">Accueil</a>
+        <a href="#activites" id="nav-activities-link" class="hover:text-brand-navy transition">Nos activités</a>
+        <a href="#realisations" id="nav-projects-link" class="hover:text-brand-navy transition">Réalisations</a>
+        <a href="#carrieres" id="nav-jobs-link" class="hover:text-brand-navy transition">Offres d'emploi</a>
+        <a href="#devis" id="nav-quote-link" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-accent text-brand-navy font-bold hover:bg-brand-accentHover hover:text-white transition shadow-sm">
+          Demander un devis
+        </a>
+      </nav>
+
+      <!-- Bouton 3 traits horizontaux -->
+      <div class="relative">
+        <button
+          id="hamburger-btn"
+          type="button"
+          class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-brand-navy hover:bg-amber-500 hover:text-brand-navy hover:border-amber-500 transition flex items-center justify-center"
+          aria-label="Ouvrir le menu rapide"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div
+          id="hamburger-dropdown"
+          class="hidden absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-slate-200 shadow-2xl py-2 z-50 text-sm"
+        >
+          <button
+            id="menu-btn-accueil"
+            type="button"
+            class="w-full text-left px-4 py-3 font-bold text-brand-navy hover:bg-amber-50 flex items-center justify-between transition"
+          >
+            <span>Accueil</span>
+            <span class="text-amber-500 font-extrabold">←</span>
+          </button>
+
+          <button
+            id="menu-btn-infos"
+            type="button"
+            class="w-full text-left px-4 py-3 font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-between transition"
+          >
+            <span>Informations</span>
+            <span class="text-slate-400 text-xs">i</span>
+          </button>
+
+          <button
+            id="menu-btn-elikya"
+            type="button"
+            class="w-full text-left px-4 py-3 font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-between transition"
+          >
+            <span>Informations sur Elikia</span>
+            <span class="text-slate-400 text-xs">★</span>
+          </button>
+
+          <div class="my-1 border-t border-slate-100"></div>
+
+          <button
+            id="menu-btn-catalogue"
+            type="button"
+            class="w-full text-left px-4 py-3 font-bold text-amber-700 hover:bg-amber-50 flex items-center justify-between transition"
+          >
+            <span>Télécharger catalogue</span>
+            <span class="text-amber-600 text-xs font-extrabold">↓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION (ACCUEIL) ================= -->
+  <section id="accueil" class="page-section relative bg-brand-navy text-white overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=85"
+      alt="Panneaux solaires et infrastructures énergétiques modernes"
+      class="hero-bg-motion absolute inset-0 w-full h-full object-cover opacity-40"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/90 to-brand-navy/65"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-400 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            Solutions Énergétiques Durables en France
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight leading-[1.12]">
+            L'énergie fiable et durable au service de vos projets
+          </h1>
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+            Elikya Énergies accompagne les entreprises, collectivités et particuliers dans le déploiement de <strong class="text-white">bornes de recharge électrique</strong>, de <strong class="text-white">panneaux solaires</strong>, d'<strong class="text-white">éclairage public</strong> et de <strong class="text-white">maintenance technique</strong>.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#devis" class="px-6 py-3.5 rounded-xl bg-brand-accent text-brand-navy font-bold text-sm hover:bg-brand-accentHover hover:text-white transition shadow-lg shadow-amber-500/25">
+              Obtenir un devis gratuit
+            </a>
+            <a href="#activites" id="hero-activities-link" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
+              Découvrir nos expertises
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15">
+            <div>
+              <div class="text-2xl font-extrabold text-amber-400">4 Pôles</div>
+              <div class="text-xs text-slate-300">Expertise terrain</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-white">100%</div>
+              <div class="text-xs text-slate-300">Normes IRVE &amp; NFC</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-amber-400">Clé en main</div>
+              <div class="text-xs text-slate-300">Étude, pose &amp; suivi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-xl h-48 sm:h-56">
+              <img
+                src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80"
+                alt="Voiture électrique branchée à une borne de recharge"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-500 text-brand-navy text-[10px] font-extrabold uppercase">Mobilité</span>
+                <p class="text-sm font-bold text-white mt-1">Bornes Électriques IRVE</p>
+              </div>
+            </div>
+
+            <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-xl h-48 sm:h-56 sm:translate-y-4">
+              <img
+                src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80"
+                alt="Maison équipée de panneaux solaires sur le toit"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-500 text-brand-navy text-[10px] font-extrabold uppercase">Photovoltaïque</span>
+                <p class="text-sm font-bold text-white mt-1">Maisons &amp; Panneaux Solaires</p>
+              </div>
+            </div>
+
+            <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-xl h-48 sm:h-56">
+              <img
+                src="image-ep.jfif"
+                alt="Éclairage public LED et solaire"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-500 text-brand-navy text-[10px] font-extrabold uppercase">Voirie &amp; Urbain</span>
+                <p class="text-sm font-bold text-white mt-1">Éclairage Public</p>
+              </div>
+            </div>
+
+            <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-xl h-48 sm:h-56 sm:translate-y-4">
+              <img
+                src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+                alt="Maintenance technique et ingénierie"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-500 text-brand-navy text-[10px] font-extrabold uppercase">Exploitation</span>
+                <p class="text-sm font-bold text-white mt-1">Maintenance Technique</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOS 4 ACTIVITÉS ================= -->
+  <section id="activites" class="page-section py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-full">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Nos Métiers</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Quatre piliers pour votre transition énergétique</h2>
+          <p class="text-slate-600 mt-3 leading-relaxed">
+            De l'étude technique jusqu'à l'exploitation sur le terrain, nos équipes qualifiées assurent la performance et la sécurité de vos équipements.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+        >
+          ← Retour à l'accueil
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7 mt-12">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-brand-navy">
+            <img
+              src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80"
+              alt="Voiture électrique branchée à une borne de recharge"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">01 • IRVE</span>
+            <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 text-brand-navy shadow-md border border-slate-200">
+              <img src="logo-elikya.png" alt="Elikya Énergies" class="h-4 w-auto object-contain" onerror="this.style.display='none'" />
+              <span class="text-[10px] font-extrabold tracking-tight">ELIKYA</span>
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-brand-navy">Bornes Électriques (IRVE)</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Installation de bornes de recharge AC/DC pour parkings d'entreprises, copropriétés, flottes professionnelles et particuliers.
+              </p>
+            </div>
+            <a href="#devis" class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-amber-600 group-hover:text-amber-700">
+              Étudier un projet IRVE →
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-brand-navy">
+            <img
+              src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80"
+              alt="Maison équipée de panneaux solaires photovoltaïques"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">02 • SOLAIRE</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-brand-navy">Panneaux Solaires</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Pose de panneaux solaires sur toitures de maisons et bâtiments en autoconsommation ou revente pour réduire vos factures.
+              </p>
+            </div>
+            <a href="#devis" class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-amber-600 group-hover:text-amber-700">
+              Étudier un projet solaire →
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-brand-navy">
+            <img
+              src="image-ep.jfif"
+              alt="Éclairage public LED et solaire"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">03 • ÉCLAIRAGE</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-brand-navy">Éclairage Public</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Modernisation LED, candélabres autonomes solaires et mise aux normes des réseaux d'éclairage extérieur et voiries.
+              </p>
+            </div>
+            <a href="#devis" class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-amber-600 group-hover:text-amber-700">
+              Étudier un projet éclairage →
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-brand-navy">
+            <img
+              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80"
+              alt="Intervention et contrôle électrique de maintenance"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">04 • MAINTENANCE</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-brand-navy">Maintenance Technique</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Contrats de maintenance préventive, diagnostic électrique, dépannage rapide et supervision de vos infrastructures.
+              </p>
+            </div>
+            <a href="#devis" class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-amber-600 group-hover:text-amber-700">
+              Demander un contrat →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOS RÉALISATIONS ================= -->
+  <section id="realisations" class="page-section py-20 bg-slate-50 border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Projets &amp; Références</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Nos réalisations récentes</h2>
+          <p class="text-slate-600 mt-2">Aperçu de nos chantiers et déploiements techniques sur le terrain.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            class="back-home-btn hidden shrink-0 px-4 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+          >
+            ← Retour à l'accueil
+          </button>
+
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-brand-navy text-white transition">Tous</button>
+            <button type="button" data-filter="Bornes électriques" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Bornes électriques</button>
+            <button type="button" data-filter="Panneaux solaires" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Panneaux solaires</button>
+            <button type="button" data-filter="Éclairage public" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Éclairage public</button>
+            <button type="button" data-filter="Maintenance" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Maintenance</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7 mt-10"></div>
+    </div>
+  </section>
+
+  <!-- ================= OFFRES D'EMPLOI & CANDIDATURES ================= -->
+  <section id="carrieres" class="page-section py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-full">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Rejoignez l'équipe</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Offres d'emploi &amp; candidatures</h2>
+          <p class="text-slate-600 mt-2">Consultez nos postes ouverts ou déposez votre candidature en quelques clics.</p>
+        </div>
+
+        <button
+          type="button"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+        >
+          ← Retour à l'accueil
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 mt-12 items-start">
+        <div class="lg:col-span-7 space-y-4" id="jobs-list"></div>
+
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h3 class="text-xl font-bold text-brand-navy">Postuler chez Elikya Énergies</h3>
+          <p class="text-xs text-slate-500 mt-1">Sélectionnez un poste ou envoyez une candidature spontanée.</p>
+
+          <form id="application-form" class="space-y-4 mt-6">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nom complet *</label>
+              <input type="text" name="nom_complet" required placeholder="Ex. Jean Dupont" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email *</label>
+                <input type="email" name="email" required placeholder="nom@email.fr" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Téléphone *</label>
+                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Poste souhaité *</label>
+              <input type="text" id="poste-input" name="poste_vise" required value="Candidature spontanée" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Expérience &amp; habilitations / Lien CV</label>
+              <textarea name="message" rows="3" placeholder="Précisez vos habilitations électriques (BR, B2V, IRVE...), votre ville et un lien vers votre CV si disponible..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy text-white font-bold text-sm hover:bg-brand-blue transition">
+              Envoyer ma candidature
+            </button>
+
+            <div id="application-feedback" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEMANDE DE DEVIS / CONTACT ================= -->
+  <section id="devis" class="page-section py-20 bg-brand-navy text-white relative overflow-hidden">
+    <img
+      src="image-ep.jfif"
+      alt="Éclairage public et infrastructures énergétiques"
+      class="absolute inset-0 w-full h-full object-cover opacity-15"
+    />
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Étude &amp; Chiffrage</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold">Un projet d'installation ou de maintenance ?</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Décrivez-nous votre besoin et joignez <strong class="text-white">4 photos de l'espace</strong> où l'installation sera réalisée afin d'accélérer l'étude technique.
+          </p>
+          <div class="space-y-3 pt-2 text-sm text-slate-300">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
+              <span>Intervention en Normandie, Grand Est &amp; partout en France</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
+              <span>Entreprises, collectivités, syndics &amp; particuliers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <form id="quote-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nom / Contact *</label>
+                <input type="text" name="nom" required placeholder="Votre nom" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Entreprise / Collectivité</label>
+                <input type="text" name="entreprise" placeholder="Optionnel (si particulier)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email *</label>
+                <input type="email" name="email" required placeholder="contact@entreprise.fr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Téléphone *</label>
+                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Domaine concerné *</label>
+              <select name="service" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy">
+                <option value="Bornes électriques">Bornes de recharge électrique (IRVE)</option>
+                <option value="Panneaux solaires">Panneaux solaires photovoltaïques</option>
+                <option value="Éclairage public">Éclairage public &amp; extérieur</option>
+                <option value="Maintenance">Maintenance &amp; dépannage technique</option>
+              </select>
+            </div>
+
+            <!-- ================= SECTION 4 PHOTOS DE L'ESPACE D'INSTALLATION ================= -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-brand-navy uppercase">
+                    Photos de l'espace d'installation (4 photos obligatoires) *
+                  </label>
+                  <p class="text-[11px] text-slate-500 mt-0.5">
+                    Ajoutez 4 vues claires de l'emplacement prévu (zone de pose, coffret/tableau, accès et environnement).
+                  </p>
+                </div>
+                <span id="site-photos-counter" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">
+                  0 / 4 photos
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="site-photos-grid">
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
+                  <input type="file" id="site-photo-1" name="photo_espace_1" accept="image/*" required class="sr-only site-photo-input" data-index="0" />
+                  <label for="site-photo-1" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
                     <span class="text-lg font-extrabold text-amber-600">+</span>
                     <span class="text-[11px] font-bold text-slate-700">Photo 1</span>
                     <span class="text-[10px] text-slate-400">Zone de pose</span>
                   </label>
                 </div>
 
-                <!-- Slot 2 -->
                 <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
                   <input type="file" id="site-photo-2" name="photo_espace_2" accept="image/*" required class="sr-only site-photo-input" data-index="1" />
                   <label for="site-photo-2" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
@@ -15,7 +563,6 @@ ll h-full flex flex-col items-center justify-center gap-1 py-2">
                   </label>
                 </div>
 
-                <!-- Slot 3 -->
                 <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
                   <input type="file" id="site-photo-3" name="photo_espace_3" accept="image/*" required class="sr-only site-photo-input" data-index="2" />
                   <label for="site-photo-3" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
@@ -25,7 +572,6 @@ ll h-full flex flex-col items-center justify-center gap-1 py-2">
                   </label>
                 </div>
 
-                <!-- Slot 4 -->
                 <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
                   <input type="file" id="site-photo-4" name="photo_espace_4" accept="image/*" required class="sr-only site-photo-input" data-index="3" />
                   <label for="site-photo-4" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
