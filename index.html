@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elikya Énergies | Bornes Électriques, Solaire, Éclairage Public & Maintenance</title>
   <meta name="description" content="Elikya Énergies accompagne les entreprises, collectivités et particuliers : bornes de recharge électrique, panneaux solaires, éclairage public et maintenance technique." />
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Supabase JS v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -47,6 +47,23 @@
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    @keyframes heroZoom {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+      }
+      100% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-bg-motion {
+      animation: heroZoom 22s ease-in-out infinite;
+      will-change: transform;
     }
   </style>
 </head>
@@ -90,41 +107,42 @@
     </div>
   </header>
 
-  <!-- ================= HERO SECTION AVEC VISUELS ================= -->
+  <!-- ================= HERO SECTION AVEC ARRIÈRE-PLAN DYNAMIQUE ================= -->
   <section class="relative bg-brand-navy text-white overflow-hidden">
-    <!-- Image de fond immersive -->
+    <!-- Arrière-plan photo en mouvement doux -->
     <img
-      src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=80"
-      alt="Panneaux solaires et infrastructures énergétiques"
-      class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity"
+      src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=85"
+      alt="Panneaux solaires et infrastructures énergétiques modernes"
+      class="hero-bg-motion absolute inset-0 w-full h-full object-cover opacity-40"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/95 to-brand-navy/80"></div>
+    <!-- Dégradé bleu nuit pour garantir la netteté du texte -->
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/90 to-brand-navy/65"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <!-- Colonne Texte -->
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-400 text-xs font-semibold tracking-wide uppercase">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
             Solutions Énergétiques Durables en France
           </div>
           <h1 class="text-4xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight leading-[1.12]">
             L'énergie fiable et durable au service de vos projets
           </h1>
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
             Elikya Énergies accompagne les entreprises, collectivités et particuliers dans le déploiement de <strong class="text-white">bornes de recharge électrique</strong>, de <strong class="text-white">panneaux solaires</strong>, d'<strong class="text-white">éclairage public</strong> et de <strong class="text-white">maintenance technique</strong>.
           </p>
           <div class="flex flex-wrap gap-4 pt-2">
-            <a href="#devis" class="px-6 py-3.5 rounded-xl bg-brand-accent text-brand-navy font-bold text-sm hover:bg-brand-accentHover hover:text-white transition shadow-lg shadow-amber-500/20">
+            <a href="#devis" class="px-6 py-3.5 rounded-xl bg-brand-accent text-brand-navy font-bold text-sm hover:bg-brand-accentHover hover:text-white transition shadow-lg shadow-amber-500/25">
               Obtenir un devis gratuit
             </a>
-            <a href="#activites" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition">
+            <a href="#activites" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
               Découvrir nos expertises
             </a>
           </div>
 
           <!-- Bandeau chiffres rapides -->
-          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15">
             <div>
               <div class="text-2xl font-extrabold text-amber-400">4 Pôles</div>
               <div class="text-xs text-slate-300">Expertise terrain</div>
@@ -174,8 +192,8 @@
             <!-- Carte Visuelle 3 : Éclairage public -->
             <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-xl h-48 sm:h-56">
               <img
-                src="image-ep.jfif"
-                alt="Éclairage public LED et solaire"
+                src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80"
+                alt="Éclairage public et réseau urbain"
                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent"></div>
@@ -268,8 +286,8 @@
         <div class="reveal rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
           <div class="relative h-48 overflow-hidden bg-brand-navy">
             <img
-              src="image-ep.jfif"
-              alt="Éclairage public LED et solaire"
+              src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80"
+              alt="Éclairage public LED et réseau urbain"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
@@ -402,6 +420,11 @@
 
   <!-- ================= DEMANDE DE DEVIS / CONTACT ================= -->
   <section id="devis" class="py-20 bg-brand-navy text-white relative overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1497435334741-7556065a0b3a?auto=format&fit=crop&w=1920&q=80"
+      alt="Infrastructure solaire et énergie"
+      class="absolute inset-0 w-full h-full object-cover opacity-15"
+    />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-5 space-y-5">
@@ -514,7 +537,7 @@
     const CATEGORY_IMAGES = {
       "Bornes électriques": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80",
       "Panneaux solaires": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80",
-      "Éclairage public": "image-ep.jfif",
+      "Éclairage public": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80",
       "Maintenance": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80"
     };
 
@@ -576,12 +599,12 @@
       }
 
       grid.innerHTML = filtered.map(proj => `
-        <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+        <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col group">
           <div class="relative h-48 bg-brand-navy overflow-hidden">
             <img
               src="${getProjectImage(proj)}"
               alt="${proj.titre || 'Réalisation Elikya Énergies'}"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               onerror="this.src='${CATEGORY_IMAGES[proj.categorie] || CATEGORY_IMAGES['Éclairage public']}'"
             />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">
@@ -607,7 +630,7 @@
       const data = jobs && jobs.length ? jobs : FALLBACK_JOBS;
 
       list.innerHTML = data.map(job => `
-        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-amber-400 transition">
           <div>
             <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
               <span class="px-2.5 py-0.5 rounded bg-brand-navy text-white">${job.type_contrat || "Poste"}</span>
@@ -657,17 +680,17 @@
       if (!supabaseClient) return;
 
       try {
-        const { data: projets, error: errProj } = await supabaseClient
-          .from("projets")
+        const { data: realisations, error: errProj } = await supabaseClient
+          .from("realisations")
           .select("*")
           .order("id", { ascending: false });
 
-        if (!errProj && projets && projets.length > 0) {
-          allProjects = projets;
+        if (!errProj && realisations && realisations.length > 0) {
+          allProjects = realisations;
           renderProjects();
         }
       } catch (e) {
-        console.warn("Chargement projets Supabase ignoré :", e.message);
+        console.warn("Chargement réalisations Supabase ignoré :", e.message);
       }
 
       try {
