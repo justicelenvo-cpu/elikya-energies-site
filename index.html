@@ -609,7 +609,7 @@
 
   <script>
     // ================= 1. CONFIGURATION SUPABASE =================
-    const SUPABASE_URL = 'https://byyldokfmkzhznswwfc.supabase.co';
+    const SUPABASE_URL = 'https://biylldokfmkrhznnswfc.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_jCIQt3KuL-OpL3kVh4_SeQ_33_q0LFG';
 
     const supabaseClient = window.supabase
@@ -617,7 +617,7 @@
       : null;
 
     const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     // ================= 2. VUE ISOLÉE & MENU RAPIDE =================
     const hamburgerBtn = document.getElementById('hamburger-btn');
@@ -644,17 +644,20 @@
 
     hamburgerBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (!hamburgerDropdown) return;
       const isHidden = hamburgerDropdown.classList.contains('hidden');
       hamburgerDropdown.classList.toggle('hidden', !isHidden);
       hamburgerBtn.setAttribute('aria-expanded', String(isHidden));
     });
 
     document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
       if (
         hamburgerDropdown &&
         !hamburgerDropdown.classList.contains('hidden') &&
-        !e.target.closest('#hamburger-btn') &&
-        !e.target.closest('#hamburger-dropdown')
+        !target.closest('#hamburger-btn') &&
+        !target.closest('#hamburger-dropdown')
       ) {
         hamburgerDropdown.classList.add('hidden');
         hamburgerBtn?.setAttribute('aria-expanded', 'false');
@@ -854,7 +857,7 @@
 
       jobsList.querySelectorAll('.select-job-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (posteInput) {
+          if (posteInput instanceof HTMLInputElement) {
             posteInput.value = btn.dataset.jobTitle || 'Candidature spontanée';
             posteInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
@@ -869,7 +872,7 @@
 
     applicationForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!applicationFeedback) return;
+      if (!(applicationForm instanceof HTMLFormElement) || !applicationFeedback) return;
       applicationFeedback.classList.add('hidden');
 
       const formData = new FormData(applicationForm);
@@ -880,190 +883,3 @@
         poste_vise: (formData.get('poste_vise') || '').toString().trim(),
         message: (formData.get('message') || '').toString().trim() || null
       };
-
-      if (supabaseClient) {
-        const { error } = await supabaseClient.from('candidatures').insert([payload]);
-        if (error) {
-          applicationFeedback.textContent = `Erreur lors de l'envoi : ${error.message}`;
-          applicationFeedback.className = 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-800 border border-red-200';
-          applicationFeedback.classList.remove('hidden');
-          return;
-        }
-      }
-
-      applicationFeedback.textContent = 'Votre candidature a bien été enregistrée. Merci !';
-      applicationFeedback.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
-      applicationFeedback.classList.remove('hidden');
-      applicationForm.reset();
-      if (posteInput) posteInput.value = 'Candidature spontanée';
-    });
-
-    // ================= 5. GESTION DES 4 PHOTOS DU SITE =================
-    const photoInputs = Array.from(document.querySelectorAll('.site-photo-input'));
-    const photoCounter = document.getElementById('site-photos-counter');
-    const selectedPhotos = [null, null, null, null];
-
-    function updatePhotoCounter() {
-      const count = selectedPhotos.filter(Boolean).length;
-      if (photoCounter) {
-        photoCounter.textContent = `${count} / 4 photos`;
-        photoCounter.className = count === 4
-          ? 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold'
-          : 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold';
-      }
-    }
-
-    function renderPhotoSlot(slotEl, index, file) {
-      const existingPreview = slotEl.querySelector('.photo-preview-box');
-      if (existingPreview) existingPreview.remove();
-
-      if (!file) {
-        updatePhotoCounter();
-        return;
-      }
-
-      const objectUrl = URL.createObjectURL(file);
-      const previewBox = document.createElement('div');
-      previewBox.className = 'photo-preview-box absolute inset-0 bg-white rounded-xl p-1.5 flex flex-col justify-between z-10';
-      previewBox.innerHTML = `
-        <img src="${objectUrl}" alt="Photo ${index + 1}" class="w-full h-20 object-cover rounded-lg" />
-        <div class="flex items-center justify-between gap-1 mt-1 px-0.5">
-          <span class="text-[10px] font-bold text-slate-700 truncate">Photo ${index + 1}</span>
-          <button type="button" data-remove-index="${index}" class="remove-photo-btn text-[10px] font-extrabold text-red-600 hover:underline">
-            Suppr.
-          </button>
-        </div>
-      `;
-      slotEl.appendChild(previewBox);
-
-      previewBox.querySelector('.remove-photo-btn')?.addEventListener('click', (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        selectedPhotos[index] = null;
-        if (photoInputs[index]) photoInputs[index].value = '';
-        URL.revokeObjectURL(objectUrl);
-        previewBox.remove();
-        updatePhotoCounter();
-      });
-
-      updatePhotoCounter();
-    }
-
-    photoInputs.forEach((input, idx) => {
-      input.addEventListener('change', () => {
-        const file = input.files && input.files[0] ? input.files[0] : null;
-        selectedPhotos[idx] = file;
-        const slotEl = input.closest('.site-photo-slot');
-        if (slotEl) renderPhotoSlot(slotEl, idx, file);
-      });
-    });
-
-    // ================= 6. ENVOI DEVIS + UPLOAD VERS DEVIS-PHOTOS =================
-    const quoteForm = document.getElementById('quote-form');
-    const quoteFeedback = document.getElementById('quote-feedback');
-
-    function showQuoteFeedback(message, isSuccess) {
-      if (!quoteFeedback) return;
-      quoteFeedback.textContent = message;
-      quoteFeedback.className = isSuccess
-        ? 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200'
-        : 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-800 border border-red-200';
-      quoteFeedback.classList.remove('hidden');
-    }
-
-    async function uploadFourPhotosToSupabase(files) {
-      const uploadedUrls = [];
-
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const safeName = (file.name || `photo-${i + 1}.jpg`).replace(/[^a-zA-Z0-9._-]/g, '_');
-        const filePath = `devis/${Date.now()}_slot${i + 1}_${safeName}`;
-
-        const { error: uploadError } = await supabaseClient.storage
-          .from('devis-photos')
-          .upload(filePath, file, {
-            cacheControl: '3600',
-            upsert: false
-          });
-
-        if (uploadError) {
-          throw new Error(`Erreur upload photo ${i + 1}: ${uploadError.message}`);
-        }
-
-        const { data: publicUrlData } = supabaseClient.storage
-          .from('devis-photos')
-          .getPublicUrl(filePath);
-
-        if (publicUrlData?.publicUrl) {
-          uploadedUrls.push(publicUrlData.publicUrl);
-        }
-      }
-
-      return uploadedUrls;
-    }
-
-    quoteForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      quoteFeedback?.classList.add('hidden');
-
-      const validFiles = selectedPhotos.filter((f) => f instanceof File);
-      if (validFiles.length !== 4) {
-        showQuoteFeedback('Veuillez ajouter obligatoirement les 4 photos de l’espace d’installation.', false);
-        return;
-      }
-
-      if (!supabaseClient) {
-        showQuoteFeedback('Client Supabase non initialisé.', false);
-        return;
-      }
-
-      const submitBtn = quoteForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn ? submitBtn.textContent : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Envoi des 4 photos et du devis...';
-      }
-
-      try {
-        const photoUrls = await uploadFourPhotosToSupabase(validFiles);
-
-        const formData = new FormData(quoteForm);
-        const baseMessage = (formData.get('message') || '').toString().trim();
-        const photosSummary = `Photos espace (4): ${photoUrls.join(' | ')}`;
-        const fullMessage = baseMessage ? `${baseMessage}\n\n${photosSummary}` : photosSummary;
-
-        const payload = {
-          nom: (formData.get('nom') || '').toString().trim(),
-          entreprise: (formData.get('entreprise') || '').toString().trim() || null,
-          email: (formData.get('email') || '').toString().trim(),
-          telephone: (formData.get('telephone') || '').toString().trim(),
-          service: (formData.get('service') || '').toString().trim(),
-          message: fullMessage
-        };
-
-        const { error: insertError } = await supabaseClient
-          .from('devis')
-          .insert([payload]);
-
-        if (insertError) {
-          throw new Error(`Erreur base de données: ${insertError.message}`);
-        }
-
-        showQuoteFeedback('Votre demande de devis et vos 4 photos ont bien été envoyées !', true);
-        quoteForm.reset();
-        selectedPhotos.fill(null);
-        document.querySelectorAll('.photo-preview-box').forEach((el) => el.remove());
-        updatePhotoCounter();
-      } catch (err) {
-        console.error(err);
-        showQuoteFeedback(err.message || 'Une erreur est survenue lors de l’envoi.', false);
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalText || 'Envoyer ma demande de devis';
-        }
-      }
-    });
-  </script>
-</body>
-</html>
