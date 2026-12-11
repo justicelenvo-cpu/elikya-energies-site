@@ -45,19 +45,21 @@
       will-change: transform;
     }
 
-    /* Mode verrouillé uniquement sur Nos activités */
-    body.locked-activities {
-      overflow: hidden !important;
-      height: 100vh !important;
+    /* Vue isolée pour une section choisie (#activites, #realisations ou #carrieres) avec scroll libre */
+    body.isolated-section {
+      overflow-x: hidden;
+      overflow-y: auto !important;
+      height: auto !important;
+      min-height: 100vh;
     }
-    body.locked-activities .page-section:not(#activites),
-    body.locked-activities footer {
+    body.isolated-section .page-section,
+    body.isolated-section footer {
       display: none !important;
     }
-    body.locked-activities #activites {
+    body.isolated-section .page-section.is-isolated-target {
       display: block !important;
       min-height: calc(100vh - 5rem);
-      overflow-y: auto;
+      padding-bottom: 5rem;
     }
   </style>
 </head>
@@ -264,11 +266,9 @@
           </p>
         </div>
 
-        <!-- Raccourci visible quand on est verrouillé sur Nos activités -->
         <button
-          id="back-to-home-inline"
           type="button"
-          class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
         >
           ← Retour à l'accueil
         </button>
@@ -384,12 +384,21 @@
           <p class="text-slate-600 mt-2">Aperçu de nos chantiers et déploiements techniques sur le terrain.</p>
         </div>
 
-        <div id="project-filters" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-brand-navy text-white transition">Tous</button>
-          <button type="button" data-filter="Bornes électriques" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Bornes électriques</button>
-          <button type="button" data-filter="Panneaux solaires" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Panneaux solaires</button>
-          <button type="button" data-filter="Éclairage public" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Éclairage public</button>
-          <button type="button" data-filter="Maintenance" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Maintenance</button>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            class="back-home-btn hidden shrink-0 px-4 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+          >
+            ← Retour à l'accueil
+          </button>
+
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-brand-navy text-white transition">Tous</button>
+            <button type="button" data-filter="Bornes électriques" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Bornes électriques</button>
+            <button type="button" data-filter="Panneaux solaires" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Panneaux solaires</button>
+            <button type="button" data-filter="Éclairage public" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Éclairage public</button>
+            <button type="button" data-filter="Maintenance" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-navy transition">Maintenance</button>
+          </div>
         </div>
       </div>
 
@@ -400,10 +409,19 @@
   <!-- ================= OFFRES D'EMPLOI & CANDIDATURES ================= -->
   <section id="carrieres" class="page-section py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Rejoignez l'équipe</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Offres d'emploi &amp; candidatures</h2>
-        <p class="text-slate-600 mt-2">Consultez nos postes ouverts ou déposez votre candidature en quelques clics.</p>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-full">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Rejoignez l'équipe</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Offres d'emploi &amp; candidatures</h2>
+          <p class="text-slate-600 mt-2">Consultez nos postes ouverts ou déposez votre candidature en quelques clics.</p>
+        </div>
+
+        <button
+          type="button"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+        >
+          ← Retour à l'accueil
+        </button>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-10 mt-12 items-start">
@@ -464,7 +482,7 @@
           <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Étude &amp; Chiffrage</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold">Un projet d'installation ou de maintenance ?</h2>
           <p class="text-slate-300 text-sm leading-relaxed">
-            Décrivez-nous votre besoin. Un chargé d'affaires Elikya Énergies vous recontacte rapidement pour une étude technique adaptée à votre site.
+            Décrivez-nous votre besoin et joignez <strong class="text-white">4 photos de l'espace</strong> où l'installation sera réalisée afin d'accélérer l'étude technique.
           </p>
           <div class="space-y-3 pt-2 text-sm text-slate-300">
             <div class="flex items-center gap-3">
@@ -510,6 +528,81 @@
                 <option value="Éclairage public">Éclairage public &amp; extérieur</option>
                 <option value="Maintenance">Maintenance &amp; dépannage technique</option>
               </select>
+            </div>
+
+            <!-- ================= SECTION 4 PHOTOS DE L'ESPACE D'INSTALLATION ================= -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-brand-navy uppercase">
+                    Photos de l'espace d'installation (4 photos obligatoires) *
+                  </label>
+                  <p class="text-[11px] text-slate-500 mt-0.5">
+                    Ajoutez 4 vues claires de l'emplacement prévu (zone de pose, coffret/tableau, accès et environnement).
+                  </p>
+                </div>
+                <span id="site-photos-counter" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">
+                  0 / 4 photos
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="site-photos-grid">
+                <!-- Slot 1 -->
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
+                  <input type="file" id="site-photo-1" name="photo_espace_1" accept="image/*" required class="sr-only site-photo-input" data-index="0" />
+                  <label for="site-photo-1" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1">
+                    <img alt="Aperçu Photo 1" class="hidden w-full h-20 object-cover rounded-lg mb-1" />
+                    <span class="photo-placeholder-icon text-amber-500 font-extrabold text-lg leading-none">+</span>
+                    <span class="photo-slot-label text-[11px] font-bold text-slate-700 leading-tight">Photo 1 : Vue d'ensemble</span>
+                    <span class="photo-file-name text-[10px] text-slate-400 truncate max-w-full">Choisir image</span>
+                  </label>
+                  <button type="button" data-remove-index="0" class="remove-photo-btn hidden mt-1 text-[10px] font-bold text-red-600 hover:underline">
+                    Retirer
+                  </button>
+                </div>
+
+                <!-- Slot 2 -->
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
+                  <input type="file" id="site-photo-2" name="photo_espace_2" accept="image/*" required class="sr-only site-photo-input" data-index="1" />
+                  <label for="site-photo-2" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1">
+                    <img alt="Aperçu Photo 2" class="hidden w-full h-20 object-cover rounded-lg mb-1" />
+                    <span class="photo-placeholder-icon text-amber-500 font-extrabold text-lg leading-none">+</span>
+                    <span class="photo-slot-label text-[11px] font-bold text-slate-700 leading-tight">Photo 2 : Tableau / Coffret</span>
+                    <span class="photo-file-name text-[10px] text-slate-400 truncate max-w-full">Choisir image</span>
+                  </label>
+                  <button type="button" data-remove-index="1" class="remove-photo-btn hidden mt-1 text-[10px] font-bold text-red-600 hover:underline">
+                    Retirer
+                  </button>
+                </div>
+
+                <!-- Slot 3 -->
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
+                  <input type="file" id="site-photo-3" name="photo_espace_3" accept="image/*" required class="sr-only site-photo-input" data-index="2" />
+                  <label for="site-photo-3" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1">
+                    <img alt="Aperçu Photo 3" class="hidden w-full h-20 object-cover rounded-lg mb-1" />
+                    <span class="photo-placeholder-icon text-amber-500 font-extrabold text-lg leading-none">+</span>
+                    <span class="photo-slot-label text-[11px] font-bold text-slate-700 leading-tight">Photo 3 : Support / Toiture</span>
+                    <span class="photo-file-name text-[10px] text-slate-400 truncate max-w-full">Choisir image</span>
+                  </label>
+                  <button type="button" data-remove-index="2" class="remove-photo-btn hidden mt-1 text-[10px] font-bold text-red-600 hover:underline">
+                    Retirer
+                  </button>
+                </div>
+
+                <!-- Slot 4 -->
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
+                  <input type="file" id="site-photo-4" name="photo_espace_4" accept="image/*" required class="sr-only site-photo-input" data-index="3" />
+                  <label for="site-photo-4" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1">
+                    <img alt="Aperçu Photo 4" class="hidden w-full h-20 object-cover rounded-lg mb-1" />
+                    <span class="photo-placeholder-icon text-amber-500 font-extrabold text-lg leading-none">+</span>
+                    <span class="photo-slot-label text-[11px] font-bold text-slate-700 leading-tight">Photo 4 : Accès / Câblage</span>
+                    <span class="photo-file-name text-[10px] text-slate-400 truncate max-w-full">Choisir image</span>
+                  </label>
+                  <button type="button" data-remove-index="3" class="remove-photo-btn hidden mt-1 text-[10px] font-bold text-red-600 hover:underline">
+                    Retirer
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div>
@@ -571,8 +664,9 @@
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Gestion du verrouillage sur Nos activités
-    const backHomeInlineBtn = document.getElementById("back-to-home-inline");
+    // Isolation par section (#activites, #realisations, #carrieres) avec défilement libre
+    const backHomeBtns = document.querySelectorAll(".back-home-btn");
+    const pageSections = document.querySelectorAll(".page-section");
     const hamburgerDropdown = document.getElementById("hamburger-dropdown");
     const hamburgerBtn = document.getElementById("hamburger-btn");
 
@@ -581,25 +675,30 @@
       if (hamburgerBtn) hamburgerBtn.setAttribute("aria-expanded", "false");
     }
 
-    function lockOnActivities() {
-      document.body.classList.add("locked-activities");
-      if (backHomeInlineBtn) backHomeInlineBtn.classList.remove("hidden");
-      const actSec = document.getElementById("activites");
-      if (actSec) actSec.scrollTop = 0;
-      window.scrollTo({ top: 0, behavior: "instant" });
+    function isolateSection(sectionId) {
+      pageSections.forEach(sec => sec.classList.remove("is-isolated-target"));
+      const targetSec = document.getElementById(sectionId);
+      if (targetSec) {
+        targetSec.classList.add("is-isolated-target");
+      }
+      document.body.classList.add("isolated-section");
+      backHomeBtns.forEach(btn => btn.classList.remove("hidden"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
       closeHamburger();
     }
 
     function unlockToHome() {
-      document.body.classList.remove("locked-activities");
-      if (backHomeInlineBtn) backHomeInlineBtn.classList.add("hidden");
+      document.body.classList.remove("isolated-section");
+      pageSections.forEach(sec => sec.classList.remove("is-isolated-target"));
+      backHomeBtns.forEach(btn => btn.classList.add("hidden"));
       closeHamburger();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function unlockAndScrollTo(selector) {
-      document.body.classList.remove("locked-activities");
-      if (backHomeInlineBtn) backHomeInlineBtn.classList.add("hidden");
+      document.body.classList.remove("isolated-section");
+      pageSections.forEach(sec => sec.classList.remove("is-isolated-target"));
+      backHomeBtns.forEach(btn => btn.classList.add("hidden"));
       closeHamburger();
       const target = document.querySelector(selector);
       if (target) {
@@ -622,11 +721,10 @@
       });
     }
 
-    // Boutons du menu 3 traits
+    // Boutons retour accueil
     const menuBtnAccueil = document.getElementById("menu-btn-accueil");
     if (menuBtnAccueil) menuBtnAccueil.addEventListener("click", unlockToHome);
-
-    if (backHomeInlineBtn) backHomeInlineBtn.addEventListener("click", unlockToHome);
+    backHomeBtns.forEach(btn => btn.addEventListener("click", unlockToHome));
 
     const brandHomeLink = document.getElementById("brand-home-link");
     if (brandHomeLink) {
@@ -644,12 +742,12 @@
       });
     }
 
-    // Cliquer sur Nos activités verrouille la vue uniquement sur #activites
+    // Sections isolées : Nos activités, Réalisations et Offres d'emploi
     const navActivitiesLink = document.getElementById("nav-activities-link");
     if (navActivitiesLink) {
       navActivitiesLink.addEventListener("click", (e) => {
         e.preventDefault();
-        lockOnActivities();
+        isolateSection("activites");
       });
     }
 
@@ -657,16 +755,15 @@
     if (heroActivitiesLink) {
       heroActivitiesLink.addEventListener("click", (e) => {
         e.preventDefault();
-        lockOnActivities();
+        isolateSection("activites");
       });
     }
 
-    // Autres liens du menu principal : déverrouillent puis descendent à la section
     const navProjectsLink = document.getElementById("nav-projects-link");
     if (navProjectsLink) {
       navProjectsLink.addEventListener("click", (e) => {
         e.preventDefault();
-        unlockAndScrollTo("#realisations");
+        isolateSection("realisations");
       });
     }
 
@@ -674,10 +771,11 @@
     if (navJobsLink) {
       navJobsLink.addEventListener("click", (e) => {
         e.preventDefault();
-        unlockAndScrollTo("#carrieres");
+        isolateSection("carrieres");
       });
     }
 
+    // Demander un devis : déverrouille et descend au formulaire de devis
     const navQuoteLink = document.getElementById("nav-quote-link");
     if (navQuoteLink) {
       navQuoteLink.addEventListener("click", (e) => {
@@ -783,6 +881,83 @@
         URL.revokeObjectURL(url);
       });
     }
+
+    // Gestion des 4 photos de l'espace d'installation
+    const photoSlots = document.querySelectorAll(".site-photo-slot");
+    const photoInputs = document.querySelectorAll(".site-photo-input");
+    const removePhotoBtns = document.querySelectorAll(".remove-photo-btn");
+    const sitePhotosCounter = document.getElementById("site-photos-counter");
+
+    function updatePhotoCounter() {
+      let count = 0;
+      photoInputs.forEach(input => {
+        if (input.files && input.files.length > 0) count++;
+      });
+      if (sitePhotosCounter) {
+        sitePhotosCounter.textContent = `${count} / 4 photos`;
+        if (count === 4) {
+          sitePhotosCounter.classList.remove("bg-amber-100", "text-amber-800");
+          sitePhotosCounter.classList.add("bg-emerald-100", "text-emerald-800");
+        } else {
+          sitePhotosCounter.classList.remove("bg-emerald-100", "text-emerald-800");
+          sitePhotosCounter.classList.add("bg-amber-100", "text-amber-800");
+        }
+      }
+    }
+
+    function setSlotState(index, file) {
+      const slot = photoSlots[index];
+      if (!slot) return;
+      const img = slot.querySelector("img");
+      const plusIcon = slot.querySelector(".photo-placeholder-icon");
+      const fileNameEl = slot.querySelector(".photo-file-name");
+      const removeBtn = slot.querySelector(".remove-photo-btn");
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (img) {
+            img.src = ev.target.result;
+            img.classList.remove("hidden");
+          }
+        };
+        reader.readAsDataURL(file);
+        if (plusIcon) plusIcon.classList.add("hidden");
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (removeBtn) removeBtn.classList.remove("hidden");
+        slot.classList.remove("border-dashed", "border-slate-300");
+        slot.classList.add("border-solid", "border-emerald-400");
+      } else {
+        const input = photoInputs[index];
+        if (input) input.value = "";
+        if (img) {
+          img.src = "";
+          img.classList.add("hidden");
+        }
+        if (plusIcon) plusIcon.classList.remove("hidden");
+        if (fileNameEl) fileNameEl.textContent = "Choisir image";
+        if (removeBtn) removeBtn.classList.add("hidden");
+        slot.classList.remove("border-solid", "border-emerald-400");
+        slot.classList.add("border-dashed", "border-slate-300");
+      }
+      updatePhotoCounter();
+    }
+
+    photoInputs.forEach((input, idx) => {
+      input.addEventListener("change", () => {
+        const file = input.files && input.files[0] ? input.files[0] : null;
+        setSlotState(idx, file);
+      });
+    });
+
+    removePhotoBtns.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = Number(btn.getAttribute("data-remove-index"));
+        setSlotState(idx, null);
+      });
+    });
 
     // Images par défaut selon la catégorie
     const CATEGORY_IMAGES = {
@@ -977,18 +1152,30 @@
         e.preventDefault();
         const form = e.target;
         const feedback = document.getElementById("quote-feedback");
+
+        const selectedPhotos = Array.from(photoInputs)
+          .map(inp => (inp.files && inp.files[0] ? inp.files[0] : null))
+          .filter(Boolean);
+
+        if (selectedPhotos.length < 4) {
+          showFeedback(feedback, `Veuillez sélectionner les 4 photos de l'espace d'installation (${selectedPhotos.length}/4 ajoutées).`, false);
+          return;
+        }
+
+        const photoNames = selectedPhotos.map(f => f.name).join(", ");
         const payload = {
           nom: form.nom.value.trim(),
           entreprise: form.entreprise.value.trim() || null,
           email: form.email.value.trim(),
           telephone: form.telephone.value.trim(),
           service: form.service.value,
-          message: form.message.value.trim()
+          message: `${form.message.value.trim()} | Photos espace (4): ${photoNames}`
         };
 
         if (!supabaseClient) {
-          showFeedback(feedback, "Demande préparée. Configurez vos clés Supabase dans le code pour l'enregistrement en base.", true);
+          showFeedback(feedback, `Demande préparée avec 4 photos (${photoNames}). Configurez vos clés Supabase dans le code pour l'enregistrement en base.`, true);
           form.reset();
+          photoSlots.forEach((_, i) => setSlotState(i, null));
           return;
         }
 
@@ -996,8 +1183,9 @@
         if (error) {
           showFeedback(feedback, "Erreur lors de l'envoi : " + error.message, false);
         } else {
-          showFeedback(feedback, "Votre demande de devis a été enregistrée. Nous vous recontactons sous 24 à 48h.", true);
+          showFeedback(feedback, `Votre demande de devis et les 4 photos de l'espace (${photoNames}) ont été enregistrées. Nous vous recontactons sous 24 à 48h.`, true);
           form.reset();
+          photoSlots.forEach((_, i) => setSlotState(i, null));
         }
       });
     }
