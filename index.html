@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elikya Énergies | Bornes Électriques, Solaire, Éclairage Public & Maintenance</title>
+  <title>Elikya Énergies | Bornes Électriques, Solaire, Éclairage Public &amp; Maintenance</title>
   <meta name="description" content="Elikya Énergies accompagne les entreprises, collectivités et particuliers : bornes de recharge électrique, panneaux solaires, éclairage public et maintenance technique." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -31,7 +31,7 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
@@ -75,7 +75,6 @@
         </div>
       </a>
 
-      <!-- Menu Desktop -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
         <a href="#accueil" id="nav-home-link" class="hover:text-brand-navy transition">Accueil</a>
         <a href="#activites" id="nav-activities-link" class="hover:text-brand-navy transition">Nos activités</a>
@@ -86,7 +85,6 @@
         </a>
       </nav>
 
-      <!-- Bouton 3 traits horizontaux -->
       <div class="relative">
         <button
           id="hamburger-btn"
@@ -546,7 +544,7 @@
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="site-photos-grid">
                 <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
-                  <input type="file" id="site-photo-1" name="photo_espace_1" accept="image/*" required class="sr-only site-photo-input" data-index="0" />
+                  <input type="file" id="site-photo-1" name="photo_espace_1" accept="image/*" class="sr-only site-photo-input" data-index="0" />
                   <label for="site-photo-1" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
                     <span class="text-lg font-extrabold text-amber-600">+</span>
                     <span class="text-[11px] font-bold text-slate-700">Photo 1</span>
@@ -555,7 +553,7 @@
                 </div>
 
                 <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
-                  <input type="file" id="site-photo-2" name="photo_espace_2" accept="image/*" required class="sr-only site-photo-input" data-index="1" />
+                  <input type="file" id="site-photo-2" name="photo_espace_2" accept="image/*" class="sr-only site-photo-input" data-index="1" />
                   <label for="site-photo-2" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
                     <span class="text-lg font-extrabold text-amber-600">+</span>
                     <span class="text-[11px] font-bold text-slate-700">Photo 2</span>
@@ -564,7 +562,7 @@
                 </div>
 
                 <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
-                  <input type="file" id="site-photo-3" name="photo_espace_3" accept="image/*" required class="sr-only site-photo-input" data-index="2" />
+                  <input type="file" id="site-photo-3" name="photo_espace_3" accept="image/*" class="sr-only site-photo-input" data-index="2" />
                   <label for="site-photo-3" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
                     <span class="text-lg font-extrabold text-amber-600">+</span>
                     <span class="text-[11px] font-bold text-slate-700">Photo 3</span>
@@ -573,7 +571,7 @@
                 </div>
 
                 <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-slate-300 bg-white p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-amber-500 transition">
-                  <input type="file" id="site-photo-4" name="photo_espace_4" accept="image/*" required class="sr-only site-photo-input" data-index="3" />
+                  <input type="file" id="site-photo-4" name="photo_espace_4" accept="image/*" class="sr-only site-photo-input" data-index="3" />
                   <label for="site-photo-4" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
                     <span class="text-lg font-extrabold text-amber-600">+</span>
                     <span class="text-[11px] font-bold text-slate-700">Photo 4</span>
@@ -759,4 +757,313 @@
     const projectsGrid = document.getElementById('projects-grid');
     const filterButtons = document.querySelectorAll('.filter-btn');
 
-    function renderProjects(filter = 'all')
+    function renderProjects(filter = 'all') {
+      if (!projectsGrid) return;
+      const filtered = filter === 'all'
+        ? PROJECTS_DATA
+        : PROJECTS_DATA.filter((p) => p.category === filter);
+
+      if (!filtered.length) {
+        projectsGrid.innerHTML = '<p class="text-sm text-slate-500 col-span-full">Aucune réalisation dans cette catégorie pour le moment.</p>';
+        return;
+      }
+
+      projectsGrid.innerHTML = filtered.map((project) => `
+        <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+          <div class="h-48 bg-brand-navy overflow-hidden relative">
+            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">
+              ${project.category}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${project.location}</span>
+              <h3 class="text-lg font-bold text-brand-navy mt-1">${project.title}</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">${project.description}</p>
+            </div>
+            <a href="#devis" class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-amber-600 hover:text-amber-700">
+              Demander un projet similaire →
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-brand-navy', 'text-white');
+          b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        });
+        btn.classList.add('active', 'bg-brand-navy', 'text-white');
+        btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+
+        renderProjects(btn.dataset.filter || 'all');
+      });
+    });
+
+    renderProjects('all');
+
+    // ================= 4. OFFRES D'EMPLOI & CANDIDATURES =================
+    const JOBS_DATA = [
+      {
+        title: 'Technicien Installateur IRVE (Bornes Électriques)',
+        contract: 'CDI / Chantier',
+        zone: 'Normandie & Grand Est',
+        summary: 'Pose, raccordement, mise en service et contrôle des bornes de recharge électrique pour professionnels et particuliers.'
+      },
+      {
+        title: 'Monteur / Technicien Photovoltaïque & Éclairage Public',
+        contract: 'CDI / CDD',
+        zone: 'France',
+        summary: 'Installation de panneaux solaires et équipements d’éclairage extérieur dans le respect des règles de sécurité.'
+      },
+      {
+        title: 'Technicien de Maintenance Électrique',
+        contract: 'CDI',
+        zone: 'Normandie / Grand Est',
+        summary: 'Maintenance préventive et curative, diagnostic de pannes et suivi technique des installations.'
+      }
+    ];
+
+    const jobsList = document.getElementById('jobs-list');
+    const posteInput = document.getElementById('poste-input');
+
+    function renderJobs() {
+      if (!jobsList) return;
+      jobsList.innerHTML = JOBS_DATA.map((job) => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 hover:border-amber-400 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-navy text-amber-400">${job.contract}</span>
+              <span class="text-slate-500">${job.zone}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-brand-navy">${job.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${job.summary}</p>
+          </div>
+          <button
+            type="button"
+            data-job-title="${job.title}"
+            class="select-job-btn shrink-0 px-4 py-2.5 rounded-xl bg-brand-accent text-brand-navy text-xs font-extrabold hover:bg-brand-accentHover hover:text-white transition"
+          >
+            Postuler
+          </button>
+        </div>
+      `).join('');
+
+      jobsList.querySelectorAll('.select-job-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (posteInput) {
+            posteInput.value = btn.dataset.jobTitle || 'Candidature spontanée';
+            posteInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+    }
+
+    renderJobs();
+
+    const applicationForm = document.getElementById('application-form');
+    const applicationFeedback = document.getElementById('application-feedback');
+
+    applicationForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!applicationFeedback) return;
+      applicationFeedback.classList.add('hidden');
+
+      const formData = new FormData(applicationForm);
+      const payload = {
+        nom_complet: (formData.get('nom_complet') || '').toString().trim(),
+        email: (formData.get('email') || '').toString().trim(),
+        telephone: (formData.get('telephone') || '').toString().trim(),
+        poste_vise: (formData.get('poste_vise') || '').toString().trim(),
+        message: (formData.get('message') || '').toString().trim() || null
+      };
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient.from('candidatures').insert([payload]);
+        if (error) {
+          applicationFeedback.textContent = `Erreur lors de l'envoi : ${error.message}`;
+          applicationFeedback.className = 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-800 border border-red-200';
+          applicationFeedback.classList.remove('hidden');
+          return;
+        }
+      }
+
+      applicationFeedback.textContent = 'Votre candidature a bien été enregistrée. Merci !';
+      applicationFeedback.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+      applicationFeedback.classList.remove('hidden');
+      applicationForm.reset();
+      if (posteInput) posteInput.value = 'Candidature spontanée';
+    });
+
+    // ================= 5. GESTION DES 4 PHOTOS DU SITE =================
+    const photoInputs = Array.from(document.querySelectorAll('.site-photo-input'));
+    const photoCounter = document.getElementById('site-photos-counter');
+    const selectedPhotos = [null, null, null, null];
+
+    function updatePhotoCounter() {
+      const count = selectedPhotos.filter(Boolean).length;
+      if (photoCounter) {
+        photoCounter.textContent = `${count} / 4 photos`;
+        photoCounter.className = count === 4
+          ? 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold'
+          : 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold';
+      }
+    }
+
+    function renderPhotoSlot(slotEl, index, file) {
+      const existingPreview = slotEl.querySelector('.photo-preview-box');
+      if (existingPreview) existingPreview.remove();
+
+      if (!file) {
+        updatePhotoCounter();
+        return;
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      const previewBox = document.createElement('div');
+      previewBox.className = 'photo-preview-box absolute inset-0 bg-white rounded-xl p-1.5 flex flex-col justify-between z-10';
+      previewBox.innerHTML = `
+        <img src="${objectUrl}" alt="Photo ${index + 1}" class="w-full h-20 object-cover rounded-lg" />
+        <div class="flex items-center justify-between gap-1 mt-1 px-0.5">
+          <span class="text-[10px] font-bold text-slate-700 truncate">Photo ${index + 1}</span>
+          <button type="button" data-remove-index="${index}" class="remove-photo-btn text-[10px] font-extrabold text-red-600 hover:underline">
+            Suppr.
+          </button>
+        </div>
+      `;
+      slotEl.appendChild(previewBox);
+
+      previewBox.querySelector('.remove-photo-btn')?.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        selectedPhotos[index] = null;
+        if (photoInputs[index]) photoInputs[index].value = '';
+        URL.revokeObjectURL(objectUrl);
+        previewBox.remove();
+        updatePhotoCounter();
+      });
+
+      updatePhotoCounter();
+    }
+
+    photoInputs.forEach((input, idx) => {
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0] ? input.files[0] : null;
+        selectedPhotos[idx] = file;
+        const slotEl = input.closest('.site-photo-slot');
+        if (slotEl) renderPhotoSlot(slotEl, idx, file);
+      });
+    });
+
+    // ================= 6. ENVOI DEVIS + UPLOAD VERS DEVIS-PHOTOS =================
+    const quoteForm = document.getElementById('quote-form');
+    const quoteFeedback = document.getElementById('quote-feedback');
+
+    function showQuoteFeedback(message, isSuccess) {
+      if (!quoteFeedback) return;
+      quoteFeedback.textContent = message;
+      quoteFeedback.className = isSuccess
+        ? 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200'
+        : 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-800 border border-red-200';
+      quoteFeedback.classList.remove('hidden');
+    }
+
+    async function uploadFourPhotosToSupabase(files) {
+      const uploadedUrls = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const safeName = (file.name || `photo-${i + 1}.jpg`).replace(/[^a-zA-Z0-9._-]/g, '_');
+        const filePath = `devis/${Date.now()}_slot${i + 1}_${safeName}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from('devis-photos')
+          .upload(filePath, file, {
+            cacheControl: '3600',
+            upsert: false
+          });
+
+        if (uploadError) {
+          throw new Error(`Erreur upload photo ${i + 1}: ${uploadError.message}`);
+        }
+
+        const { data: publicUrlData } = supabaseClient.storage
+          .from('devis-photos')
+          .getPublicUrl(filePath);
+
+        if (publicUrlData?.publicUrl) {
+          uploadedUrls.push(publicUrlData.publicUrl);
+        }
+      }
+
+      return uploadedUrls;
+    }
+
+    quoteForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      quoteFeedback?.classList.add('hidden');
+
+      const validFiles = selectedPhotos.filter((f) => f instanceof File);
+      if (validFiles.length !== 4) {
+        showQuoteFeedback('Veuillez ajouter obligatoirement les 4 photos de l’espace d’installation.', false);
+        return;
+      }
+
+      if (!supabaseClient) {
+        showQuoteFeedback('Client Supabase non initialisé.', false);
+        return;
+      }
+
+      const submitBtn = quoteForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi des 4 photos et du devis...';
+      }
+
+      try {
+        const photoUrls = await uploadFourPhotosToSupabase(validFiles);
+
+        const formData = new FormData(quoteForm);
+        const baseMessage = (formData.get('message') || '').toString().trim();
+        const photosSummary = `Photos espace (4): ${photoUrls.join(' | ')}`;
+        const fullMessage = baseMessage ? `${baseMessage}\n\n${photosSummary}` : photosSummary;
+
+        const payload = {
+          nom: (formData.get('nom') || '').toString().trim(),
+          entreprise: (formData.get('entreprise') || '').toString().trim() || null,
+          email: (formData.get('email') || '').toString().trim(),
+          telephone: (formData.get('telephone') || '').toString().trim(),
+          service: (formData.get('service') || '').toString().trim(),
+          message: fullMessage
+        };
+
+        const { error: insertError } = await supabaseClient
+          .from('devis')
+          .insert([payload]);
+
+        if (insertError) {
+          throw new Error(`Erreur base de données: ${insertError.message}`);
+        }
+
+        showQuoteFeedback('Votre demande de devis et vos 4 photos ont bien été envoyées !', true);
+        quoteForm.reset();
+        selectedPhotos.fill(null);
+        document.querySelectorAll('.photo-preview-box').forEach((el) => el.remove());
+        updatePhotoCounter();
+      } catch (err) {
+        console.error(err);
+        showQuoteFeedback(err.message || 'Une erreur est survenue lors de l’envoi.', false);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText || 'Envoyer ma demande de devis';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
