@@ -44,14 +44,29 @@
       animation: heroZoom 22s ease-in-out infinite;
       will-change: transform;
     }
+
+    /* Mode verrouillé uniquement sur Nos activités */
+    body.locked-activities {
+      overflow: hidden !important;
+      height: 100vh !important;
+    }
+    body.locked-activities .page-section:not(#activites),
+    body.locked-activities footer {
+      display: none !important;
+    }
+    body.locked-activities #activites {
+      display: block !important;
+      min-height: calc(100vh - 5rem);
+      overflow-y: auto;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white">
 
   <!-- ================= NAVBAR ================= -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#accueil" id="brand-home-link" class="flex items-center gap-3 shrink-0">
         <img src="logo-elikya.png" alt="Logo Elikya Énergies" class="h-11 w-auto object-contain" onerror="this.style.display='none'" />
         <div>
           <span class="block text-lg font-extrabold tracking-tight text-brand-navy leading-none">ELIKYA ÉNERGIES</span>
@@ -59,32 +74,80 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-        <a href="#activites" class="hover:text-brand-navy transition">Nos activités</a>
-        <a href="#realisations" class="hover:text-brand-navy transition">Réalisations</a>
-        <a href="#carrieres" class="hover:text-brand-navy transition">Offres d'emploi</a>
-        <a href="#devis" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-accent text-brand-navy font-bold hover:bg-brand-accentHover hover:text-white transition shadow-sm">
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#accueil" id="nav-home-link" class="hover:text-brand-navy transition">Accueil</a>
+        <a href="#activites" id="nav-activities-link" class="hover:text-brand-navy transition">Nos activités</a>
+        <a href="#realisations" id="nav-projects-link" class="hover:text-brand-navy transition">Réalisations</a>
+        <a href="#carrieres" id="nav-jobs-link" class="hover:text-brand-navy transition">Offres d'emploi</a>
+        <a href="#devis" id="nav-quote-link" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-accent text-brand-navy font-bold hover:bg-brand-accentHover hover:text-white transition shadow-sm">
           Demander un devis
         </a>
       </nav>
 
-      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
+      <!-- Bouton 3 traits horizontaux (toujours visible) -->
+      <div class="relative">
+        <button
+          id="hamburger-btn"
+          type="button"
+          class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-brand-navy hover:bg-amber-500 hover:text-brand-navy hover:border-amber-500 transition flex items-center justify-center"
+          aria-label="Ouvrir le menu rapide"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-3">
-      <a href="#activites" class="block py-2 text-sm font-semibold text-slate-700">Nos activités</a>
-      <a href="#realisations" class="block py-2 text-sm font-semibold text-slate-700">Réalisations</a>
-      <a href="#carrieres" class="block py-2 text-sm font-semibold text-slate-700">Offres d'emploi</a>
-      <a href="#devis" class="block w-full text-center py-2.5 rounded-lg bg-brand-accent text-brand-navy font-bold text-sm">Demander un devis</a>
+        <!-- Menu déroulant des 4 actions demandées -->
+        <div
+          id="hamburger-dropdown"
+          class="hidden absolute right-0 mt-3 w-64 rounded-2xl bg-white border border-slate-200 shadow-2xl py-2 z-50 text-sm"
+        >
+          <button
+            id="menu-btn-accueil"
+            type="button"
+            class="w-full text-left px-4 py-3 font-bold text-brand-navy hover:bg-amber-50 flex items-center justify-between transition"
+          >
+            <span>Accueil</span>
+            <span class="text-amber-500 font-extrabold">←</span>
+          </button>
+
+          <button
+            id="menu-btn-infos"
+            type="button"
+            class="w-full text-left px-4 py-3 font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-between transition"
+          >
+            <span>Informations</span>
+            <span class="text-slate-400 text-xs">i</span>
+          </button>
+
+          <button
+            id="menu-btn-elikya"
+            type="button"
+            class="w-full text-left px-4 py-3 font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-between transition"
+          >
+            <span>Informations sur Elikia</span>
+            <span class="text-slate-400 text-xs">★</span>
+          </button>
+
+          <div class="my-1 border-t border-slate-100"></div>
+
+          <button
+            id="menu-btn-catalogue"
+            type="button"
+            class="w-full text-left px-4 py-3 font-bold text-amber-700 hover:bg-amber-50 flex items-center justify-between transition"
+          >
+            <span>Télécharger catalogue</span>
+            <span class="text-amber-600 text-xs font-extrabold">↓</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section class="relative bg-brand-navy text-white overflow-hidden">
+  <!-- ================= HERO SECTION (ACCUEIL) ================= -->
+  <section id="accueil" class="page-section relative bg-brand-navy text-white overflow-hidden">
     <img
       src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=85"
       alt="Panneaux solaires et infrastructures énergétiques modernes"
@@ -109,7 +172,7 @@
             <a href="#devis" class="px-6 py-3.5 rounded-xl bg-brand-accent text-brand-navy font-bold text-sm hover:bg-brand-accentHover hover:text-white transition shadow-lg shadow-amber-500/25">
               Obtenir un devis gratuit
             </a>
-            <a href="#activites" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
+            <a href="#activites" id="hero-activities-link" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
               Découvrir nos expertises
             </a>
           </div>
@@ -135,7 +198,7 @@
             <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-xl h-48 sm:h-56">
               <img
                 src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80"
-                alt="Borne de recharge électrique"
+                alt="Voiture électrique branchée à une borne de recharge"
                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent"></div>
@@ -148,13 +211,13 @@
             <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-xl h-48 sm:h-56 sm:translate-y-4">
               <img
                 src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80"
-                alt="Installation de panneaux solaires"
+                alt="Maison équipée de panneaux solaires sur le toit"
                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent"></div>
               <div class="absolute bottom-3 left-3 right-3">
                 <span class="inline-block px-2 py-0.5 rounded bg-amber-500 text-brand-navy text-[10px] font-extrabold uppercase">Photovoltaïque</span>
-                <p class="text-sm font-bold text-white mt-1">Panneaux Solaires</p>
+                <p class="text-sm font-bold text-white mt-1">Maisons &amp; Panneaux Solaires</p>
               </div>
             </div>
 
@@ -190,26 +253,41 @@
   </section>
 
   <!-- ================= NOS 4 ACTIVITÉS ================= -->
-  <section id="activites" class="py-20 bg-white">
+  <section id="activites" class="page-section py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Nos Métiers</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Quatre piliers pour votre transition énergétique</h2>
-        <p class="text-slate-600 mt-3 leading-relaxed">
-          De l'étude technique jusqu'à l'exploitation sur le terrain, nos équipes qualifiées assurent la performance et la sécurité de vos équipements.
-        </p>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-full">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Nos Métiers</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Quatre piliers pour votre transition énergétique</h2>
+          <p class="text-slate-600 mt-3 leading-relaxed">
+            De l'étude technique jusqu'à l'exploitation sur le terrain, nos équipes qualifiées assurent la performance et la sécurité de vos équipements.
+          </p>
+        </div>
+
+        <!-- Raccourci visible quand on est verrouillé sur Nos activités -->
+        <button
+          id="back-to-home-inline"
+          type="button"
+          class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+        >
+          ← Retour à l'accueil
+        </button>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7 mt-12">
         <div class="rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
           <div class="relative h-48 overflow-hidden bg-brand-navy">
             <img
-              src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80"
-              alt="Station et borne de recharge pour véhicule électrique"
+              src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80"
+              alt="Voiture électrique branchée à une borne de recharge"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-amber-400 text-[11px] font-bold">01 • IRVE</span>
+            <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 text-brand-navy shadow-md border border-slate-200">
+              <img src="logo-elikya.png" alt="Elikya Énergies" class="h-4 w-auto object-contain" onerror="this.style.display='none'" />
+              <span class="text-[10px] font-extrabold tracking-tight">ELIKYA</span>
+            </span>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
@@ -227,8 +305,8 @@
         <div class="rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden hover:border-amber-400 hover:shadow-xl transition duration-300 group flex flex-col">
           <div class="relative h-48 overflow-hidden bg-brand-navy">
             <img
-              src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80"
-              alt="Parc et panneaux d'énergie renouvelable"
+              src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80"
+              alt="Maison équipée de panneaux solaires photovoltaïques"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 to-transparent"></div>
@@ -238,7 +316,7 @@
             <div>
               <h3 class="text-lg font-bold text-brand-navy">Panneaux Solaires</h3>
               <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
-                Dimensionnement et pose de centrales photovoltaïques en autoconsommation ou revente pour réduire durablement vos coûts énergétiques.
+                Pose de panneaux solaires sur toitures de maisons et bâtiments en autoconsommation ou revente pour réduire vos factures.
               </p>
             </div>
             <a href="#devis" class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-amber-600 group-hover:text-amber-700">
@@ -297,7 +375,7 @@
   </section>
 
   <!-- ================= NOS RÉALISATIONS ================= -->
-  <section id="realisations" class="py-20 bg-slate-50 border-y border-slate-200/80">
+  <section id="realisations" class="page-section py-20 bg-slate-50 border-y border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
@@ -320,7 +398,7 @@
   </section>
 
   <!-- ================= OFFRES D'EMPLOI & CANDIDATURES ================= -->
-  <section id="carrieres" class="py-20 bg-white">
+  <section id="carrieres" class="page-section py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Rejoignez l'équipe</span>
@@ -374,7 +452,7 @@
   </section>
 
   <!-- ================= DEMANDE DE DEVIS / CONTACT ================= -->
-  <section id="devis" class="py-20 bg-brand-navy text-white relative overflow-hidden">
+  <section id="devis" class="page-section py-20 bg-brand-navy text-white relative overflow-hidden">
     <img
       src="image-ep.jfif"
       alt="Éclairage public et infrastructures énergétiques"
@@ -450,6 +528,25 @@
     </div>
   </section>
 
+  <!-- ================= MODALES INFORMATIONS ================= -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative">
+      <button id="close-info-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold flex items-center justify-center">
+        ✕
+      </button>
+      <span id="modal-badge" class="inline-block px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">
+        Informations
+      </span>
+      <h3 id="modal-title" class="text-xl font-extrabold text-brand-navy mt-3">Titre</h3>
+      <div id="modal-body" class="mt-3 text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="modal-ok-btn" type="button" class="px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= FOOTER ================= -->
   <footer class="bg-slate-950 text-slate-400 py-10 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -474,15 +571,223 @@
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    const mobileBtn = document.getElementById("mobile-menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    // Gestion du verrouillage sur Nos activités
+    const backHomeInlineBtn = document.getElementById("back-to-home-inline");
+    const hamburgerDropdown = document.getElementById("hamburger-dropdown");
+    const hamburgerBtn = document.getElementById("hamburger-btn");
+
+    function closeHamburger() {
+      if (hamburgerDropdown) hamburgerDropdown.classList.add("hidden");
+      if (hamburgerBtn) hamburgerBtn.setAttribute("aria-expanded", "false");
     }
 
+    function lockOnActivities() {
+      document.body.classList.add("locked-activities");
+      if (backHomeInlineBtn) backHomeInlineBtn.classList.remove("hidden");
+      const actSec = document.getElementById("activites");
+      if (actSec) actSec.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: "instant" });
+      closeHamburger();
+    }
+
+    function unlockToHome() {
+      document.body.classList.remove("locked-activities");
+      if (backHomeInlineBtn) backHomeInlineBtn.classList.add("hidden");
+      closeHamburger();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function unlockAndScrollTo(selector) {
+      document.body.classList.remove("locked-activities");
+      if (backHomeInlineBtn) backHomeInlineBtn.classList.add("hidden");
+      closeHamburger();
+      const target = document.querySelector(selector);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 30);
+      }
+    }
+
+    if (hamburgerBtn && hamburgerDropdown) {
+      hamburgerBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isHidden = hamburgerDropdown.classList.contains("hidden");
+        hamburgerDropdown.classList.toggle("hidden", !isHidden);
+        hamburgerBtn.setAttribute("aria-expanded", String(isHidden));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!hamburgerDropdown.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+          closeHamburger();
+        }
+      });
+    }
+
+    // Boutons du menu 3 traits
+    const menuBtnAccueil = document.getElementById("menu-btn-accueil");
+    if (menuBtnAccueil) menuBtnAccueil.addEventListener("click", unlockToHome);
+
+    if (backHomeInlineBtn) backHomeInlineBtn.addEventListener("click", unlockToHome);
+
+    const brandHomeLink = document.getElementById("brand-home-link");
+    if (brandHomeLink) {
+      brandHomeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        unlockToHome();
+      });
+    }
+
+    const navHomeLink = document.getElementById("nav-home-link");
+    if (navHomeLink) {
+      navHomeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        unlockToHome();
+      });
+    }
+
+    // Cliquer sur Nos activités verrouille la vue uniquement sur #activites
+    const navActivitiesLink = document.getElementById("nav-activities-link");
+    if (navActivitiesLink) {
+      navActivitiesLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        lockOnActivities();
+      });
+    }
+
+    const heroActivitiesLink = document.getElementById("hero-activities-link");
+    if (heroActivitiesLink) {
+      heroActivitiesLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        lockOnActivities();
+      });
+    }
+
+    // Autres liens du menu principal : déverrouillent puis descendent à la section
+    const navProjectsLink = document.getElementById("nav-projects-link");
+    if (navProjectsLink) {
+      navProjectsLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        unlockAndScrollTo("#realisations");
+      });
+    }
+
+    const navJobsLink = document.getElementById("nav-jobs-link");
+    if (navJobsLink) {
+      navJobsLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        unlockAndScrollTo("#carrieres");
+      });
+    }
+
+    const navQuoteLink = document.getElementById("nav-quote-link");
+    if (navQuoteLink) {
+      navQuoteLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        unlockAndScrollTo("#devis");
+      });
+    }
+
+    // Modale Informations & Informations sur Elikia
+    const infoModal = document.getElementById("info-modal");
+    const modalBadge = document.getElementById("modal-badge");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+
+    function openInfoModal(badge, title, htmlContent) {
+      closeHamburger();
+      if (modalBadge) modalBadge.textContent = badge;
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalBody) modalBody.innerHTML = htmlContent;
+      if (infoModal) infoModal.classList.remove("hidden");
+    }
+
+    function closeInfoModal() {
+      if (infoModal) infoModal.classList.add("hidden");
+    }
+
+    const menuBtnInfos = document.getElementById("menu-btn-infos");
+    if (menuBtnInfos) {
+      menuBtnInfos.addEventListener("click", () => {
+        openInfoModal(
+          "Informations",
+          "Informations pratiques & zones d'intervention",
+          `
+            <p><strong>Zones couvertes :</strong> Normandie, Grand Est (notamment Nancy) et interventions sur mesure en France.</p>
+            <p><strong>Publics accompagnés :</strong> Entreprises, collectivités locales, syndics de copropriété et particuliers.</p>
+            <p><strong>Prestations :</strong> Étude technique, pose, mise en service, conformité et contrats de maintenance préventive/curative.</p>
+          `
+        );
+      });
+    }
+
+    const menuBtnElikia = document.getElementById("menu-btn-elikya");
+    if (menuBtnElikia) {
+      menuBtnElikia.addEventListener("click", () => {
+        openInfoModal(
+          "Informations sur Elikia",
+          "Elikya Énergies — Transition & Infrastructures",
+          `
+            <p><strong>Elikya Énergies</strong> déploie des solutions durables et fiables autour de quatre expertises clés :</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Bornes Électriques (IRVE) :</strong> infrastructures de recharge pour flottes, parkings et particuliers.</li>
+              <li><strong>Panneaux Solaires :</strong> installations photovoltaïques sur maisons et bâtiments.</li>
+              <li><strong>Éclairage Public :</strong> modernisation LED, candélabres solaires et voiries.</li>
+              <li><strong>Maintenance Technique :</strong> exploitation, contrôle et dépannage rapide.</li>
+            </ul>
+          `
+        );
+      });
+    }
+
+    const closeInfoBtn = document.getElementById("close-info-modal");
+    const modalOkBtn = document.getElementById("modal-ok-btn");
+    if (closeInfoBtn) closeInfoBtn.addEventListener("click", closeInfoModal);
+    if (modalOkBtn) modalOkBtn.addEventListener("click", closeInfoModal);
+    if (infoModal) {
+      infoModal.addEventListener("click", (e) => {
+        if (e.target === infoModal) closeInfoModal();
+      });
+    }
+
+    // Télécharger catalogue
+    const menuBtnCatalogue = document.getElementById("menu-btn-catalogue");
+    if (menuBtnCatalogue) {
+      menuBtnCatalogue.addEventListener("click", () => {
+        closeHamburger();
+        const catalogueText = [
+          "CATALOGUE ELIKYA ENERGIES",
+          "========================================",
+          "",
+          "1. BORNES ELECTRIQUES (IRVE)",
+          "   - Bornes AC/DC pour parkings d'entreprises, coproprietes et particuliers",
+          "   - Etude de puissance, raccordement, gestion de charge et mise en service",
+          "",
+          "2. PANNEAUX SOLAIRES",
+          "   - Pose sur toitures de maisons et batiments",
+          "   - Autoconsommation, revente du surplus et suivi de production",
+          "",
+          "3. ECLAIRAGE PUBLIC",
+          "   - Modernisation LED, candelambres autonomes solaires et reseaux exterieurs",
+          "",
+          "4. MAINTENANCE TECHNIQUE",
+          "   - Contrats de maintenance preventive, diagnostic et depannage"
+        ].join("\n");
+
+        const blob = new Blob([catalogueText], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Catalogue-Elikya-Energies.txt";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // Images par défaut selon la catégorie
     const CATEGORY_IMAGES = {
-      "Bornes électriques": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80",
-      "Panneaux solaires": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80",
+      "Bornes électriques": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80",
+      "Panneaux solaires": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80",
       "Éclairage public": "image-ep.jfif",
       "Maintenance": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80"
     };
@@ -502,10 +807,10 @@
         description: "Installation complète, raccordement TGBT, gestion dynamique de charge et mise en service pour une flotte d'entreprise."
       },
       {
-        titre: "Centrale photovoltaïque en autoconsommation 100 kWc",
+        titre: "Installation solaire sur toitures résidentielles & bâtiments",
         categorie: "Panneaux solaires",
         lieu: "Grand Est (Nancy)",
-        description: "Pose sur toiture industrielle avec suivi de production en temps réel et réduction de 45 % de la facture électrique."
+        description: "Pose de panneaux solaires sur maisons et bâtiments avec suivi de production en temps réel et réduction de la facture électrique."
       },
       {
         titre: "Rénovation LED & candélabres solaires",
