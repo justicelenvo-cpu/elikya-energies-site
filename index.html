@@ -64,8 +64,8 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 
 /* Bandeau */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
-.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1),visibility .6s;transform:scale(1.04);background:var(--dark) center/cover no-repeat}
-.slide.on{opacity:1;visibility:visible;transform:scale(1)}
+.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1),visibility .6s;transform:scale(1.04);background:var(--dark) center/cover no-repeat}
+.slide.on{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
 .slide::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .slide .wrap{position:relative;padding-bottom:9rem;width:100%}
 .slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
@@ -129,6 +129,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .preview button{background:none;border:0;color:#b91c1c;text-decoration:underline;font-size:.7rem;cursor:pointer;padding:0}
 .job{border:1px solid var(--line);border-radius:8px;padding:2rem;display:grid;gap:1rem;background:var(--dark)}
 .job ul{margin:0;padding-left:1.2rem;color:var(--grey);font-size:.95rem}
+.section-photo{width:100%;height:13.5rem;object-fit:cover;border-radius:6px;margin-top:.25rem}
 .contact a{margin-right:1.2rem;font-weight:600}
 
 footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
@@ -209,6 +210,7 @@ footer .wrap{display:grid;gap:1.5rem}
         <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France, réparties en 4 secteurs.</p>
         <ul><li>Rémunération : fixe + prime d'intervention</li><li>Carte carburant fournie</li></ul>
         <button type="button" id="postuler-irve" class="btn main sm" style="justify-self:start">Postuler à ce poste</button>
+        <img src="https://plus.unsplash.com/premium_photo-1678766822040-f164a7d3299a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Technicien terrain portant un casque blanc et un gilet de sécurité intervenant sur le câblage" class="section-photo" loading="lazy" />
       </article>
       <div class="card">
         <h3 style="font-size:1.25rem;margin-bottom:1rem">Déposer une candidature</h3>
@@ -240,7 +242,8 @@ footer .wrap{display:grid;gap:1.5rem}
         <p class="eyebrow">Devis</p>
         <h2 class="big">Parlez-nous de votre projet.</h2>
         <p class="lead">Borne, panneaux solaires, éclairage ou maintenance : décrivez votre besoin et nous revenons vers vous avec une proposition.</p>
-        <div class="contact" id="contact-devis" style="margin-top:1.5rem"></div>
+        <img src="https://media.istockphoto.com/id/2204309551/photo/meeting-women-and-business-people-with-laptop-in-office-investment-project-and-discussion.jpg?s=612x612&w=0&k=20&c=GG7ASl_Xz18rQXAAW7UAeY5Kw9D80_EuRVwsgp_0t00=" alt="Échange autour d'un projet avec une interlocutrice devant un ordinateur portable" class="section-photo" style="margin-top:1.5rem" loading="lazy" />
+        <div class="contact" id="contact-devis" style="margin-top:1.25rem"></div>
       </div>
       <div class="card">
         <form id="quote-form">
@@ -365,12 +368,33 @@ POLES.forEach((p, i) => {
   hero.appendChild(s);
 });
 const dots = el('div', 'dots'); const dw = el('div', 'wrap'); dots.appendChild(dw); hero.appendChild(dots);
-const slides = hero.querySelectorAll('.slide'); let cur = 0, timer = null;
-slides.forEach((_, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Diapositive ' + (i + 1)); b.addEventListener('click', () => { show(i); restart(); }); dw.appendChild(b); });
-function show(i) { cur = i; slides.forEach((s, k) => s.classList.toggle('on', k === i)); dw.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); }
-function restart() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((cur + 1) % slides.length), 5000); }
-show(0); restart();
-hero.addEventListener('mouseenter', () => clearInterval(timer)); hero.addEventListener('mouseleave', restart);
+const slides = Array.from(hero.querySelectorAll('.slide'));
+const dotButtons = [];
+let cur = 0;
+slides.forEach((_, i) => {
+  const b = el('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Diapositive ' + (i + 1));
+  b.addEventListener('click', () => { show(i); startHeroLoop(); });
+  dw.appendChild(b);
+  dotButtons.push(b);
+});
+function show(i) {
+  cur = ((i % slides.length) + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  dotButtons.forEach((b, k) => b.classList.toggle('on', k === cur));
+}
+let heroPaused = false;
+function startHeroLoop() {
+  if (window.__elikyaHeroTimer) clearInterval(window.__elikyaHeroTimer);
+  window.__elikyaHeroTimer = setInterval(() => {
+    if (!heroPaused && !document.hidden) show(cur + 1);
+  }, 5000);
+}
+show(0);
+startHeroLoop();
+hero.addEventListener('mouseenter', () => { heroPaused = true; });
+hero.addEventListener('mouseleave', () => { heroPaused = false; });
 
 // ===== Valeurs, pôles, chiffres =====
 VALUES.forEach(([n, t, d]) => $('values').appendChild(el('div', '', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`)));
