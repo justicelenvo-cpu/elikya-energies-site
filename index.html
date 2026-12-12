@@ -101,6 +101,7 @@
         <a href="#activites" id="nav-activities-link" class="hover:text-brand-navy transition">Solutions</a>
         <a href="#realisations" id="nav-projects-link" class="hover:text-brand-navy transition">Réalisations</a>
         <a href="#carrieres" id="nav-jobs-link" class="hover:text-brand-navy transition">Offres d'emploi</a>
+        <a href="#mentions-legales" id="nav-legal-link" class="hover:text-brand-navy transition">Mentions légales</a>
         <a href="#devis" id="nav-quote-link" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-accent text-brand-navy font-bold hover:bg-brand-accentHover hover:text-white transition shadow-sm">
           Demander un devis
         </a>
@@ -148,6 +149,15 @@
           >
             <span>Nos 4 pôles d'expertise</span>
             <span class="text-slate-400 text-xs">★</span>
+          </button>
+
+          <button
+            id="menu-btn-legal"
+            type="button"
+            class="w-full text-left px-4 py-3 font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-between transition"
+          >
+            <span>Mentions légales &amp; données</span>
+            <span class="text-slate-400 text-xs">§</span>
           </button>
 
           <div class="my-1 border-t border-slate-100"></div>
@@ -512,6 +522,13 @@
               <textarea name="message" rows="3" placeholder="Habilitations électriques, expérience terrain, secteur géographique..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-navy"></textarea>
             </div>
 
+            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer select-none pt-1">
+              <input type="checkbox" id="consent-job" required class="mt-0.5 rounded border-slate-300 text-brand-navy focus:ring-brand-navy" />
+              <span>
+                J'accepte que <strong>Groupe Elikia Énergie</strong> enregistre et traite mes informations de candidature conformément aux <a href="#mentions-legales" class="open-legal-link font-bold text-brand-navy underline">mentions légales et conditions de conservation des données</a>. *
+              </span>
+            </label>
+
             <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy text-white font-bold text-sm hover:bg-brand-blue transition">
               Envoyer ma candidature
             </button>
@@ -643,6 +660,13 @@
               <textarea name="message" rows="3" placeholder="Précisez la ville, le nombre de bornes ou de panneaux, la puissance souhaitée ou vos besoins de maintenance..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy"></textarea>
             </div>
 
+            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="consent-quote" required class="mt-0.5 rounded border-slate-300 text-brand-navy focus:ring-brand-navy" />
+              <span>
+                Acceptez-vous de fournir vos informations de contact ainsi que les 4 photos du site afin que <strong>Groupe Elikia Énergie</strong> étudie et traite votre demande de devis ? Voir les <a href="#mentions-legales" class="open-legal-link font-bold text-brand-navy underline">mentions légales et la conservation des données</a>. *
+              </span>
+            </label>
+
             <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-accent text-brand-navy font-extrabold text-sm hover:bg-brand-accentHover hover:text-white transition shadow-md">
               Envoyer ma demande de devis
             </button>
@@ -654,13 +678,98 @@
     </div>
   </section>
 
+  <!-- ================= SOUS-SECTION 5 : MENTIONS LÉGALES & CONSERVATION DES DONNÉES ================= -->
+  <section id="mentions-legales" class="page-section py-20 bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-slate-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Informations légales</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-1.5">Mentions légales &amp; conservation des données</h2>
+          <p class="text-slate-600 text-sm mt-2">Transparence sur l'identité de l'entreprise, la création du site et le traitement de vos données.</p>
+        </div>
+
+        <button
+          type="button"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue transition shadow-sm"
+        >
+          ← Retour à l'accueil
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-10">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-brand-navy text-amber-400 text-[11px] font-bold">01 • Entreprise</span>
+          <h3 class="text-lg font-extrabold text-brand-navy">Nom &amp; identité</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Le site <strong>groupeelikiaenergie.com</strong> est édité par <strong>Groupe Elikia Énergie</strong>.
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Contact :</strong> contact@groupeelikiaenergie.com<br />
+            <strong>Domaines :</strong> Bornes électriques (IRVE), panneaux solaires, éclairage public et maintenance technique.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-brand-navy text-sky-400 text-[11px] font-bold">02 • Création &amp; Technique</span>
+          <h3 class="text-lg font-extrabold text-brand-navy">Création &amp; infrastructure</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Conception et mise en ligne web assurées pour <strong>Groupe Elikia Énergie</strong>, avec diffusion web et stockage des demandes/photos via des services cloud dédiés.
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Les 4 photos d'espace transmises lors d'une demande de devis servent exclusivement à l'analyse technique de l'installation.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-brand-navy text-emerald-400 text-[11px] font-bold">03 • Données</span>
+          <h3 class="text-lg font-extrabold text-brand-navy">Conservation des données</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Les informations saisies (nom, coordonnées, détails du projet, photos, candidatures) ne sont collectées qu'avec votre accord pour traiter votre demande ou votre candidature.
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Elles sont conservées uniquement le temps nécessaire au suivi commercial, technique ou au recrutement. Vous pouvez demander l'accès, la rectification ou la suppression de vos données à <strong>contact@groupeelikiaenergie.com</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BANDEAU DE CONSENTEMENT ================= -->
+  <div
+    id="consent-banner"
+    class="fixed bottom-4 left-4 right-4 z-40 max-w-4xl mx-auto rounded-2xl bg-brand-navy/95 backdrop-blur-md text-white border border-white/15 p-4 sm:p-5 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+  >
+    <div class="text-xs text-slate-200 leading-relaxed">
+      <strong class="text-amber-400 font-extrabold">Confidentialité &amp; informations :</strong>
+      Acceptez-vous l'utilisation du site et le traitement de vos informations lorsque vous soumettez un devis ou une candidature ? Consultez nos
+      <a href="#mentions-legales" class="open-legal-link underline font-bold text-white hover:text-amber-300">mentions légales et conditions de conservation des données</a>.
+    </div>
+    <div class="flex items-center gap-2.5 shrink-0">
+      <a href="#mentions-legales" class="open-legal-link px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
+        Lire les mentions
+      </a>
+      <button
+        id="accept-consent-btn"
+        type="button"
+        class="px-4 py-2 rounded-xl bg-brand-accent text-brand-navy text-xs font-extrabold hover:bg-brand-accentHover hover:text-white transition"
+      >
+        J'accepte
+      </button>
+    </div>
+  </div>
+
   <!-- ================= FOOTER ================= -->
   <footer class="bg-slate-950 text-slate-400 py-10 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <span class="font-bold text-white">GROUPE ELIKIA ÉNERGIE</span> — Bornes électriques, Panneaux solaires, Éclairage public &amp; Maintenance.
       </div>
-      <div>© <span id="year"></span> Groupe Elikia Énergie (groupeelikiaenergie.com). Tous droits réservés.</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#mentions-legales" id="footer-legal-link" class="open-legal-link text-amber-400 hover:underline font-semibold">
+          Mentions légales &amp; conservation des données
+        </a>
+        <span>© <span id="year"></span> Groupe Elikia Énergie (groupeelikiaenergie.com). Tous droits réservés.</span>
+      </div>
     </div>
   </footer>
 
@@ -676,7 +785,25 @@
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-    // ================= 2. VUE ISOLÉE & MENU RAPIDE =================
+    // ================= 2. BANDEAU DE CONSENTEMENT =================
+    const consentBanner = document.getElementById('consent-banner');
+    const acceptConsentBtn = document.getElementById('accept-consent-btn');
+    const CONSENT_STORAGE_KEY = 'elikia_consent_accepted_v1';
+
+    try {
+      if (localStorage.getItem(CONSENT_STORAGE_KEY) === 'true' && consentBanner) {
+        consentBanner.classList.add('hidden');
+      }
+    } catch (_) {}
+
+    acceptConsentBtn?.addEventListener('click', () => {
+      try {
+        localStorage.setItem(CONSENT_STORAGE_KEY, 'true');
+      } catch (_) {}
+      consentBanner?.classList.add('hidden');
+    });
+
+    // ================= 3. VUE ISOLÉE & MENU RAPIDE =================
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const hamburgerDropdown = document.getElementById('hamburger-dropdown');
     const backHomeBtns = document.querySelectorAll('.back-home-btn');
@@ -760,6 +887,11 @@
       lockSection('activites');
     });
 
+    document.getElementById('menu-btn-legal')?.addEventListener('click', () => {
+      hamburgerDropdown?.classList.add('hidden');
+      lockSection('mentions-legales');
+    });
+
     document.getElementById('menu-btn-catalogue')?.addEventListener('click', () => {
       hamburgerDropdown?.classList.add('hidden');
       alert('Le catalogue PDF Groupe Elikia Énergie sera bientôt disponible en téléchargement direct.');
@@ -782,6 +914,17 @@
       e.preventDefault();
       lockSection('carrieres');
       renderJobs();
+    });
+    document.getElementById('nav-legal-link')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      lockSection('mentions-legales');
+    });
+
+    document.querySelectorAll('.open-legal-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        lockSection('mentions-legales');
+      });
     });
 
     document.getElementById('brand-home-link')?.addEventListener('click', (e) => {
@@ -816,7 +959,7 @@
       });
     });
 
-    // ================= 3. RÉALISATIONS & FILTRES =================
+    // ================= 4. RÉALISATIONS & FILTRES =================
     const PROJECTS_DATA = [
       {
         title: 'Parking Entreprise — Bornes IRVE 22 kW',
@@ -899,7 +1042,7 @@
 
     renderProjects('all');
 
-    // ================= 4. OFFRES D'EMPLOI & CANDIDATURES =================
+    // ================= 5. OFFRES D'EMPLOI & CANDIDATURES =================
     const JOBS_DATA = [
       {
         title: 'Technicien Installateur IRVE (Bornes Électriques)',
@@ -960,11 +1103,19 @@
 
     const applicationForm = document.getElementById('application-form');
     const applicationFeedback = document.getElementById('application-feedback');
+    const consentJobInput = document.getElementById('consent-job');
 
     applicationForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!(applicationForm instanceof HTMLFormElement) || !applicationFeedback) return;
       applicationFeedback.classList.add('hidden');
+
+      if (!(consentJobInput instanceof HTMLInputElement) || !consentJobInput.checked) {
+        applicationFeedback.textContent = 'Veuillez accepter le traitement de vos informations de candidature avant envoi.';
+        applicationFeedback.className = 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-800 border border-red-200';
+        applicationFeedback.classList.remove('hidden');
+        return;
+      }
 
       const formData = new FormData(applicationForm);
       const payload = {
@@ -992,7 +1143,7 @@
       if (posteInput instanceof HTMLInputElement) posteInput.value = 'Candidature spontanée';
     });
 
-    // ================= 5. GESTION DES 4 PHOTOS DU SITE =================
+    // ================= 6. GESTION DES 4 PHOTOS DU SITE =================
     const photoInputs = Array.from(document.querySelectorAll('.site-photo-input')).filter(
       (el) => el instanceof HTMLInputElement
     );
@@ -1054,9 +1205,10 @@
       });
     });
 
-    // ================= 6. ENVOI DEVIS + UPLOAD VERS DEVIS-PHOTOS =================
+    // ================= 7. ENVOI DEVIS + UPLOAD VERS DEVIS-PHOTOS =================
     const quoteForm = document.getElementById('quote-form');
     const quoteFeedback = document.getElementById('quote-feedback');
+    const consentQuoteInput = document.getElementById('consent-quote');
 
     function showQuoteFeedback(message, isSuccess) {
       if (!quoteFeedback) return;
@@ -1105,6 +1257,11 @@
       e.preventDefault();
       if (!(quoteForm instanceof HTMLFormElement)) return;
       quoteFeedback?.classList.add('hidden');
+
+      if (!(consentQuoteInput instanceof HTMLInputElement) || !consentQuoteInput.checked) {
+        showQuoteFeedback('Veuillez accepter de fournir vos informations et les 4 photos pour envoyer votre demande.', false);
+        return;
+      }
 
       const validFiles = selectedPhotos.filter((f) => f instanceof File);
       if (validFiles.length !== 4) {
