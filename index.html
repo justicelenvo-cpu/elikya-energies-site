@@ -64,8 +64,8 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 
 /* Bandeau */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
-.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;background:var(--dark) center/cover no-repeat}
-.slide.on{opacity:1;visibility:visible}
+.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1),visibility .6s;transform:scale(1.04);background:var(--dark) center/cover no-repeat}
+.slide.on{opacity:1;visibility:visible;transform:scale(1)}
 .slide::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .slide .wrap{position:relative;padding-bottom:9rem;width:100%}
 .slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
@@ -135,7 +135,7 @@ footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-s
 footer .wrap{display:grid;gap:1.5rem}
 .footer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem}
 .legal{display:grid;gap:.6rem;max-width:50rem;margin-top:.5rem}.legal strong{color:#fff}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -355,7 +355,7 @@ window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
 menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } });
 
-// ===== Bandeau plein écran =====
+// ===== Bandeau plein écran (défilement dynamique toutes les 5 secondes) =====
 const hero = $('accueil');
 POLES.forEach((p, i) => {
   const s = el('div', 'slide' + (i === 0 ? ' on' : ''));
@@ -368,7 +368,7 @@ const dots = el('div', 'dots'); const dw = el('div', 'wrap'); dots.appendChild(d
 const slides = hero.querySelectorAll('.slide'); let cur = 0, timer = null;
 slides.forEach((_, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Diapositive ' + (i + 1)); b.addEventListener('click', () => { show(i); restart(); }); dw.appendChild(b); });
 function show(i) { cur = i; slides.forEach((s, k) => s.classList.toggle('on', k === i)); dw.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); }
-function restart() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((cur + 1) % slides.length), 6500); }
+function restart() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((cur + 1) % slides.length), 5000); }
 show(0); restart();
 hero.addEventListener('mouseenter', () => clearInterval(timer)); hero.addEventListener('mouseleave', restart);
 
