@@ -540,7 +540,7 @@
     </div>
   </section>
 
-  <!-- ================= SOUS-SECTION 4 : DEVIS + 4 PHOTOS ================= -->
+  <!-- ================= SOUS-SECTION 4 : DEVIS + PACKS P1, P2, P3 + 4 PHOTOS ================= -->
   <section id="devis" class="page-section py-20 bg-brand-navy text-white relative overflow-hidden">
     <img
       src="image-ep.jfif"
@@ -548,20 +548,38 @@
       class="absolute inset-0 w-full h-full object-cover opacity-15"
     />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
         <div class="lg:col-span-5 space-y-5">
           <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Sous-section • Devis</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold">Demander une étude ou un devis</h2>
           <p class="text-slate-300 text-sm leading-relaxed">
-            Ajoutez <strong class="text-white">4 photos de l'espace d'installation</strong> pour préparer un chiffrage précis et rapide.
+            Chaque installation de borne inclut la <strong class="text-white">borne + différentiel + disjoncteur</strong>, avec <strong class="text-amber-300">5 m de câble fournis</strong>.
           </p>
-          <div class="space-y-3 pt-2 text-sm text-slate-300">
+
+          <!-- Présentation des packs résidentiels P1, P2, P3 -->
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-2.5 text-xs">
+            <div class="font-extrabold text-amber-400 uppercase tracking-wider">Packs Résidentiels (5 m de câble fournis)</div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+              <div class="font-bold text-white">Pack P1 — Résidentiel</div>
+              <div class="text-slate-300 mt-0.5">Borne + différentiel + disjoncteur + 5 m de câble fournis.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+              <div class="font-bold text-white">Pack P2 — Résidentiel</div>
+              <div class="text-slate-300 mt-0.5">Borne + différentiel + disjoncteur + 5 m de câble fournis.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+              <div class="font-bold text-white">Pack P3 — Résidentiel</div>
+              <div class="text-slate-300 mt-0.5">Borne + différentiel + disjoncteur + 5 m de câble fournis.</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1 text-xs sm:text-sm text-slate-300">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
-              <span>Bornes électriques, panneaux solaires, éclairage public &amp; maintenance</span>
+              <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
+              <span>4 photos de l'espace d'installation obligatoires</span>
             </div>
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
+              <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 font-bold">✓</span>
               <span>Contact : <strong class="text-white">contact@groupeelikiaenergie.com</strong></span>
             </div>
           </div>
@@ -591,14 +609,31 @@
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Domaine concerné *</label>
-              <select name="service" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy">
-                <option value="Bornes électriques">Bornes de recharge électrique (IRVE)</option>
-                <option value="Panneaux solaires">Panneaux solaires photovoltaïques</option>
-                <option value="Éclairage public">Éclairage public &amp; extérieur</option>
-                <option value="Maintenance">Maintenance &amp; dépannage technique</option>
-              </select>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Domaine concerné *</label>
+                <select name="service" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy">
+                  <option value="Bornes électriques">Bornes de recharge électrique (IRVE)</option>
+                  <option value="Panneaux solaires">Panneaux solaires photovoltaïques</option>
+                  <option value="Éclairage public">Éclairage public &amp; extérieur</option>
+                  <option value="Maintenance">Maintenance &amp; dépannage technique</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pack résidentiel (câble 5 m inclus) *</label>
+                <select id="pack-select" name="pack_residentiel" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy">
+                  <option value="Pack P1 (borne + différentiel + disjoncteur + 5 m câble fournis)">Pack P1 — 5 m de câble fournis</option>
+                  <option value="Pack P2 (borne + différentiel + disjoncteur + 5 m câble fournis)">Pack P2 — 5 m de câble fournis</option>
+                  <option value="Pack P3 (borne + différentiel + disjoncteur + 5 m câble fournis)">Pack P3 — 5 m de câble fournis</option>
+                  <option value="Autre configuration / Hors pack résidentiel">Autre configuration / Hors pack</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Message invitant le client à préciser son choix de pack -->
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 leading-relaxed">
+              <strong class="font-extrabold">Précision importante :</strong> Merci de préciser dans les détails ci-dessous le <strong>choix de votre pack (P1, P2 ou P3)</strong>, le type d'installation (borne + différentiel + disjoncteur) ainsi que la longueur de câble estimée (<strong>5 m sont fournis</strong> dans le pack ; précisez si vous avez besoin de plus ou d'une configuration particulière).
             </div>
 
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
@@ -656,14 +691,14 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Détails du projet</label>
-              <textarea name="message" rows="3" placeholder="Précisez la ville, le nombre de bornes ou de panneaux, la puissance souhaitée ou vos besoins de maintenance..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy"></textarea>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Détails du projet (précisez votre pack P1, P2 ou P3 &amp; distance câble) *</label>
+              <textarea name="message" rows="3" placeholder="Ex. Je choisis le Pack P2 (borne + différentiel + disjoncteur, 5 m de câble fournis). Distance estimée entre le tableau et la borne : ... Ville : ..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-brand-navy"></textarea>
             </div>
 
             <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer select-none">
               <input type="checkbox" id="consent-quote" required class="mt-0.5 rounded border-slate-300 text-brand-navy focus:ring-brand-navy" />
               <span>
-                Acceptez-vous de fournir vos informations de contact ainsi que les 4 photos du site afin que <strong>Groupe Elikia Énergie</strong> étudie et traite votre demande de devis ? Voir les <a href="#mentions-legales" class="open-legal-link font-bold text-brand-navy underline">mentions légales et la conservation des données</a>. *
+                Acceptez-vous de fournir vos informations de contact, le choix de votre pack et les 4 photos du site afin que <strong>Groupe Elikia Énergie</strong> étudie et traite votre demande de devis ? Voir les <a href="#mentions-legales" class="open-legal-link font-bold text-brand-navy underline">mentions légales et la conservation des données</a>. *
               </span>
             </label>
 
@@ -724,7 +759,7 @@
           <span class="inline-block px-2.5 py-1 rounded-md bg-brand-navy text-emerald-400 text-[11px] font-bold">03 • Données</span>
           <h3 class="text-lg font-extrabold text-brand-navy">Conservation des données</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Les informations saisies (nom, coordonnées, détails du projet, photos, candidatures) ne sont collectées qu'avec votre accord pour traiter votre demande ou votre candidature.
+            Les informations saisies (nom, coordonnées, choix de pack, détails du projet, photos, candidatures) ne sont collectées qu'avec votre accord pour traiter votre demande ou votre candidature.
           </p>
           <p class="text-xs text-slate-600 leading-relaxed">
             Elles sont conservées uniquement le temps nécessaire au suivi commercial, technique ou au recrutement. Vous pouvez demander l'accès, la rectification ou la suppression de vos données à <strong>contact@groupeelikiaenergie.com</strong>.
@@ -1209,6 +1244,7 @@
     const quoteForm = document.getElementById('quote-form');
     const quoteFeedback = document.getElementById('quote-feedback');
     const consentQuoteInput = document.getElementById('consent-quote');
+    const packSelect = document.getElementById('pack-select');
 
     function showQuoteFeedback(message, isSuccess) {
       if (!quoteFeedback) return;
@@ -1285,9 +1321,13 @@
         const photoUrls = await uploadFourPhotosToSupabase(validFiles);
 
         const formData = new FormData(quoteForm);
+        const packChoice = packSelect instanceof HTMLSelectElement
+          ? packSelect.value
+          : (formData.get('pack_residentiel') || '').toString().trim();
         const baseMessage = (formData.get('message') || '').toString().trim();
         const photosSummary = `Photos espace (4): ${photoUrls.join(' | ')}`;
-        const fullMessage = baseMessage ? `${baseMessage}\n\n${photosSummary}` : photosSummary;
+        const packLine = packChoice ? `Pack choisi : ${packChoice}` : '';
+        const combinedMessage = [packLine, baseMessage, photosSummary].filter(Boolean).join('\n\n');
 
         const payload = {
           nom: (formData.get('nom') || '').toString().trim(),
@@ -1295,7 +1335,7 @@
           email: (formData.get('email') || '').toString().trim(),
           telephone: (formData.get('telephone') || '').toString().trim(),
           service: (formData.get('service') || '').toString().trim(),
-          message: fullMessage
+          message: combinedMessage
         };
 
         const { error: insertError } = await supabaseClient
@@ -1306,7 +1346,7 @@
           throw new Error(`Erreur base de données: ${insertError.message}`);
         }
 
-        showQuoteFeedback('Votre demande de devis et vos 4 photos ont bien été envoyées !', true);
+        showQuoteFeedback('Votre demande de devis, le choix de votre pack et vos 4 photos ont bien été envoyés !', true);
         quoteForm.reset();
         selectedPhotos.fill(null);
         document.querySelectorAll('.photo-preview-box').forEach((el) => el.remove());
