@@ -21,6 +21,15 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--black);color:var(--white);line-height:1.6;overflow-x:clip}
+body.section-locked{overflow:hidden;height:100vh;height:100svh}
+body.section-locked main{position:fixed;inset:4.5rem 0 0 0;overflow-y:auto;z-index:30;background:var(--black)}
+body.section-locked main > section:not(.locked-target),
+body.section-locked main > div > section:not(.locked-target){display:none!important}
+body.section-locked main > div:not(:has(.locked-target)){display:none!important}
+body.section-locked .locked-target{min-height:calc(100svh - 4.5rem)}
+body.section-locked footer{display:none!important}
+.exit-lock-bar{display:none;padding:1rem 0}
+body.section-locked .exit-lock-bar{display:flex;justify-content:flex-end}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
@@ -40,7 +49,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 
 /* En-tête */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
-header.solid{background:rgba(10,10,10,.96);border-bottom:1px solid var(--line)}
+header.solid,body.section-locked header{background:rgba(10,10,10,.96);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif}
 .brand img{height:2.4rem;width:auto}
@@ -173,6 +182,7 @@ footer .wrap{display:grid;gap:1.5rem}
 
 <section class="sec light" id="packs" style="padding-top:0">
   <div class="wrap" style="border-top:1px solid #ddd;padding-top:5rem">
+    <div class="exit-lock-bar"><button type="button" class="btn sm exit-sub-btn">Quitter la section</button></div>
     <p class="eyebrow">Bornes résidentielles</p>
     <h2 class="big">Packs P1, P2 et P3</h2>
     <p class="lead">Chaque pack comprend la borne, le différentiel, le disjoncteur et 5 m de câble.</p>
@@ -190,6 +200,7 @@ footer .wrap{display:grid;gap:1.5rem}
 
 <section class="sec" id="emploi">
   <div class="wrap">
+    <div class="exit-lock-bar"><button type="button" class="btn sm exit-sub-btn">Quitter la section</button></div>
     <p class="eyebrow">Recrutement</p>
     <h2 class="big">Rejoignez les équipes terrain.</h2>
     <div class="two" style="margin-top:3rem">
@@ -223,6 +234,7 @@ footer .wrap{display:grid;gap:1.5rem}
 
 <section class="sec light" id="devis">
   <div class="wrap">
+    <div class="exit-lock-bar"><button type="button" class="btn sm exit-sub-btn">Quitter la section</button></div>
     <div class="two">
       <div>
         <p class="eyebrow">Devis</p>
@@ -295,7 +307,7 @@ const IMAGES = {
   bornes:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1600&q=80',
   solaire:'https://valsaeng.co.za/wp-content/uploads/2025/07/new-rib-wide-deck-wide-span-roof-3.webp',
   eclairage:'https://sunco.com/cdn/shop/files/58pic1-1036x518_1920x.png',
-  maintenance:''
+  maintenance:'https://www.vistaprojects.com/wp-content/uploads/2026/01/industrial-equipment-maintenance-schedule-electrical-inspection.jpg-scaled.jpg'
 };
 // { P1:{puissance:'', reseau:'', usage:'', tarif:''}, P2:{...}, P3:{...} }
 const PACKS_DATA = {};
@@ -366,9 +378,36 @@ NUMS.forEach(([n, t]) => $('nums').appendChild(el('div', '', `<strong>${n}</stro
 POLES.forEach((p, i) => {
   const sec = el('section', 'pole' + (i % 2 ? ' rev' : '') + (i % 2 ? ' light' : '')); sec.id = p.id;
   const pic = el('div', 'pic'); pic.setAttribute('style', bg(IMAGES[p.id])); pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', p.titre);
-  const t = el('div', 'txt', `<p class="eyebrow">${p.label}</p><h2>${p.titre}</h2><ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
+  const t = el('div', 'txt', `<div class="exit-lock-bar"><button type="button" class="btn sm exit-sub-btn">Quitter la section</button></div><p class="eyebrow">${p.label}</p><h2>${p.titre}</h2><ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
     <div><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a></div>`);
   sec.append(pic, t); $('poles').appendChild(sec);
+});
+
+// ===== Verrouillage des sous-sections (blocage du défilement de la page) =====
+const LOCKABLE_IDS = new Set(['bornes', 'solaire', 'eclairage', 'maintenance', 'packs', 'emploi', 'devis']);
+
+function lockSubSection(id) {
+  if (!LOCKABLE_IDS.has(id)) return unlockSubSection();
+  document.querySelectorAll('.locked-target').forEach((el) => el.classList.remove('locked-target'));
+  const target = $(id);
+  if (!target) return;
+  target.classList.add('locked-target');
+  document.body.classList.add('section-locked');
+  const mainEl = document.querySelector('main');
+  if (mainEl) mainEl.scrollTop = 0;
+}
+
+function unlockSubSection(scrollToId = null) {
+  document.body.classList.remove('section-locked');
+  document.querySelectorAll('.locked-target').forEach((el) => el.classList.remove('locked-target'));
+  if (scrollToId) {
+    const elTarget = $(scrollToId);
+    if (elTarget) elTarget.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+document.querySelectorAll('.exit-sub-btn').forEach((btn) => {
+  btn.addEventListener('click', () => unlockSubSection());
 });
 
 // ===== Packs =====
@@ -406,6 +445,7 @@ if (SITE_CONFIG.email || SITE_CONFIG.whatsapp) $('photos-hint').textContent += '
 })();
 
 function openLegalSection() {
+  unlockSubSection();
   const legalEl = $('legal-body');
   if (!legalEl) return;
   legalEl.classList.remove('hidden');
@@ -428,17 +468,37 @@ document.querySelectorAll('.open-legal-link').forEach((link) => {
   });
 });
 
+// ===== Navigation vers sous-sections verrouillées =====
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  if (link.classList.contains('open-legal-link') || link.id === 'toggle-legal-link') return;
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href') || '';
+    const targetId = href.startsWith('#') ? href.slice(1) : '';
+    if (!targetId) return;
+    if (LOCKABLE_IDS.has(targetId)) {
+      e.preventDefault();
+      if (link.dataset.service && serviceSelect) {
+        serviceSelect.value = link.dataset.service;
+        syncBornes();
+      }
+      lockSubSection(targetId);
+    } else if (targetId === 'accueil') {
+      e.preventDefault();
+      unlockSubSection('accueil');
+    }
+  });
+});
+
 // ===== Devis : pack et photos seulement pour « Bornes » =====
 const serviceSelect = $('service-select'), packSelect = $('pack-select');
 function syncBornes() { const b = serviceSelect.value === 'Bornes électriques'; $('bornes-pack-wrapper').classList.toggle('hidden', !b); $('bornes-photos-wrapper').classList.toggle('hidden', !b); packSelect.disabled = !b; }
 serviceSelect.addEventListener('change', syncBornes); syncBornes();
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[data-service]'); if (a) { serviceSelect.value = a.dataset.service; syncBornes(); }
   const b = e.target.closest('.choose-pack');
   if (b) {
     serviceSelect.value = 'Bornes électriques'; syncBornes(); packSelect.value = b.dataset.pack;
     const ta = $('quote-message-textarea'); if (!ta.value.trim()) ta.value = `Pack sélectionné : ${b.dataset.pack}. `;
-    $('devis').scrollIntoView({ behavior:'smooth' });
+    lockSubSection('devis');
   }
 });
 
