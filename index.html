@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Groupe Elikia Énergie | Bornes IRVE, Solaire, Éclairage &amp; Maintenance</title>
-  <meta name="description" content="Groupe Elikia Énergie : bornes de recharge électrique (Packs P1, P2, P3 avec 5 m de câble fournis), panneaux solaires, éclairage extérieur et maintenance." />
+  <title>Groupe Elikia Énergie | Bornes, Solaire, Éclairage Public &amp; Entrepôts, Maintenance</title>
+  <meta name="description" content="Groupe Elikia Énergie : bornes de recharge (Packs P1, P2, P3 avec 5 m de câble fournis), panneaux solaires, éclairage public et des entrepôts, maintenance technique." />
   <meta property="og:title" content="Groupe Elikia Énergie" />
-  <meta property="og:description" content="Bornes électriques IRVE, panneaux solaires, éclairage extérieur et maintenance technique." />
+  <meta property="og:description" content="Bornes, panneaux solaires, éclairage public et des entrepôts, maintenance technique." />
   <meta property="og:url" content="https://groupeelikiaenergie.com" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22,16 +22,18 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
           },
           colors: {
-            brand: {
-              navy: '#060D1A',
-              slate: '#0F1A2E',
-              panel: '#15233D',
-              electric: '#0EA5E9',
+            site: {
+              bg: '#070C14',
+              surface: '#0E1624',
+              card: '#142033',
+              line: 'rgba(255,255,255,0.11)',
               amber: '#F59E0B',
-              amberHover: '#D97706',
-              emerald: '#10B981'
+              amberDark: '#D97706',
+              cyan: '#38BDF8',
+              mint: '#34D399'
             }
           }
         }
@@ -40,16 +42,16 @@
   </script>
 
   <style>
-    @keyframes tickerMove {
+    @keyframes scrollBand {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .ticker-track {
+    .scroll-band-track {
       display: flex;
       width: max-content;
-      animation: tickerMove 26s linear infinite;
+      animation: scrollBand 28s linear infinite;
     }
-    .ticker-track:hover {
+    .scroll-band-track:hover {
       animation-play-state: paused;
     }
 
@@ -69,28 +71,28 @@
     }
   </style>
 </head>
-<body class="bg-brand-navy text-slate-100 antialiased selection:bg-brand-amber selection:text-brand-navy">
+<body class="bg-site-bg text-slate-100 antialiased selection:bg-site-amber selection:text-site-bg">
 
-  <!-- Barre de progression de lecture -->
-  <div id="read-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-amber via-brand-electric to-brand-emerald z-[60] w-0"></div>
+  <!-- Jauge supérieure -->
+  <div id="top-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-site-amber via-site-cyan to-site-mint z-[60] w-0"></div>
 
-  <!-- ================= HEADER ================= -->
-  <header class="sticky top-0 z-50 bg-brand-navy/95 backdrop-blur-md border-b border-white/10">
+  <!-- ================= BARRE SUPÉRIEURE ================= -->
+  <header class="sticky top-0 z-50 bg-site-bg/95 backdrop-blur-md border-b border-site-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <a href="#accueil" id="brand-home-link" class="flex items-center gap-3 shrink-0 group">
         <img src="logo-elikya.png" alt="Logo Groupe Elikia Énergie" class="h-11 w-auto object-contain" onerror="this.style.display='none'" />
         <div>
-          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">GROUPE ELIKIA ÉNERGIE</span>
-          <span class="block text-[11px] font-semibold text-brand-amber tracking-wider uppercase mt-0.5">groupeelikiaenergie.com</span>
+          <span class="block font-display text-base sm:text-lg font-bold tracking-tight text-white leading-none">GROUPE ELIKIA ÉNERGIE</span>
+          <span class="block text-[11px] font-semibold text-site-amber tracking-wider uppercase mt-0.5">groupeelikiaenergie.com</span>
         </div>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
         <a href="#accueil" id="nav-home-link" class="hover:text-white transition">Accueil</a>
-        <a href="#activites" id="nav-activities-link" class="hover:text-white transition">Packs &amp; Métiers</a>
+        <a href="#activites" id="nav-activities-link" class="hover:text-white transition">4 Pôles &amp; Packs</a>
         <a href="#realisations" id="nav-projects-link" class="hover:text-white transition">Réalisations</a>
         <a href="#carrieres" id="nav-jobs-link" class="hover:text-white transition">Offres d'emploi</a>
-        <a href="#devis" id="nav-quote-link" class="px-5 py-2.5 rounded-xl bg-brand-amber text-brand-navy font-extrabold hover:bg-brand-amberHover hover:text-white transition">
+        <a href="#devis" id="nav-quote-link" class="px-5 py-2.5 rounded-xl bg-site-amber text-site-bg font-extrabold hover:bg-site-amberDark hover:text-white transition">
           Demander un devis
         </a>
       </nav>
@@ -99,7 +101,7 @@
         <button
           id="hamburger-btn"
           type="button"
-          class="p-2.5 rounded-xl border border-white/15 bg-white/5 text-white hover:bg-brand-amber hover:text-brand-navy transition flex items-center justify-center"
+          class="p-2.5 rounded-xl border border-site-line bg-white/5 text-white hover:bg-site-amber hover:text-site-bg transition flex items-center justify-center"
           aria-label="Menu"
           aria-expanded="false"
         >
@@ -110,26 +112,26 @@
 
         <div
           id="hamburger-dropdown"
-          class="hidden absolute right-0 mt-3 w-64 rounded-2xl bg-brand-slate border border-white/15 shadow-2xl py-2 z-50 text-sm text-slate-200"
+          class="hidden absolute right-0 mt-3 w-64 rounded-2xl bg-site-surface border border-site-line shadow-2xl py-2 z-50 text-sm text-slate-200"
         >
           <button id="menu-btn-accueil" type="button" class="w-full text-left px-4 py-3 font-bold text-white hover:bg-white/10 flex items-center justify-between">
-            <span>Accueil</span>
-            <span class="text-brand-amber font-extrabold">←</span>
+            <span>Accueil (4 pôles)</span>
+            <span class="text-site-amber font-extrabold">←</span>
           </button>
           <button id="menu-btn-infos" type="button" class="w-full text-left px-4 py-3 font-semibold hover:bg-white/10 flex items-center justify-between">
-            <span>Étude &amp; Devis</span>
+            <span>Demande de devis</span>
             <span class="text-slate-400 text-xs">i</span>
           </button>
           <button id="menu-btn-elikya" type="button" class="w-full text-left px-4 py-3 font-semibold hover:bg-white/10 flex items-center justify-between">
-            <span>Packs P1–P3 &amp; Métiers</span>
+            <span>4 Pôles &amp; Packs P1–P3</span>
             <span class="text-slate-400 text-xs">★</span>
           </button>
           <button id="menu-btn-legal" type="button" class="w-full text-left px-4 py-3 font-semibold hover:bg-white/10 flex items-center justify-between">
             <span>Mentions légales</span>
             <span class="text-slate-400 text-xs">§</span>
           </button>
-          <div class="my-1 border-t border-white/10"></div>
-          <button id="menu-btn-catalogue" type="button" class="w-full text-left px-4 py-3 font-bold text-brand-amber hover:bg-white/10 flex items-center justify-between">
+          <div class="my-1 border-t border-site-line"></div>
+          <button id="menu-btn-catalogue" type="button" class="w-full text-left px-4 py-3 font-bold text-site-amber hover:bg-white/10 flex items-center justify-between">
             <span>Télécharger catalogue</span>
             <span class="font-extrabold">↓</span>
           </button>
@@ -138,127 +140,193 @@
     </div>
   </header>
 
-  <!-- ================= ACCUEIL : BANDEAUX PLEIN CONTRASTE STYLE JINKOSOLAR ================= -->
-  <section id="accueil" class="page-section bg-brand-navy text-white">
-    <!-- Bandeau 1 : Héro technique -->
-    <div class="border-b border-white/10 py-14 lg:py-20 bg-gradient-to-b from-brand-slate to-brand-navy">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-amber/15 border border-brand-amber/40 text-brand-amber text-xs font-extrabold uppercase tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-brand-emerald"></span>
-            Groupe Elikia Énergie • Ingénierie &amp; Terrain
+  <!-- ================= ACCUEIL : LES 4 PÔLES EN GRAND CARACTÈRE & VISUELS MULTI-SECTEURS ================= -->
+  <section id="accueil" class="page-section bg-site-bg text-white">
+    <!-- Bandeau 1 : En-tête multi-pôles -->
+    <div class="border-b border-site-line py-12 lg:py-16 bg-site-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-site-line">
+          <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-site-line text-site-amber text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-site-mint"></span>
+              Groupe Elikia Énergie • Quatre Métiers d'Énergie
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+              Bornes, panneaux solaires, éclairage public &amp; entrepôts, maintenance
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Quatre expertises complémentaires sur le terrain : bornes de recharge (Packs P1, P2, P3 avec <strong class="text-white">borne + différentiel + disjoncteur + 5 m de câble fournis</strong>), solaire, éclairage public et des entrepôts, et maintenance technique.
+            </p>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-white">
-            Énergie maîtrisée pour vos sites &amp; résidences
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-            Bornes de recharge électrique en <strong class="text-white">Packs P1, P2 et P3</strong> (<strong class="text-brand-amber">borne + différentiel + disjoncteur + 5 m de câble fournis</strong>), panneaux solaires, éclairage extérieur et maintenance technique.
-          </p>
-
-          <div class="flex flex-wrap gap-3.5 pt-1">
-            <a href="#devis" class="px-6 py-3.5 rounded-xl bg-brand-amber text-brand-navy font-extrabold text-sm hover:bg-brand-amberHover hover:text-white transition">
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="#devis" class="px-6 py-3.5 rounded-xl bg-site-amber text-site-bg font-extrabold text-sm hover:bg-site-amberDark hover:text-white transition">
               Demander un devis
             </a>
-            <a href="#activites" id="hero-activities-link" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition">
-              Comparer Packs P1, P2, P3 →
+            <a href="#activites" id="hero-activities-link" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-site-line text-white font-bold text-sm transition">
+              Voir les packs P1–P3
             </a>
-          </div>
-
-          <!-- Indicateurs techniques -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-5 border-t border-white/10">
-            <div class="rounded-2xl bg-brand-panel border border-white/10 p-4">
-              <div class="text-2xl font-extrabold text-brand-amber">P1 / P2 / P3</div>
-              <div class="text-xs text-slate-300 mt-1">Packs résidentiels IRVE</div>
-            </div>
-            <div class="rounded-2xl bg-brand-panel border border-white/10 p-4">
-              <div class="text-2xl font-extrabold text-brand-electric">5 m</div>
-              <div class="text-xs text-slate-300 mt-1">Câble fourni par pack</div>
-            </div>
-            <div class="rounded-2xl bg-brand-panel border border-white/10 p-4">
-              <div class="text-2xl font-extrabold text-brand-emerald">4 Photos</div>
-              <div class="text-xs text-slate-300 mt-1">Analyse avant pose</div>
-            </div>
-            <div class="rounded-2xl bg-brand-panel border border-white/10 p-4">
-              <div class="text-2xl font-extrabold text-white">4 Pôles</div>
-              <div class="text-xs text-slate-300 mt-1">IRVE, Solaire, Éclairage, Maint.</div>
-            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5">
-          <div class="rounded-3xl bg-brand-panel border border-white/15 p-3.5 shadow-2xl">
-            <div class="relative rounded-2xl overflow-hidden h-72 sm:h-80">
-              <img
-                src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=80"
-                alt="Borne de recharge électrique Groupe Elikia Énergie"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/35 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4">
-                <span class="px-2.5 py-1 rounded-md bg-brand-amber text-brand-navy text-[11px] font-extrabold uppercase">
-                  Protection &amp; Câblage Inclus
-                </span>
-                <div class="text-lg font-extrabold text-white mt-1.5">Borne + Différentiel + Disjoncteur</div>
-                <div class="text-xs text-slate-200 mt-0.5">5 m de câble fournis dans les packs résidentiels P1, P2 et P3</div>
+        <!-- 4 GRANDS BLOCS EN GRAND CARACTÈRE (MÊME POIDS VISUEL POUR CHAQUE PÔLE) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+          <!-- Pôle 1 : Bornes -->
+          <a href="#devis" data-preset-service="Bornes électriques" class="preset-service-card group rounded-2xl bg-site-card border border-site-line hover:border-site-amber overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-site-bg">
+                <img
+                  src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80"
+                  alt="Bornes de recharge électrique"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-site-card via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-site-bg/90 text-site-amber text-[11px] font-extrabold">PÔLE 01</span>
+              </div>
+              <div class="p-5">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-site-amber transition leading-tight">
+                  Bornes
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                  Packs P1, P2, P3 : borne + différentiel + disjoncteur + <strong class="text-white">5 m de câble fournis</strong>.
+                </p>
               </div>
             </div>
-          </div>
+            <div class="px-5 pb-5 text-xs font-extrabold text-site-amber">
+              Configurer une borne →
+            </div>
+          </a>
+
+          <!-- Pôle 2 : Panneaux solaires -->
+          <a href="#devis" data-preset-service="Panneaux solaires" class="preset-service-card group rounded-2xl bg-site-card border border-site-line hover:border-site-cyan overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-site-bg">
+                <img
+                  src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80"
+                  alt="Panneaux solaires photovoltaïques"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-site-card via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-site-bg/90 text-site-cyan text-[11px] font-extrabold">PÔLE 02</span>
+              </div>
+              <div class="p-5">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-site-cyan transition leading-tight">
+                  Panneaux solaires
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                  Production d'énergie solaire pour toitures résidentielles, bâtiments et sites d'activité.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 text-xs font-extrabold text-site-cyan">
+              Étudier un projet solaire →
+            </div>
+          </a>
+
+          <!-- Pôle 3 : Éclairage public et des entrepôts -->
+          <a href="#devis" data-preset-service="Éclairage public et des entrepôts" class="preset-service-card group rounded-2xl bg-site-card border border-site-line hover:border-site-amber overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-site-bg">
+                <img
+                  src="image-ep.jfif"
+                  alt="Éclairage public et des entrepôts"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-site-card via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-site-bg/90 text-site-amber text-[11px] font-extrabold">PÔLE 03</span>
+              </div>
+              <div class="p-5">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-site-amber transition leading-tight">
+                  Éclairage public et des entrepôts
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                  Éclairage extérieur, voiries, zones de stockage, allées et grands volumes d'entrepôts.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 text-xs font-extrabold text-site-amber">
+              Planifier l'éclairage →
+            </div>
+          </a>
+
+          <!-- Pôle 4 : Maintenance technique -->
+          <a href="#devis" data-preset-service="Maintenance technique" class="preset-service-card group rounded-2xl bg-site-card border border-site-line hover:border-site-mint overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-site-bg">
+                <img
+                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80"
+                  alt="Maintenance technique"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-site-card via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-site-bg/90 text-site-mint text-[11px] font-extrabold">PÔLE 04</span>
+              </div>
+              <div class="p-5">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-site-mint transition leading-tight">
+                  Maintenance technique
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                  Vérification, dépannage, suivi des équipements et continuité d'exploitation sur site.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 text-xs font-extrabold text-site-mint">
+              Demander une intervention →
+            </div>
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- Bandeau 2 : Explorateur de scénarios (style JinkoSolar) -->
-    <div class="py-16 bg-brand-navy border-b border-white/10">
+    <!-- Bandeau 2 : Vue croisée des 4 pôles (style JinkoSolar) -->
+    <div class="py-12 bg-site-bg border-b border-site-line">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Scénarios d'application</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Configurez votre besoin selon le site</h2>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-site-cyan">Aperçu Terrain</span>
+            <h2 class="font-display text-2xl font-bold text-white mt-0.5">Sélectionnez un pôle pour voir son périmètre</h2>
           </div>
-
-          <div class="flex flex-wrap gap-2" id="site-mode-tabs">
-            <button type="button" data-mode="villa" class="mode-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-brand-amber text-brand-navy transition">
-              Maison &amp; Résidence
+          <div class="flex flex-wrap gap-2" id="pole-switcher">
+            <button type="button" data-pole="bornes" class="pole-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-site-amber text-site-bg transition">
+              Bornes (P1–P3)
             </button>
-            <button type="button" data-mode="entreprise" class="mode-tab px-4 py-2 rounded-xl text-xs font-bold bg-brand-panel text-slate-200 hover:bg-white/15 transition">
-              Entreprise &amp; Parking
+            <button type="button" data-pole="solaire" class="pole-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-site-card text-slate-200 hover:bg-white/10 transition">
+              Panneaux solaires
             </button>
-            <button type="button" data-mode="solaire" class="mode-tab px-4 py-2 rounded-xl text-xs font-bold bg-brand-panel text-slate-200 hover:bg-white/15 transition">
-              Solaire &amp; Éclairage
+            <button type="button" data-pole="eclairage" class="pole-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-site-card text-slate-200 hover:bg-white/10 transition">
+              Éclairage public &amp; entrepôts
             </button>
-            <button type="button" data-mode="maintenance" class="mode-tab px-4 py-2 rounded-xl text-xs font-bold bg-brand-panel text-slate-200 hover:bg-white/15 transition">
-              Maintenance Site
+            <button type="button" data-pole="maintenance" class="pole-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-site-card text-slate-200 hover:bg-white/10 transition">
+              Maintenance technique
             </button>
           </div>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-center rounded-3xl bg-brand-panel border border-white/10 p-6 sm:p-8">
-          <div class="lg:col-span-6 rounded-2xl overflow-hidden h-64 sm:h-72 border border-white/10">
+        <div class="grid lg:grid-cols-12 gap-6 items-center rounded-2xl bg-site-surface border border-site-line p-5 sm:p-6">
+          <div class="lg:col-span-5 rounded-xl overflow-hidden h-56 sm:h-64 border border-site-line">
             <img
-              id="mode-preview-img"
+              id="pole-stage-img"
               src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=80"
-              alt="Aperçu scénario énergétique"
+              alt="Aperçu du pôle sélectionné"
               class="w-full h-full object-cover"
             />
           </div>
-          <div class="lg:col-span-6 space-y-4">
-            <span id="mode-preview-badge" class="inline-block px-3 py-1 rounded-full bg-brand-electric/20 text-brand-electric text-xs font-extrabold uppercase">
-              Pack P1 • Pack P2 • Pack P3
+          <div class="lg:col-span-7 space-y-3">
+            <span id="pole-stage-tag" class="inline-block px-3 py-1 rounded-full bg-site-amber/15 text-site-amber text-xs font-extrabold uppercase">
+              Pôle 01 • Bornes Électriques
             </span>
-            <h3 id="mode-preview-title" class="text-2xl font-extrabold text-white">
-              Borne résidentielle complète avec 5 m de câble fournis
+            <h3 id="pole-stage-title" class="font-display text-2xl font-bold text-white">
+              Packs P1, P2 &amp; P3 avec borne, différentiel, disjoncteur et 5 m de câble fournis
             </h3>
-            <p id="mode-preview-text" class="text-sm text-slate-300 leading-relaxed">
-              Chaque pack résidentiel comprend la borne, le différentiel, le disjoncteur et 5 mètres de câble fournis. Transmettez 4 photos de votre espace pour valider la pose.
+            <p id="pole-stage-desc" class="text-sm text-slate-300 leading-relaxed">
+              Installation complète pour particuliers et sites équipés, avec 5 m de câble fournis dans chaque pack et étude préalable à partir de 4 photos de l'espace.
             </p>
             <div class="pt-2 flex flex-wrap gap-3">
-              <a href="#devis" class="px-5 py-3 rounded-xl bg-brand-amber text-brand-navy font-extrabold text-xs hover:bg-brand-amberHover hover:text-white transition">
-                Passer au devis →
+              <a href="#devis" class="px-5 py-2.5 rounded-xl bg-site-amber text-site-bg font-extrabold text-xs hover:bg-site-amberDark hover:text-white transition">
+                Demander un devis sur ce pôle →
               </a>
-              <a href="#activites" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition">
-                Voir les packs P1–P3
+              <a href="#activites" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition">
+                Voir tous les détails
               </a>
             </div>
           </div>
@@ -267,177 +335,159 @@
     </div>
 
     <!-- Bandeau défilant -->
-    <div class="bg-brand-slate border-b border-white/10 py-3 overflow-hidden">
-      <div class="ticker-track gap-8 text-xs font-bold uppercase tracking-wider text-slate-200">
-        <span class="px-4">⚡ Bornes Électriques • Packs P1, P2, P3</span>
-        <span class="px-4 text-brand-amber">•</span>
+    <div class="bg-site-surface border-b border-site-line py-3 overflow-hidden">
+      <div class="scroll-band-track gap-8 text-xs font-bold uppercase tracking-wider text-slate-200">
+        <span class="px-4">⚡ Bornes • Packs P1, P2, P3</span>
+        <span class="px-4 text-site-amber">•</span>
         <span class="px-4">🔌 Borne + Différentiel + Disjoncteur + 5 m câble fournis</span>
-        <span class="px-4 text-brand-amber">•</span>
+        <span class="px-4 text-site-amber">•</span>
         <span class="px-4">☀️ Panneaux Solaires</span>
-        <span class="px-4 text-brand-amber">•</span>
-        <span class="px-4">💡 Éclairage Public &amp; Extérieur</span>
-        <span class="px-4 text-brand-amber">•</span>
-        <span class="px-4">🛠️ Maintenance Préventive &amp; Curative</span>
-        <span class="px-4 text-brand-amber">•</span>
-        <span class="px-4">⚡ Bornes Électriques • Packs P1, P2, P3</span>
-        <span class="px-4 text-brand-amber">•</span>
+        <span class="px-4 text-site-amber">•</span>
+        <span class="px-4">💡 Éclairage Public et des Entrepôts</span>
+        <span class="px-4 text-site-amber">•</span>
+        <span class="px-4">🛠️ Maintenance Technique</span>
+        <span class="px-4 text-site-amber">•</span>
+        <span class="px-4">⚡ Bornes • Packs P1, P2, P3</span>
+        <span class="px-4 text-site-amber">•</span>
         <span class="px-4">🔌 Borne + Différentiel + Disjoncteur + 5 m câble fournis</span>
-        <span class="px-4 text-brand-amber">•</span>
+        <span class="px-4 text-site-amber">•</span>
         <span class="px-4">☀️ Panneaux Solaires</span>
-        <span class="px-4 text-brand-amber">•</span>
-        <span class="px-4">💡 Éclairage Public &amp; Extérieur</span>
-        <span class="px-4 text-brand-amber">•</span>
-        <span class="px-4">🛠️ Maintenance Préventive &amp; Curative</span>
+        <span class="px-4 text-site-amber">•</span>
+        <span class="px-4">💡 Éclairage Public et des Entrepôts</span>
+        <span class="px-4 text-site-amber">•</span>
+        <span class="px-4">🛠️ Maintenance Technique</span>
       </div>
     </div>
   </section>
 
-  <!-- ================= SOUS-SECTION 1 : PACKS P1–P3 & 4 MÉTIERS ================= -->
-  <section id="activites" class="page-section py-16 lg:py-20 bg-brand-slate text-white border-b border-white/10">
+  <!-- ================= SOUS-SECTION 1 : 4 PÔLES & PACKS P1, P2, P3 ================= -->
+  <section id="activites" class="page-section py-16 lg:py-20 bg-site-surface text-white border-b border-site-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Domaines &amp; Offres</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Nos 4 métiers &amp; packs résidentiels</h2>
-          <p class="text-slate-300 text-sm sm:text-base mt-2">
-            Sélectionnez un pack résidentiel (P1, P2 ou P3) incluant borne, différentiel, disjoncteur et 5 m de câble fournis.
+          <span class="text-xs font-extrabold uppercase tracking-widest text-site-amber">Architecture Métier</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Les 4 pôles &amp; packs résidentiels P1–P3</h2>
+          <p class="text-slate-300 text-sm mt-2">
+            Chaque pôle répond à un besoin précis, et nos packs bornes incluent borne, différentiel, disjoncteur et 5 m de câble fournis.
           </p>
         </div>
 
         <button
           type="button"
-          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-amber text-brand-navy text-xs font-extrabold hover:bg-brand-amberHover hover:text-white transition"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-site-amber text-site-bg text-xs font-extrabold hover:bg-site-amberDark hover:text-white transition"
         >
           ← Retour à l'accueil
         </button>
       </div>
 
-      <!-- 4 métiers -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-        <div class="rounded-2xl bg-brand-panel border border-white/10 overflow-hidden flex flex-col">
-          <div class="h-44 bg-brand-navy relative">
-            <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80" alt="Bornes électriques" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-brand-amber text-[11px] font-bold">01 • IRVE</span>
+      <!-- Tableau / Grille des 4 pôles -->
+      <div class="grid md:grid-cols-2 gap-5 mt-10">
+        <div class="rounded-2xl bg-site-card border border-site-line p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-site-amber">01 • Bornes</span>
+            <span class="text-xs font-bold text-slate-400">Packs P1, P2, P3</span>
           </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-lg font-extrabold text-white">Bornes Électriques</h3>
-              <p class="text-sm text-slate-300 mt-2">Borne + différentiel + disjoncteur + 5 m de câble fournis (Packs P1, P2, P3).</p>
-            </div>
-            <a href="#devis" class="mt-4 inline-block text-xs font-extrabold text-brand-amber hover:underline">Demander un devis →</a>
-          </div>
+          <h3 class="font-display text-2xl font-bold text-white mt-2">Bornes de recharge électrique</h3>
+          <p class="text-sm text-slate-300 mt-2">
+            Fourniture et pose avec protection dédiée (différentiel + disjoncteur) et <strong class="text-white">5 m de câble fournis</strong>.
+          </p>
         </div>
 
-        <div class="rounded-2xl bg-brand-panel border border-white/10 overflow-hidden flex flex-col">
-          <div class="h-44 bg-brand-navy relative">
-            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" alt="Panneaux solaires" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-brand-amber text-[11px] font-bold">02 • SOLAIRE</span>
+        <div class="rounded-2xl bg-site-card border border-site-line p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-site-cyan">02 • Panneaux solaires</span>
+            <span class="text-xs font-bold text-slate-400">Photovoltaïque</span>
           </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-lg font-extrabold text-white">Panneaux Solaires</h3>
-              <p class="text-sm text-slate-300 mt-2">Installation photovoltaïque pour résidences, commerces et bâtiments.</p>
-            </div>
-            <a href="#devis" class="mt-4 inline-block text-xs font-extrabold text-brand-amber hover:underline">Demander un devis →</a>
-          </div>
+          <h3 class="font-display text-2xl font-bold text-white mt-2">Panneaux solaires</h3>
+          <p class="text-sm text-slate-300 mt-2">
+            Dimensionnement et pose de systèmes solaires pour maisons, locaux commerciaux et sites industriels.
+          </p>
         </div>
 
-        <div class="rounded-2xl bg-brand-panel border border-white/10 overflow-hidden flex flex-col">
-          <div class="h-44 bg-brand-navy relative">
-            <img src="image-ep.jfif" alt="Éclairage public" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-brand-amber text-[11px] font-bold">03 • ÉCLAIRAGE</span>
+        <div class="rounded-2xl bg-site-card border border-site-line p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-site-amber">03 • Éclairage public et des entrepôts</span>
+            <span class="text-xs font-bold text-slate-400">Extérieur &amp; Logistique</span>
           </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-lg font-extrabold text-white">Éclairage Public</h3>
-              <p class="text-sm text-slate-300 mt-2">Éclairage extérieur, voiries, parkings et espaces communs.</p>
-            </div>
-            <a href="#devis" class="mt-4 inline-block text-xs font-extrabold text-brand-amber hover:underline">Demander un devis →</a>
-          </div>
+          <h3 class="font-display text-2xl font-bold text-white mt-2">Éclairage public et des entrepôts</h3>
+          <p class="text-sm text-slate-300 mt-2">
+            Éclairage des voies, espaces publics, quais, zones de manœuvre et allées d'entrepôts.
+          </p>
         </div>
 
-        <div class="rounded-2xl bg-brand-panel border border-white/10 overflow-hidden flex flex-col">
-          <div class="h-44 bg-brand-navy relative">
-            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Maintenance" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-brand-amber text-[11px] font-bold">04 • MAINTENANCE</span>
+        <div class="rounded-2xl bg-site-card border border-site-line p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-site-mint">04 • Maintenance technique</span>
+            <span class="text-xs font-bold text-slate-400">Préventif &amp; Curatif</span>
           </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-lg font-extrabold text-white">Maintenance</h3>
-              <p class="text-sm text-slate-300 mt-2">Suivi technique, contrôles préventifs et interventions rapides.</p>
-            </div>
-            <a href="#devis" class="mt-4 inline-block text-xs font-extrabold text-brand-amber hover:underline">Demander un devis →</a>
-          </div>
+          <h3 class="font-display text-2xl font-bold text-white mt-2">Maintenance technique</h3>
+          <p class="text-sm text-slate-300 mt-2">
+            Inspection, contrôle des protections, remise en état et suivi régulier de vos équipements énergétiques.
+          </p>
         </div>
       </div>
 
       <!-- Packs Résidentiels P1, P2, P3 -->
-      <div class="mt-12 rounded-3xl bg-brand-navy border border-white/15 p-6 sm:p-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div class="mt-10 rounded-3xl bg-site-bg border border-site-line p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-site-line">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Offres Résidentielles</span>
-            <h3 class="text-2xl font-extrabold text-white mt-1">Packs P1, P2 &amp; P3 — 5 m de câble fournis</h3>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-site-amber">Offre Bornes Résidentielles</span>
+            <h3 class="font-display text-2xl font-bold text-white mt-1">Packs P1, P2 &amp; P3 — 5 m de câble fournis</h3>
           </div>
-          <div class="text-xs font-bold text-brand-electric bg-brand-electric/10 border border-brand-electric/30 px-3.5 py-2 rounded-xl">
-            Borne + Différentiel + Disjoncteur + 5 m câble inclus
-          </div>
+          <span class="text-xs font-bold text-site-cyan bg-site-cyan/10 border border-site-cyan/30 px-3.5 py-2 rounded-xl">
+            Borne + Différentiel + Disjoncteur + 5 m câble fournis
+          </span>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 mt-6">
-          <div class="rounded-2xl bg-brand-panel border border-white/10 p-6 flex flex-col justify-between">
+          <div class="rounded-2xl bg-site-card border border-site-line p-6 flex flex-col justify-between">
             <div>
-              <span class="px-2.5 py-1 rounded-md bg-white/10 text-brand-amber text-xs font-extrabold">PACK P1</span>
-              <h4 class="text-xl font-extrabold text-white mt-3">Pack P1 Résidentiel</h4>
-              <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-300">
-                <li>• Borne + différentiel + disjoncteur</li>
-                <li>• <strong class="text-white">5 m de câble fournis</strong></li>
-                <li>• Pose et mise en service</li>
-              </ul>
+              <span class="px-2.5 py-1 rounded-md bg-white/10 text-site-amber text-xs font-extrabold">PACK P1</span>
+              <h4 class="font-display text-xl font-bold text-white mt-3">Pack P1</h4>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2">
+                Borne + différentiel + disjoncteur + <strong class="text-white">5 m de câble fournis</strong>.
+              </p>
             </div>
             <button
               type="button"
               data-pack-value="Pack P1 (borne + différentiel + disjoncteur + 5 m câble fournis)"
-              class="choose-pack-btn mt-5 w-full py-3 rounded-xl bg-white/10 hover:bg-brand-amber hover:text-brand-navy text-white font-extrabold text-xs transition"
+              class="choose-pack-btn mt-5 w-full py-3 rounded-xl bg-white/10 hover:bg-site-amber hover:text-site-bg text-white font-extrabold text-xs transition"
             >
-              Choisir le Pack P1 →
+              Sélectionner Pack P1 →
             </button>
           </div>
 
-          <div class="rounded-2xl bg-brand-panel border-2 border-brand-amber p-6 flex flex-col justify-between">
+          <div class="rounded-2xl bg-site-card border-2 border-site-amber p-6 flex flex-col justify-between">
             <div>
-              <span class="px-2.5 py-1 rounded-md bg-brand-amber text-brand-navy text-xs font-extrabold">PACK P2</span>
-              <h4 class="text-xl font-extrabold text-white mt-3">Pack P2 Résidentiel</h4>
-              <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-200">
-                <li>• Borne + différentiel + disjoncteur</li>
-                <li>• <strong class="text-white">5 m de câble fournis</strong></li>
-                <li>• Pose et mise en service</li>
-              </ul>
+              <span class="px-2.5 py-1 rounded-md bg-site-amber text-site-bg text-xs font-extrabold">PACK P2</span>
+              <h4 class="font-display text-xl font-bold text-white mt-3">Pack P2</h4>
+              <p class="text-xs sm:text-sm text-slate-200 mt-2">
+                Borne + différentiel + disjoncteur + <strong class="text-white">5 m de câble fournis</strong>.
+              </p>
             </div>
             <button
               type="button"
               data-pack-value="Pack P2 (borne + différentiel + disjoncteur + 5 m câble fournis)"
-              class="choose-pack-btn mt-5 w-full py-3 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-brand-navy hover:text-white font-extrabold text-xs transition"
+              class="choose-pack-btn mt-5 w-full py-3 rounded-xl bg-site-amber hover:bg-site-amberDark text-site-bg hover:text-white font-extrabold text-xs transition"
             >
-              Choisir le Pack P2 →
+              Sélectionner Pack P2 →
             </button>
           </div>
 
-          <div class="rounded-2xl bg-brand-panel border border-white/10 p-6 flex flex-col justify-between">
+          <div class="rounded-2xl bg-site-card border border-site-line p-6 flex flex-col justify-between">
             <div>
-              <span class="px-2.5 py-1 rounded-md bg-white/10 text-brand-electric text-xs font-extrabold">PACK P3</span>
-              <h4 class="text-xl font-extrabold text-white mt-3">Pack P3 Résidentiel</h4>
-              <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-300">
-                <li>• Borne + différentiel + disjoncteur</li>
-                <li>• <strong class="text-white">5 m de câble fournis</strong></li>
-                <li>• Pose et mise en service</li>
-              </ul>
+              <span class="px-2.5 py-1 rounded-md bg-white/10 text-site-cyan text-xs font-extrabold">PACK P3</span>
+              <h4 class="font-display text-xl font-bold text-white mt-3">Pack P3</h4>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2">
+                Borne + différentiel + disjoncteur + <strong class="text-white">5 m de câble fournis</strong>.
+              </p>
             </div>
             <button
               type="button"
               data-pack-value="Pack P3 (borne + différentiel + disjoncteur + 5 m câble fournis)"
-              class="choose-pack-btn mt-5 w-full py-3 rounded-xl bg-white/10 hover:bg-brand-amber hover:text-brand-navy text-white font-extrabold text-xs transition"
+              class="choose-pack-btn mt-5 w-full py-3 rounded-xl bg-white/10 hover:bg-site-amber hover:text-site-bg text-white font-extrabold text-xs transition"
             >
-              Choisir le Pack P3 →
+              Sélectionner Pack P3 →
             </button>
           </div>
         </div>
@@ -446,29 +496,29 @@
   </section>
 
   <!-- ================= SOUS-SECTION 2 : RÉALISATIONS ================= -->
-  <section id="realisations" class="page-section py-16 lg:py-20 bg-brand-navy text-white border-b border-white/10">
+  <section id="realisations" class="page-section py-16 lg:py-20 bg-site-bg text-white border-b border-site-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Réalisations</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Nos chantiers &amp; installations</h2>
-          <p class="text-slate-300 text-sm mt-2">Filtrez nos interventions par métier.</p>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-site-amber">Réalisations</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Projets par pôle d'activité</h2>
+          <p class="text-slate-300 text-sm mt-2">Filtrez nos interventions selon vos besoins.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            class="back-home-btn hidden shrink-0 px-4 py-2 rounded-lg bg-brand-amber text-brand-navy text-xs font-extrabold hover:bg-brand-amberHover hover:text-white transition"
+            class="back-home-btn hidden shrink-0 px-4 py-2 rounded-lg bg-site-amber text-site-bg text-xs font-extrabold hover:bg-site-amberDark hover:text-white transition"
           >
             ← Retour à l'accueil
           </button>
 
           <div id="project-filters" class="flex flex-wrap gap-2">
-            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-extrabold bg-brand-amber text-brand-navy transition">Tous</button>
-            <button type="button" data-filter="Bornes électriques" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand-panel text-slate-200 border border-white/10 hover:border-brand-amber transition">Bornes électriques</button>
-            <button type="button" data-filter="Panneaux solaires" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand-panel text-slate-200 border border-white/10 hover:border-brand-amber transition">Panneaux solaires</button>
-            <button type="button" data-filter="Éclairage public" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand-panel text-slate-200 border border-white/10 hover:border-brand-amber transition">Éclairage public</button>
-            <button type="button" data-filter="Maintenance" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-brand-panel text-slate-200 border border-white/10 hover:border-brand-amber transition">Maintenance</button>
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-extrabold bg-site-amber text-site-bg transition">Tous</button>
+            <button type="button" data-filter="Bornes électriques" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-site-card text-slate-200 border border-site-line hover:border-site-amber transition">Bornes</button>
+            <button type="button" data-filter="Panneaux solaires" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-site-card text-slate-200 border border-site-line hover:border-site-amber transition">Panneaux solaires</button>
+            <button type="button" data-filter="Éclairage public et des entrepôts" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-site-card text-slate-200 border border-site-line hover:border-site-amber transition">Éclairage public &amp; entrepôts</button>
+            <button type="button" data-filter="Maintenance technique" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-site-card text-slate-200 border border-site-line hover:border-site-amber transition">Maintenance technique</button>
           </div>
         </div>
       </div>
@@ -478,18 +528,18 @@
   </section>
 
   <!-- ================= SOUS-SECTION 3 : OFFRES D'EMPLOI ================= -->
-  <section id="carrieres" class="page-section py-16 lg:py-20 bg-brand-slate text-white border-b border-white/10">
+  <section id="carrieres" class="page-section py-16 lg:py-20 bg-site-surface text-white border-b border-site-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Recrutement</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Offres d'emploi</h2>
-          <p class="text-slate-300 text-sm mt-2">Rejoignez l'équipe terrain Groupe Elikia Énergie ou envoyez une candidature spontanée.</p>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-site-amber">Recrutement</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Offres d'emploi</h2>
+          <p class="text-slate-300 text-sm mt-2">Postulez sur nos postes techniques ou envoyez une candidature spontanée.</p>
         </div>
 
         <button
           type="button"
-          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-amber text-brand-navy text-xs font-extrabold hover:bg-brand-amberHover hover:text-white transition"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-site-amber text-site-bg text-xs font-extrabold hover:bg-site-amberDark hover:text-white transition"
         >
           ← Retour à l'accueil
         </button>
@@ -498,45 +548,45 @@
       <div class="grid lg:grid-cols-12 gap-8 mt-10 items-start">
         <div class="lg:col-span-7 space-y-4" id="jobs-list"></div>
 
-        <div class="lg:col-span-5 bg-brand-panel border border-white/15 rounded-2xl p-6 sm:p-7">
-          <h3 class="text-xl font-extrabold text-white">Déposer une candidature</h3>
-          <p class="text-xs text-slate-300 mt-1">Transmission directe vers notre base de recrutement.</p>
+        <div class="lg:col-span-5 bg-site-card border border-site-line rounded-2xl p-6 sm:p-7">
+          <h3 class="font-display text-xl font-bold text-white">Envoyer une candidature</h3>
+          <p class="text-xs text-slate-300 mt-1">Enregistrement direct dans notre base recrutement.</p>
 
           <form id="application-form" class="space-y-4 mt-5">
             <div>
               <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Nom complet *</label>
-              <input type="text" name="nom_complet" required placeholder="Votre nom complet" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber" />
+              <input type="text" name="nom_complet" required placeholder="Votre nom complet" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber" />
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Email *</label>
-                <input type="email" name="email" required placeholder="candidat@email.com" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber" />
+                <input type="email" name="email" required placeholder="candidat@email.com" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Téléphone *</label>
-                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber" />
+                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Poste visé *</label>
-              <input type="text" id="poste-input" name="poste_vise" required value="Candidature spontanée" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white text-sm focus:outline-none focus:border-brand-amber" />
+              <input type="text" id="poste-input" name="poste_vise" required value="Candidature spontanée" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white text-sm focus:outline-none focus:border-site-amber" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Parcours / Habilitations / Lien CV</label>
-              <textarea name="message" rows="3" placeholder="Expérience, habilitations électriques, zone d'intervention..." class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber"></textarea>
+              <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Expérience / Habilitations / Lien CV</label>
+              <textarea name="message" rows="3" placeholder="Expérience, habilitations électriques, disponibilité..." class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber"></textarea>
             </div>
 
             <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
-              <input type="checkbox" id="consent-job" required class="mt-0.5 rounded border-white/20 bg-brand-navy text-brand-amber" />
+              <input type="checkbox" id="consent-job" required class="mt-0.5 rounded border-site-line bg-site-bg text-site-amber" />
               <span>
-                J'accepte le traitement de ma candidature par <strong>Groupe Elikia Énergie</strong> selon les <a href="#mentions-legales" class="open-legal-link underline font-bold text-brand-amber">mentions légales</a>. *
+                J'accepte que <strong>Groupe Elikia Énergie</strong> traite ma candidature selon les <a href="#mentions-legales" class="open-legal-link underline font-bold text-site-amber">mentions légales</a>. *
               </span>
             </label>
 
-            <button type="submit" class="w-full py-3 rounded-xl bg-brand-amber text-brand-navy font-extrabold text-sm hover:bg-brand-amberHover hover:text-white transition">
+            <button type="submit" class="w-full py-3 rounded-xl bg-site-amber text-site-bg font-extrabold text-sm hover:bg-site-amberDark hover:text-white transition">
               Envoyer ma candidature
             </button>
 
@@ -547,34 +597,34 @@
     </div>
   </section>
 
-  <!-- ================= SOUS-SECTION 4 : DEVIS + PACKS P1, P2, P3 + CALCULATEUR CÂBLE + 4 PHOTOS ================= -->
-  <section id="devis" class="page-section py-16 lg:py-20 bg-brand-navy text-white border-b border-white/10">
+  <!-- ================= SOUS-SECTION 4 : DEVIS + PACKS P1, P2, P3 + 4 PHOTOS ================= -->
+  <section id="devis" class="page-section py-16 lg:py-20 bg-site-bg text-white border-b border-site-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-5 space-y-5">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Étude &amp; Devis</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Demander une étude ou un devis</h2>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-site-amber">Devis &amp; Étude</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Demander un devis</h2>
           <p class="text-slate-300 text-sm leading-relaxed">
-            Chaque pack résidentiel comprend la <strong class="text-white">borne + le différentiel + le disjoncteur</strong> avec <strong class="text-brand-amber">5 m de câble fournis</strong>.
+            Pour les bornes résidentielles, chaque pack inclut <strong class="text-white">borne + différentiel + disjoncteur</strong> avec <strong class="text-site-amber">5 m de câble fournis</strong>.
           </p>
 
-          <div class="rounded-2xl bg-brand-panel border border-white/10 p-5 space-y-3 text-xs">
-            <div class="font-extrabold text-brand-amber uppercase tracking-wider">Packs Résidentiels (5 m fournis)</div>
-            <div class="p-3 rounded-xl bg-brand-navy border border-white/10">
+          <div class="rounded-2xl bg-site-card border border-site-line p-5 space-y-2.5 text-xs">
+            <div class="font-extrabold text-site-amber uppercase tracking-wider">Packs Résidentiels (5 m fournis)</div>
+            <div class="p-3 rounded-xl bg-site-bg border border-site-line">
               <div class="font-bold text-white">Pack P1 — Borne + différentiel + disjoncteur + 5 m câble fournis</div>
             </div>
-            <div class="p-3 rounded-xl bg-brand-navy border border-white/10">
+            <div class="p-3 rounded-xl bg-site-bg border border-site-line">
               <div class="font-bold text-white">Pack P2 — Borne + différentiel + disjoncteur + 5 m câble fournis</div>
             </div>
-            <div class="p-3 rounded-xl bg-brand-navy border border-white/10">
+            <div class="p-3 rounded-xl bg-site-bg border border-site-line">
               <div class="font-bold text-white">Pack P3 — Borne + différentiel + disjoncteur + 5 m câble fournis</div>
             </div>
           </div>
 
-          <!-- Calculateur rapide de longueur de câble -->
-          <div class="rounded-2xl bg-brand-panel border border-brand-electric/30 p-5 space-y-3">
+          <!-- Repère câble (5 m fournis) -->
+          <div class="rounded-2xl bg-site-card border border-site-cyan/30 p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-electric">Aperçu Câble (5 m inclus)</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-site-cyan">Estimation Câble (5 m inclus)</span>
               <span class="text-xs font-extrabold text-white" id="cable-distance-label">8 m</span>
             </div>
             <input
@@ -586,49 +636,49 @@
               class="w-full accent-amber-500 cursor-pointer"
             />
             <p id="cable-calc-summary" class="text-xs text-slate-200 leading-relaxed">
-              5 m de câble sont fournis dans le pack. Pour 8 m estimés, prévoyez environ <strong class="text-brand-amber">3 m</strong> de câble supplémentaire.
+              5 m de câble sont fournis dans le pack. Pour 8 m estimés, prévoyez environ <strong class="text-site-amber">3 m</strong> supplémentaires.
             </p>
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-brand-panel border border-white/15 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="lg:col-span-7 bg-site-card border border-site-line rounded-2xl p-6 sm:p-8 shadow-xl">
           <form id="quote-form" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Nom / Contact *</label>
-                <input type="text" name="nom" required placeholder="Votre nom" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber" />
+                <input type="text" name="nom" required placeholder="Votre nom" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Entreprise / Collectivité</label>
-                <input type="text" name="entreprise" placeholder="Optionnel (si particulier)" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber" />
+                <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Entreprise / Entrepôt / Collectivité</label>
+                <input type="text" name="entreprise" placeholder="Optionnel (si particulier)" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Email *</label>
-                <input type="email" name="email" required placeholder="contact@groupeelikiaenergie.com" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber" />
+                <input type="email" name="email" required placeholder="contact@groupeelikiaenergie.com" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Téléphone *</label>
-                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber" />
+                <input type="tel" name="telephone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Domaine concerné *</label>
-                <select name="service" required class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white text-sm focus:outline-none focus:border-brand-amber">
-                  <option value="Bornes électriques">Bornes de recharge électrique (IRVE)</option>
-                  <option value="Panneaux solaires">Panneaux solaires photovoltaïques</option>
-                  <option value="Éclairage public">Éclairage public &amp; extérieur</option>
-                  <option value="Maintenance">Maintenance &amp; dépannage technique</option>
+                <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Pôle concerné *</label>
+                <select id="service-select" name="service" required class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white text-sm focus:outline-none focus:border-site-amber">
+                  <option value="Bornes électriques">Bornes</option>
+                  <option value="Panneaux solaires">Panneaux solaires</option>
+                  <option value="Éclairage public et des entrepôts">Éclairage public et des entrepôts</option>
+                  <option value="Maintenance technique">Maintenance technique</option>
                 </select>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Pack résidentiel (5 m fournis) *</label>
-                <select id="pack-select" name="pack_residentiel" required class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white text-sm focus:outline-none focus:border-brand-amber">
+                <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Pack borne (5 m fournis) *</label>
+                <select id="pack-select" name="pack_residentiel" required class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white text-sm focus:outline-none focus:border-site-amber">
                   <option value="Pack P1 (borne + différentiel + disjoncteur + 5 m câble fournis)">Pack P1 — 5 m de câble fournis</option>
                   <option value="Pack P2 (borne + différentiel + disjoncteur + 5 m câble fournis)">Pack P2 — 5 m de câble fournis</option>
                   <option value="Pack P3 (borne + différentiel + disjoncteur + 5 m câble fournis)">Pack P3 — 5 m de câble fournis</option>
@@ -637,12 +687,12 @@
               </div>
             </div>
 
-            <div class="rounded-xl bg-brand-amber/15 border border-brand-amber/40 p-3.5 text-xs text-amber-100 leading-relaxed">
+            <div class="rounded-xl bg-site-amber/15 border border-site-amber/40 p-3.5 text-xs text-amber-100 leading-relaxed">
               Merci de préciser dans les détails ci-dessous le <strong>choix de votre pack (P1, P2 ou P3)</strong>, le type d'installation (<strong>borne + différentiel + disjoncteur</strong>) ainsi que la longueur de câble estimée (<strong>5 m sont fournis</strong> dans le pack ; précisez si vous avez besoin de plus ou d'une configuration particulière).
             </div>
 
             <!-- 4 photos obligatoires -->
-            <div class="rounded-2xl bg-brand-navy border border-white/10 p-4 space-y-3">
+            <div class="rounded-2xl bg-site-bg border border-site-line p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <label class="block text-xs font-bold text-white uppercase">
@@ -652,43 +702,43 @@
                     Zone de pose, coffret/tableau, accès/câblage et vue d'ensemble.
                   </p>
                 </div>
-                <span id="site-photos-counter" class="px-2.5 py-1 rounded-full bg-brand-amber/20 text-brand-amber text-[11px] font-extrabold">
+                <span id="site-photos-counter" class="px-2.5 py-1 rounded-full bg-site-amber/20 text-site-amber text-[11px] font-extrabold">
                   0 / 4 photos
                 </span>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="site-photos-grid">
-                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-brand-slate p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-brand-amber transition">
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-site-surface p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-site-amber transition">
                   <input type="file" id="site-photo-1" name="photo_espace_1" accept="image/*" class="sr-only site-photo-input" data-index="0" />
                   <label for="site-photo-1" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
-                    <span class="text-lg font-extrabold text-brand-amber">+</span>
+                    <span class="text-lg font-extrabold text-site-amber">+</span>
                     <span class="text-[11px] font-bold text-white">Photo 1</span>
                     <span class="text-[10px] text-slate-400">Zone de pose</span>
                   </label>
                 </div>
 
-                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-brand-slate p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-brand-amber transition">
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-site-surface p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-site-amber transition">
                   <input type="file" id="site-photo-2" name="photo_espace_2" accept="image/*" class="sr-only site-photo-input" data-index="1" />
                   <label for="site-photo-2" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
-                    <span class="text-lg font-extrabold text-brand-amber">+</span>
+                    <span class="text-lg font-extrabold text-site-amber">+</span>
                     <span class="text-[11px] font-bold text-white">Photo 2</span>
                     <span class="text-[10px] text-slate-400">Coffret / Tableau</span>
                   </label>
                 </div>
 
-                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-brand-slate p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-brand-amber transition">
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-site-surface p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-site-amber transition">
                   <input type="file" id="site-photo-3" name="photo_espace_3" accept="image/*" class="sr-only site-photo-input" data-index="2" />
                   <label for="site-photo-3" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
-                    <span class="text-lg font-extrabold text-brand-amber">+</span>
+                    <span class="text-lg font-extrabold text-site-amber">+</span>
                     <span class="text-[11px] font-bold text-white">Photo 3</span>
                     <span class="text-[10px] text-slate-400">Accès / Câblage</span>
                   </label>
                 </div>
 
-                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-brand-slate p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-brand-amber transition">
+                <div class="site-photo-slot relative rounded-xl border-2 border-dashed border-white/20 bg-site-surface p-2 flex flex-col items-center justify-center text-center min-h-[124px] hover:border-site-amber transition">
                   <input type="file" id="site-photo-4" name="photo_espace_4" accept="image/*" class="sr-only site-photo-input" data-index="3" />
                   <label for="site-photo-4" class="cursor-pointer w-full h-full flex flex-col items-center justify-center gap-1 py-2">
-                    <span class="text-lg font-extrabold text-brand-amber">+</span>
+                    <span class="text-lg font-extrabold text-site-amber">+</span>
                     <span class="text-[11px] font-bold text-white">Photo 4</span>
                     <span class="text-[10px] text-slate-400">Vue d'ensemble</span>
                   </label>
@@ -698,17 +748,17 @@
 
             <div>
               <label class="block text-xs font-bold text-slate-200 uppercase mb-1">Détails du projet (pack P1/P2/P3, borne + différentiel + disjoncteur, longueur câble) *</label>
-              <textarea id="quote-message-textarea" name="message" rows="3" placeholder="Ex. Pack P2 (borne + différentiel + disjoncteur, 5 m de câble fournis). Distance estimée entre le coffret et la borne : 8 m..." class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber"></textarea>
+              <textarea id="quote-message-textarea" name="message" rows="3" placeholder="Ex. Pack P2 (borne + différentiel + disjoncteur, 5 m de câble fournis). Distance estimée : 8 m..." class="w-full px-4 py-2.5 rounded-xl bg-site-bg border border-site-line text-white placeholder-slate-400 text-sm focus:outline-none focus:border-site-amber"></textarea>
             </div>
 
             <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
-              <input type="checkbox" id="consent-quote" required class="mt-0.5 rounded border-white/20 bg-brand-navy text-brand-amber" />
+              <input type="checkbox" id="consent-quote" required class="mt-0.5 rounded border-site-line bg-site-bg text-site-amber" />
               <span>
-                J'accepte de fournir mes coordonnées, mon choix de pack et les 4 photos pour l'étude de ma demande de devis par <strong>Groupe Elikia Énergie</strong>, conformément aux <a href="#mentions-legales" class="open-legal-link underline font-bold text-brand-amber">mentions légales</a>. *
+                J'accepte de fournir mes informations, mon choix de pack et les 4 photos pour l'étude de ma demande par <strong>Groupe Elikia Énergie</strong>, conformément aux <a href="#mentions-legales" class="open-legal-link underline font-bold text-site-amber">mentions légales</a>. *
               </span>
             </label>
 
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-amber text-brand-navy font-extrabold text-sm hover:bg-brand-amberHover hover:text-white transition">
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-site-amber text-site-bg font-extrabold text-sm hover:bg-site-amberDark hover:text-white transition">
               Envoyer ma demande de devis
             </button>
 
@@ -720,68 +770,67 @@
   </section>
 
   <!-- ================= MENTIONS LÉGALES EN BAS DE PAGE ================= -->
-  <section id="mentions-legales" class="page-section py-16 bg-brand-slate text-white border-t border-white/10">
+  <section id="mentions-legales" class="page-section py-14 bg-site-surface text-white border-t border-site-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-site-line">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Informations légales</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Mentions légales &amp; conservation des données</h2>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-site-amber">Informations légales</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Mentions légales &amp; conservation des données</h2>
         </div>
 
         <button
           type="button"
-          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-brand-amber text-brand-navy text-xs font-extrabold hover:bg-brand-amberHover hover:text-white transition"
+          class="back-home-btn hidden shrink-0 px-4 py-2.5 rounded-xl bg-site-amber text-site-bg text-xs font-extrabold hover:bg-site-amberDark hover:text-white transition"
         >
           ← Retour à l'accueil
         </button>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6 mt-8 text-xs sm:text-sm text-slate-300">
-        <div class="rounded-2xl bg-brand-panel border border-white/10 p-6 space-y-2">
-          <div class="font-extrabold text-white">Éditeur du site</div>
+      <div class="grid md:grid-cols-3 gap-6 mt-6 text-xs sm:text-sm text-slate-300">
+        <div class="rounded-2xl bg-site-card border border-site-line p-5 space-y-2">
+          <div class="font-bold text-white">Éditeur du site</div>
           <p><strong>Groupe Elikia Énergie</strong> — groupeelikiaenergie.com</p>
           <p>Contact : <strong>contact@groupeelikiaenergie.com</strong></p>
         </div>
-        <div class="rounded-2xl bg-brand-panel border border-white/10 p-6 space-y-2">
-          <div class="font-extrabold text-white">Réalisation &amp; stockage</div>
-          <p>Site développé pour Groupe Elikia Énergie. Les demandes et les 4 photos d'espace sont traitées pour l'étude technique et le suivi des projets.</p>
+        <div class="rounded-2xl bg-site-card border border-site-line p-5 space-y-2">
+          <div class="font-bold text-white">Photos &amp; études</div>
+          <p>Les 4 photos d'espace transmises servent à l'étude technique (borne + différentiel + disjoncteur, 5 m de câble fournis).</p>
         </div>
-        <div class="rounded-2xl bg-brand-panel border border-white/10 p-6 space-y-2">
-          <div class="font-extrabold text-white">Conservation des données</div>
-          <p>Les données de devis et de candidature sont conservées uniquement le temps du traitement commercial ou du recrutement. Demande d'accès ou suppression : contact@groupeelikiaenergie.com.</p>
+        <div class="rounded-2xl bg-site-card border border-site-line p-5 space-y-2">
+          <div class="font-bold text-white">Conservation des données</div>
+          <p>Données conservées uniquement pour le suivi du devis ou de la candidature. Contact : contact@groupeelikiaenergie.com.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= FOOTER TOUJOURS VISIBLE EN BAS ================= -->
-  <footer class="bg-brand-navy text-slate-400 py-10 text-xs border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+  <!-- ================= FOOTER TOUJOURS PRÉSENT EN BAS ================= -->
+  <footer class="bg-site-bg text-slate-400 py-10 text-xs border-t border-site-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <span class="font-extrabold text-white">GROUPE ELIKIA ÉNERGIE</span> — Bornes IRVE, Panneaux solaires, Éclairage public &amp; Maintenance.
+          <span class="font-bold text-white">GROUPE ELIKIA ÉNERGIE</span> — Bornes, Panneaux solaires, Éclairage public et des entrepôts &amp; Maintenance technique.
         </div>
         <div class="flex flex-wrap items-center gap-4">
-          <button type="button" id="toggle-legal-bottom-btn" class="text-brand-amber hover:underline font-bold">
-            Mentions légales &amp; conservation des données
+          <button type="button" id="toggle-legal-bottom-btn" class="text-site-amber hover:underline font-bold">
+            Mentions légales
           </button>
           <span>© <span id="year"></span> Groupe Elikia Énergie (groupeelikiaenergie.com)</span>
         </div>
       </div>
 
-      <!-- Bloc mentions légales dépliable en bas de page -->
-      <div id="bottom-legal-drawer" class="hidden rounded-2xl bg-brand-panel border border-white/10 p-5 text-slate-300 grid md:grid-cols-3 gap-4">
+      <div id="bottom-legal-drawer" class="hidden rounded-2xl bg-site-card border border-site-line p-5 text-slate-300 grid md:grid-cols-3 gap-4">
         <div>
           <div class="font-bold text-white mb-1">Éditeur</div>
           <p>Groupe Elikia Énergie (groupeelikiaenergie.com) — contact@groupeelikiaenergie.com</p>
         </div>
         <div>
           <div class="font-bold text-white mb-1">Photos &amp; études</div>
-          <p>Les 4 photos d'espace servent à l'étude technique (borne + différentiel + disjoncteur, 5 m de câble fournis).</p>
+          <p>4 photos obligatoires pour l'analyse de l'espace d'installation.</p>
         </div>
         <div>
           <div class="font-bold text-white mb-1">Conservation des données</div>
-          <p>Données conservées uniquement pour le suivi du devis ou de la candidature. Contact : contact@groupeelikiaenergie.com.</p>
+          <p>Utilisées uniquement pour traiter votre demande ou candidature.</p>
         </div>
       </div>
     </div>
@@ -799,73 +848,73 @@
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-    // ================= 2. BARRE DE PROGRESSION =================
-    const readProgress = document.getElementById('read-progress');
+    // ================= 2. JAUGE SUPÉRIEURE =================
+    const topProgress = document.getElementById('top-progress');
     window.addEventListener('scroll', () => {
-      if (!readProgress) return;
+      if (!topProgress) return;
       const top = window.scrollY || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      readProgress.style.width = height > 0 ? `${Math.min(100, Math.round((top / height) * 100))}%` : '0%';
+      topProgress.style.width = height > 0 ? `${Math.min(100, Math.round((top / height) * 100))}%` : '0%';
     }, { passive: true });
 
-    // ================= 3. SÉLECTEUR DE SCÉNARIO =================
-    const MODES = {
-      villa: {
-        badge: 'Pack P1 • Pack P2 • Pack P3',
-        title: 'Borne résidentielle complète avec 5 m de câble fournis',
-        text: 'Chaque pack résidentiel comprend la borne, le différentiel, le disjoncteur et 5 mètres de câble fournis. Transmettez 4 photos de votre espace pour valider la pose.',
+    // ================= 3. APERÇU PAR PÔLE =================
+    const POLES = {
+      bornes: {
+        tag: 'Pôle 01 • Bornes Électriques',
+        title: 'Packs P1, P2 & P3 avec borne, différentiel, disjoncteur et 5 m de câble fournis',
+        desc: 'Installation complète pour particuliers et sites équipés, avec 5 m de câble fournis dans chaque pack et étude préalable à partir de 4 photos de l\'espace.',
         img: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=80'
       },
-      entreprise: {
-        badge: 'Bornes IRVE Entreprise',
-        title: 'Recharge pour flottes, parkings et sites professionnels',
-        text: 'Dimensionnement et pose de bornes électriques adaptées aux besoins des entreprises et espaces partagés.',
-        img: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80'
-      },
       solaire: {
-        badge: 'Solaire & Éclairage Extérieur',
-        title: 'Panneaux photovoltaïques & éclairage public',
-        text: 'Production solaire et éclairage extérieur haute efficacité pour réduire les charges énergétiques.',
+        tag: 'Pôle 02 • Panneaux Solaires',
+        title: 'Production photovoltaïque pour toitures et bâtiments',
+        desc: 'Solutions solaires adaptées aux besoins énergétiques des habitations, ateliers et sites professionnels.',
         img: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80'
       },
-      maintenance: {
-        badge: 'Maintenance Préventive & Curative',
-        title: 'Suivi, contrôles et interventions sur site',
-        text: 'Vérification périodique des installations, diagnostics et dépannage pour garantir la sécurité.',
+      eclairage: {
+        tag: 'Pôle 03 • Éclairage Public et des Entrepôts',
+        title: 'Éclairage extérieur, voiries, zones de stockage et entrepôts',
+        desc: 'Équipements d\'éclairage fiables pour voies publiques, abords, quais et surfaces d\'entreposage.',
         img: 'image-ep.jfif'
+      },
+      maintenance: {
+        tag: 'Pôle 04 • Maintenance Technique',
+        title: 'Contrôle, dépannage et suivi de vos installations',
+        desc: 'Maintenance préventive et curative pour sécuriser et maintenir vos équipements en fonctionnement.',
+        img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80'
       }
     };
 
-    const modeTabs = document.querySelectorAll('.mode-tab');
-    const modeImg = document.getElementById('mode-preview-img');
-    const modeBadge = document.getElementById('mode-preview-badge');
-    const modeTitle = document.getElementById('mode-preview-title');
-    const modeText = document.getElementById('mode-preview-text');
+    const poleBtns = document.querySelectorAll('.pole-btn');
+    const poleImg = document.getElementById('pole-stage-img');
+    const poleTag = document.getElementById('pole-stage-tag');
+    const poleTitle = document.getElementById('pole-stage-title');
+    const poleDesc = document.getElementById('pole-stage-desc');
 
-    modeTabs.forEach((btn) => {
+    poleBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const key = btn.dataset.mode || 'villa';
-        const item = MODES[key];
-        if (!item) return;
+        const key = btn.dataset.pole || 'bornes';
+        const data = POLES[key];
+        if (!data) return;
 
-        modeTabs.forEach((b) => {
+        poleBtns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-brand-amber', active);
-          b.classList.toggle('text-brand-navy', active);
+          b.classList.toggle('bg-site-amber', active);
+          b.classList.toggle('text-site-bg', active);
           b.classList.toggle('font-extrabold', active);
-          b.classList.toggle('bg-brand-panel', !active);
+          b.classList.toggle('bg-site-card', !active);
           b.classList.toggle('text-slate-200', !active);
           b.classList.toggle('font-bold', !active);
         });
 
-        if (modeImg instanceof HTMLImageElement) modeImg.src = item.img;
-        if (modeBadge) modeBadge.textContent = item.badge;
-        if (modeTitle) modeTitle.textContent = item.title;
-        if (modeText) modeText.textContent = item.text;
+        if (poleImg instanceof HTMLImageElement) poleImg.src = data.img;
+        if (poleTag) poleTag.textContent = data.tag;
+        if (poleTitle) poleTitle.textContent = data.title;
+        if (poleDesc) poleDesc.textContent = data.desc;
       });
     });
 
-    // ================= 4. CALCULATEUR CÂBLE (5 M FOURNIS) =================
+    // ================= 4. ESTIMATION CÂBLE (5 M FOURNIS) =================
     const cableSlider = document.getElementById('cable-distance-slider');
     const cableLabel = document.getElementById('cable-distance-label');
     const cableSummary = document.getElementById('cable-calc-summary');
@@ -878,26 +927,28 @@
       if (!cableSummary) return;
 
       if (dist <= 5) {
-        cableSummary.innerHTML = `Pour <strong>${dist} m</strong> estimés, les <strong>5 m de câble fournis</strong> dans le pack couvrent la distance prévisionnelle.`;
+        cableSummary.innerHTML = `Pour <strong>${dist} m</strong> estimés, les <strong>5 m de câble fournis</strong> dans le pack couvrent la distance prévue.`;
       } else {
         const extra = dist - 5;
-        cableSummary.innerHTML = `<strong>5 m de câble sont fournis</strong> dans le pack. Pour <strong>${dist} m</strong> estimés, comptez environ <strong class="text-brand-amber">${extra} m</strong> supplémentaires.`;
+        cableSummary.innerHTML = `<strong>5 m de câble sont fournis</strong> dans le pack. Pour <strong>${dist} m</strong> estimés, prévoyez environ <strong class="text-site-amber">${extra} m</strong> supplémentaires.`;
       }
     }
 
     cableSlider?.addEventListener('input', () => {
       updateCableCalc();
       if (quoteMessageTextarea instanceof HTMLTextAreaElement && !quoteMessageTextarea.value.trim()) {
-        quoteMessageTextarea.value = `Distance estimée entre le coffret et la borne : ${cableSlider.value} m (5 m fournis dans le pack). `;
+        quoteMessageTextarea.value = `Distance estimée : ${cableSlider.value} m (5 m fournis dans le pack). `;
       }
     });
     updateCableCalc();
 
-    // ================= 5. NAVIGATION & MENTIONS LÉGALES =================
+    // ================= 5. NAVIGATION & PRÉ-SÉLECTION PÔLE / PACK =================
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const hamburgerDropdown = document.getElementById('hamburger-dropdown');
     const backHomeBtns = document.querySelectorAll('.back-home-btn');
     const bottomLegalDrawer = document.getElementById('bottom-legal-drawer');
+    const serviceSelect = document.getElementById('service-select');
+    const packSelect = document.getElementById('pack-select');
     let currentIsolatedSection = null;
 
     document.getElementById('toggle-legal-bottom-btn')?.addEventListener('click', () => {
@@ -946,6 +997,17 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    document.querySelectorAll('.preset-service-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        const srv = card.dataset.presetService;
+        if (serviceSelect instanceof HTMLSelectElement && srv) {
+          serviceSelect.value = srv;
+        }
+        unlockAllSections('devis');
+      });
+    });
+
     hamburgerBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!hamburgerDropdown) return;
@@ -972,22 +1034,18 @@
       hamburgerDropdown?.classList.add('hidden');
       unlockAllSections('accueil');
     });
-
     document.getElementById('menu-btn-infos')?.addEventListener('click', () => {
       hamburgerDropdown?.classList.add('hidden');
       unlockAllSections('devis');
     });
-
     document.getElementById('menu-btn-elikya')?.addEventListener('click', () => {
       hamburgerDropdown?.classList.add('hidden');
       lockSection('activites');
     });
-
     document.getElementById('menu-btn-legal')?.addEventListener('click', () => {
       hamburgerDropdown?.classList.add('hidden');
       lockSection('mentions-legales');
     });
-
     document.getElementById('menu-btn-catalogue')?.addEventListener('click', () => {
       hamburgerDropdown?.classList.add('hidden');
       alert('Le catalogue PDF Groupe Elikia Énergie sera bientôt disponible en téléchargement direct.');
@@ -1040,7 +1098,7 @@
     });
 
     document.querySelectorAll('a[href="#devis"]').forEach((link) => {
-      if (link.id === 'nav-quote-link') return;
+      if (link.id === 'nav-quote-link' || link.classList.contains('preset-service-card')) return;
       link.addEventListener('click', (e) => {
         if (currentIsolatedSection) {
           e.preventDefault();
@@ -1049,15 +1107,17 @@
       });
     });
 
-    const packSelect = document.getElementById('pack-select');
     document.querySelectorAll('.choose-pack-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.packValue || '';
+        if (serviceSelect instanceof HTMLSelectElement) {
+          serviceSelect.value = 'Bornes électriques';
+        }
         if (packSelect instanceof HTMLSelectElement && chosen) {
           packSelect.value = chosen;
         }
         if (quoteMessageTextarea instanceof HTMLTextAreaElement && !quoteMessageTextarea.value.trim() && chosen) {
-          quoteMessageTextarea.value = `Je souhaite le ${chosen}. Distance estimée entre le coffret et la borne : `;
+          quoteMessageTextarea.value = `Je souhaite le ${chosen}. Distance estimée : `;
         }
         unlockAllSections('devis');
       });
@@ -1066,31 +1126,31 @@
     // ================= 6. RÉALISATIONS =================
     const PROJECTS_DATA = [
       {
-        title: 'Bornes IRVE Parking Pro',
+        title: 'Bornes avec protection & 5 m câble',
         category: 'Bornes électriques',
-        zone: 'Site professionnel',
-        summary: 'Pose de bornes avec protections différentielles et disjoncteurs dédiés.',
+        zone: 'Résidentiel & site',
+        summary: 'Borne, différentiel, disjoncteur et 5 m de câble fournis.',
         image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80'
       },
       {
-        title: 'Toiture Solaire Autoconsommation',
+        title: 'Installation panneaux solaires',
         category: 'Panneaux solaires',
-        zone: 'Toiture bâtiment',
-        summary: 'Installation photovoltaïque pour production locale d\'électricité.',
+        zone: 'Toiture & bâtiment',
+        summary: 'Pose de panneaux photovoltaïques pour production d\'énergie.',
         image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80'
       },
       {
-        title: 'Éclairage Extérieur & Accès',
-        category: 'Éclairage public',
-        zone: 'Voirie & abords',
-        summary: 'Éclairage extérieur haute efficacité pour circulations et parkings.',
+        title: 'Éclairage public et des entrepôts',
+        category: 'Éclairage public et des entrepôts',
+        zone: 'Voiries & entrepôts',
+        summary: 'Éclairage extérieur, voies d\'accès, zones de stockage et entrepôts.',
         image: 'image-ep.jfif'
       },
       {
-        title: 'Maintenance & Contrôle Périodique',
-        category: 'Maintenance',
-        zone: 'Suivi technique',
-        summary: 'Contrôle des installations, diagnostics et interventions préventives.',
+        title: 'Maintenance technique sur site',
+        category: 'Maintenance technique',
+        zone: 'Suivi & dépannage',
+        summary: 'Vérification des équipements, diagnostics et interventions.',
         image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80'
       }
     ];
@@ -1105,21 +1165,21 @@
         : PROJECTS_DATA.filter((p) => p.category === filter);
 
       projectsGrid.innerHTML = filtered.map((p) => `
-        <article class="rounded-2xl bg-brand-panel border border-white/10 overflow-hidden flex flex-col">
-          <div class="h-40 bg-brand-navy relative">
+        <article class="rounded-2xl bg-site-card border border-site-line overflow-hidden flex flex-col">
+          <div class="h-40 bg-site-bg relative">
             <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-navy/90 text-brand-amber text-[11px] font-bold">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-site-bg/90 text-site-amber text-[11px] font-bold">
               ${p.category}
             </span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <div class="text-[11px] font-semibold uppercase text-slate-400">${p.zone}</div>
-              <h3 class="text-base font-extrabold text-white mt-1">${p.title}</h3>
+              <h3 class="font-display text-base font-bold text-white mt-1">${p.title}</h3>
               <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${p.summary}</p>
             </div>
-            <a href="#devis" class="mt-4 inline-block text-xs font-extrabold text-brand-amber hover:underline">
-              Demander ce service →
+            <a href="#devis" class="mt-4 inline-block text-xs font-extrabold text-site-amber hover:underline">
+              Demander un devis →
             </a>
           </div>
         </article>
@@ -1129,11 +1189,11 @@
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         filterButtons.forEach((b) => {
-          b.classList.remove('active', 'bg-brand-amber', 'text-brand-navy', 'font-extrabold');
-          b.classList.add('bg-brand-panel', 'text-slate-200', 'font-bold');
+          b.classList.remove('active', 'bg-site-amber', 'text-site-bg', 'font-extrabold');
+          b.classList.add('bg-site-card', 'text-slate-200', 'font-bold');
         });
-        btn.classList.add('active', 'bg-brand-amber', 'text-brand-navy', 'font-extrabold');
-        btn.classList.remove('bg-brand-panel', 'text-slate-200', 'font-bold');
+        btn.classList.add('active', 'bg-site-amber', 'text-site-bg', 'font-extrabold');
+        btn.classList.remove('bg-site-card', 'text-slate-200', 'font-bold');
         renderProjects(btn.dataset.filter || 'all');
       });
     });
@@ -1143,22 +1203,22 @@
     // ================= 7. OFFRES D'EMPLOI & CANDIDATURES =================
     const JOBS_DATA = [
       {
-        title: 'Technicien Installateur IRVE (Bornes Électriques)',
+        title: 'Technicien Bornes & Câblage Électrique',
         contract: 'CDI / Chantier',
-        zone: 'Déplacements terrain',
-        summary: 'Pose de bornes, raccordement différentiel/disjoncteur, câblage et mise en service.'
+        zone: 'Terrain',
+        summary: 'Pose de bornes, différentiel, disjoncteur, câblage et mise en service.'
       },
       {
-        title: 'Technicien Solaire & Éclairage Extérieur',
+        title: 'Technicien Panneaux Solaires & Éclairage Public / Entrepôts',
         contract: 'CDI / CDD',
-        zone: 'Chantiers & sites',
-        summary: 'Installation de panneaux solaires et équipements d\'éclairage extérieur.'
+        zone: 'Sites & entrepôts',
+        summary: 'Installation solaire et éclairage public, extérieur et d\'entrepôts.'
       },
       {
-        title: 'Technicien de Maintenance Électrique',
+        title: 'Technicien de Maintenance Technique',
         contract: 'CDI',
         zone: 'Intervention & suivi',
-        summary: 'Maintenance préventive et curative, diagnostics et suivi des installations.'
+        summary: 'Maintenance préventive et curative, diagnostics et suivi terrain.'
       }
     ];
 
@@ -1168,19 +1228,19 @@
     function renderJobs() {
       if (!jobsList) return;
       jobsList.innerHTML = JOBS_DATA.map((job) => `
-        <div class="rounded-2xl bg-brand-panel border border-white/10 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="rounded-2xl bg-site-card border border-site-line p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <span class="px-2.5 py-0.5 rounded-full bg-brand-amber text-brand-navy font-extrabold">${job.contract}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-site-amber text-site-bg font-extrabold">${job.contract}</span>
               <span class="text-slate-300">${job.zone}</span>
             </div>
-            <h3 class="text-base font-extrabold text-white">${job.title}</h3>
+            <h3 class="font-display text-base font-bold text-white">${job.title}</h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${job.summary}</p>
           </div>
           <button
             type="button"
             data-job-title="${job.title}"
-            class="select-job-btn shrink-0 px-4 py-2.5 rounded-xl bg-brand-amber text-brand-navy text-xs font-extrabold hover:bg-brand-amberHover hover:text-white transition"
+            class="select-job-btn shrink-0 px-4 py-2.5 rounded-xl bg-site-amber text-site-bg text-xs font-extrabold hover:bg-site-amberDark hover:text-white transition"
           >
             Postuler
           </button>
@@ -1254,7 +1314,7 @@
         photoCounter.textContent = `${count} / 4 photos`;
         photoCounter.className = count === 4
           ? 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold'
-          : 'px-2.5 py-1 rounded-full bg-brand-amber/20 text-brand-amber text-[11px] font-extrabold';
+          : 'px-2.5 py-1 rounded-full bg-site-amber/20 text-site-amber text-[11px] font-extrabold';
       }
     }
 
@@ -1269,7 +1329,7 @@
 
       const objectUrl = URL.createObjectURL(file);
       const previewBox = document.createElement('div');
-      previewBox.className = 'photo-preview-box absolute inset-0 bg-brand-slate rounded-xl p-1.5 flex flex-col justify-between z-10 border border-brand-amber/50';
+      previewBox.className = 'photo-preview-box absolute inset-0 bg-site-surface rounded-xl p-1.5 flex flex-col justify-between z-10 border border-site-amber/50';
       previewBox.innerHTML = `
         <img src="${objectUrl}" alt="Photo ${index + 1}" class="w-full h-20 object-cover rounded-lg" />
         <div class="flex items-center justify-between gap-1 mt-1 px-0.5">
