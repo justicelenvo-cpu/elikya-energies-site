@@ -124,7 +124,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 
 footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
 footer .wrap{display:grid;gap:1.5rem}
-.legal{display:grid;gap:.6rem;max-width:50rem;margin-top:1rem}.legal strong{color:#fff}
+.footer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem}
+.legal{display:grid;gap:.6rem;max-width:50rem;margin-top:.5rem}.legal strong{color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
 </style>
 </head>
@@ -211,7 +212,7 @@ footer .wrap{display:grid;gap:1.5rem}
             <div id="secteur-wrap" class="hidden"><label class="l" for="secteur-select">Secteur souhaité *</label><select id="secteur-select" name="secteur_souhaite"></select></div>
           </div>
           <div><label class="l" for="a-msg">Expérience et habilitations</label><textarea id="a-msg" name="message" rows="3"></textarea></div>
-          <label class="consent"><input type="checkbox" id="consent-job" required /><span>J'accepte que Elikya Énergies traite ma candidature selon les <a href="#mentions">mentions légales</a>. *</span></label>
+          <label class="consent"><input type="checkbox" id="consent-job" required /><span>J'accepte que Elikya Énergies traite ma candidature selon les <a href="#mentions" class="open-legal-link">mentions légales</a>. *</span></label>
           <button type="submit" class="btn main full">Envoyer ma candidature</button>
           <div id="application-feedback" class="fb hidden" role="status"></div>
         </form>
@@ -264,7 +265,7 @@ footer .wrap{display:grid;gap:1.5rem}
           </div>
           <div><label class="l" for="quote-message-textarea">Détails du projet *</label>
             <textarea id="quote-message-textarea" name="message" rows="4" required placeholder="Votre besoin, l'adresse du chantier, la distance de câble estimée."></textarea></div>
-          <label class="consent"><input type="checkbox" id="consent-quote" required /><span>J'accepte le traitement de ma demande par Elikya Énergies conformément aux <a href="#mentions">mentions légales</a>. *</span></label>
+          <label class="consent"><input type="checkbox" id="consent-quote" required /><span>J'accepte le traitement de ma demande par Elikya Énergies conformément aux <a href="#mentions" class="open-legal-link">mentions légales</a>. *</span></label>
           <button type="submit" class="btn main full">Envoyer ma demande de devis</button>
           <div id="quote-feedback" class="fb hidden" role="status"></div>
         </form>
@@ -278,18 +279,23 @@ footer .wrap{display:grid;gap:1.5rem}
   <div class="wrap">
     <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage public et d'entrepôts, maintenance technique.</div>
     <div class="contact" id="contact-footer"></div>
-    <div class="legal" id="legal-body"></div>
-    <div>© <span id="year"></span> Elikya Énergies</div>
+    <div class="legal hidden" id="legal-body"></div>
+    <div class="footer-meta">
+      <a href="#mentions" id="toggle-legal-link">Mentions légales</a>
+      <span>© <span id="year"></span> Elikya Énergies</span>
+    </div>
   </div>
 </footer>
 
 <script>
 // ===== À REMPLIR : un bloc vide reste masqué =====
 const SITE_CONFIG = { email:'', telephone:'', whatsapp:'', raisonSociale:'', siret:'', adresse:'', directeurPublication:'' };
-// Photos plein écran (fichiers déposés à la racine du dépôt, ex. 'bornes.jpg'). Vide = fond sombre.
+// Photos plein écran (fichiers déposés à la racine du dépôt, ex. 'maintenance.jpg', ou URL vérifiée).
 const IMAGES = {
   bornes:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1600&q=80',
-  solaire:'', eclairage:'', maintenance:''
+  solaire:'https://valsaeng.co.za/wp-content/uploads/2025/07/new-rib-wide-deck-wide-span-roof-3.webp',
+  eclairage:'https://sunco.com/cdn/shop/files/58pic1-1036x518_1920x.png',
+  maintenance:''
 };
 // { P1:{puissance:'', reseau:'', usage:'', tarif:''}, P2:{...}, P3:{...} }
 const PACKS_DATA = {};
@@ -380,7 +386,7 @@ if (DOCS_DATA.length) { $('docs-section').classList.remove('hidden'); DOCS_DATA.
 const hasSecteurs = Object.keys(SECTEURS_DATA).length > 0;
 if (hasSecteurs) { $('secteur-wrap').classList.remove('hidden'); Object.entries(SECTEURS_DATA).forEach(([n, z]) => { const o = el('option'); o.value = n; o.textContent = z ? `${n} : ${z}` : n; $('secteur-select').appendChild(o); }); }
 
-// ===== Contact et mentions légales =====
+// ===== Contact et mentions légales (masquées par défaut, ouvertes au clic) =====
 function contactLinks() {
   const c = SITE_CONFIG, o = [];
   if (c.email) o.push(`<a href="mailto:${c.email}">${c.email}</a>`);
@@ -398,6 +404,29 @@ if (SITE_CONFIG.email || SITE_CONFIG.whatsapp) $('photos-hint').textContent += '
   <p>Données personnelles : les informations des formulaires de devis et de candidature sont enregistrées (base Supabase) pour traiter votre demande, et uniquement pour cela. Les photos facultatives servent à l'étude technique. Les données sont conservées le temps nécessaire au suivi du devis ou de la candidature.</p>
   <p>Vos droits : accès, rectification et suppression de vos données${c.email ? ` en écrivant à ${c.email}` : ''}.</p>`;
 })();
+
+function openLegalSection() {
+  const legalEl = $('legal-body');
+  if (!legalEl) return;
+  legalEl.classList.remove('hidden');
+  legalEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+$('toggle-legal-link')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const legalEl = $('legal-body');
+  if (!legalEl) return;
+  const willShow = legalEl.classList.contains('hidden');
+  legalEl.classList.toggle('hidden', !willShow);
+  if (willShow) legalEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+document.querySelectorAll('.open-legal-link').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    openLegalSection();
+  });
+});
 
 // ===== Devis : pack et photos seulement pour « Bornes » =====
 const serviceSelect = $('service-select'), packSelect = $('pack-select');
