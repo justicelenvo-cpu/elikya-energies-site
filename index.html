@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance</title>
-<meta name="description" content="Elikya Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance technique." />
+<meta name="description" content="Elikya Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique." />
 <link rel="canonical" href="https://elikya-energies-site.vercel.app/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance" />
-<meta property="og:description" content="Installation de bornes de recharge, panneaux solaires, éclairage et maintenance technique." />
+<meta property="og:description" content="Installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique." />
 <meta property="og:url" content="https://elikya-energies-site.vercel.app/" />
 <meta property="og:image" content="https://elikya-energies-site.vercel.app/logo-elikya.png" />
 <meta name="twitter:card" content="summary" />
@@ -31,12 +31,12 @@ body.section-locked footer{display:none!important}
 .exit-lock-bar{display:none;padding:1rem 0}
 body.section-locked .exit-lock-bar{display:flex;justify-content:flex-end}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
-p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block;background:#161616}
 .wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
 .hidden{display:none!important}
 .eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem}
 .big{font-size:clamp(2rem,5vw,3.6rem);font-weight:800}
-.lead{font-size:1.05rem;color:var(--grey);max-width:40rem;margin-top:1.25rem}
+.lead{font-size:1.05rem;color:var(--grey);max-width:42rem;margin-top:1.25rem}
 .light{background:var(--light);color:var(--black)}.light .lead,.light .muted{color:#555}
 .sec{padding:6rem 0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -52,7 +52,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
 header.solid,body.section-locked header{background:rgba(10,10,10,.96);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif}
-.brand img{height:2.4rem;width:auto}
+.brand img{height:2.4rem;width:auto;background:transparent}
 nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
 nav a{text-decoration:none;font-size:.85rem;font-weight:500;opacity:.9}nav a:hover{opacity:1;color:var(--accent)}
 nav a.btn:hover{color:#fff}
@@ -64,12 +64,13 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 
 /* Bandeau */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
-.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1),visibility .6s;transform:scale(1.04);background:var(--dark) center/cover no-repeat}
+.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1),visibility .6s;transform:scale(1.04);background:var(--dark)}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
-.slide::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
-.slide .wrap{position:relative;padding-bottom:9rem;width:100%}
+.slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#141414}
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.42) 55%,rgba(0,0,0,.28) 100%)}
+.slide .wrap{position:relative;z-index:2;padding-bottom:9rem;width:100%}
 .slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
-.slide p.lead{color:#ddd}
+.slide p.lead{color:#e5e5e5}
 .slide .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .dots{position:absolute;bottom:3rem;left:0;right:0;z-index:5}
 .dots .wrap{display:flex;gap:.6rem}
@@ -84,7 +85,8 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 /* Pôles */
 .pole{display:grid;min-height:36rem}
 @media(min-width:900px){.pole{grid-template-columns:1fr 1fr}.pole.rev .pic{order:2}}
-.pic{min-height:20rem;background:#1c1c1c center/cover no-repeat}.light .pic{background-color:#dcdcd8}
+.pic{min-height:22rem;background:#161616;overflow:hidden}.light .pic{background-color:#222}
+.pic img{width:100%;height:100%;object-fit:cover}
 .txt{padding:4rem 1.5rem;display:flex;flex-direction:column;justify-content:center;max-width:38rem}
 @media(min-width:900px){.txt{padding:5rem 4rem}}
 .txt h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800}
@@ -92,14 +94,25 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .pts li{padding-left:1.6rem;position:relative;font-size:.95rem}
 .pts li::before{content:"";position:absolute;left:0;top:.65rem;width:.8rem;height:2px;background:var(--accent)}
 
+/* Mosaïque En images */
+.mosaic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+@media(min-width:900px){.mosaic-grid{grid-template-columns:repeat(4,1fr)}}
+.mosaic-item{position:relative;aspect-ratio:4/3;overflow:hidden;display:block;text-decoration:none;background:#161616}
+.mosaic-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mosaic-item:hover img{transform:scale(1.05)}
+.mosaic-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.1) 60%)}
+.mosaic-caption{position:relative;z-index:2;position:absolute;left:1.25rem;right:1.25rem;bottom:1.15rem;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:1rem;color:#fff}
+
 /* Chiffres */
 .nums{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:3rem}
 .nums strong{display:block;font:800 clamp(3rem,7vw,5rem) Archivo,sans-serif;line-height:1}
 .nums span{color:#555;font-size:.95rem}
 
 /* Packs */
-.packs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:3rem}
-.pack{background:var(--black);color:#fff;border-radius:8px;padding:2rem;display:flex;flex-direction:column;gap:1rem}
+.packs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:3rem}
+.pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pack-media{width:100%;aspect-ratio:4/3;object-fit:cover;background:#181818}
+.pack-body{padding:1.75rem;display:flex;flex-direction:column;gap:1rem;flex:1}
 .pack h3{font-size:1.8rem;font-weight:800}.pack p{color:var(--grey);font-size:.95rem}
 .pack dl{margin:0;display:grid;gap:.3rem;font-size:.9rem}.pack dt{display:inline;color:var(--grey)}.pack dd{display:inline;margin:0 0 0 .3rem}
 .pack .btn{margin-top:auto}
@@ -119,6 +132,7 @@ input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;pa
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .consent{display:flex;gap:.6rem;font-size:.8rem;color:var(--grey);align-items:flex-start}.consent input{margin-top:.25rem}
 .fb{font-size:.85rem;padding:.75rem;border-radius:6px;border:1px solid}.fb.ok{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}.fb.err{background:#fef2f2;color:#991b1b;border-color:#fca5a5}
+.study-note{font-size:.85rem;padding:.75rem .9rem;border-radius:6px;border:1px solid #d97706;background:rgba(180,83,9,.08);color:inherit}
 .photos{border:1px solid #ccc;border-radius:6px;padding:1rem;display:grid;gap:.75rem}
 .pgrid{display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr)}@media(min-width:640px){.pgrid{grid-template-columns:repeat(4,1fr)}}
 .slot{position:relative;min-height:6rem;border:1px dashed #888;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fafafa}
@@ -129,14 +143,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .preview button{background:none;border:0;color:#b91c1c;text-decoration:underline;font-size:.7rem;cursor:pointer;padding:0}
 .job{border:1px solid var(--line);border-radius:8px;padding:2rem;display:grid;gap:1rem;background:var(--dark)}
 .job ul{margin:0;padding-left:1.2rem;color:var(--grey);font-size:.95rem}
-.section-photo{width:100%;height:13.5rem;object-fit:cover;border-radius:6px;margin-top:.25rem}
+.section-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-top:.25rem}
 .contact a{margin-right:1.2rem;font-weight:600}
 
 footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
 footer .wrap{display:grid;gap:1.5rem}
 .footer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem}
 .legal{display:grid;gap:.6rem;max-width:50rem;margin-top:.5rem}.legal strong{color:#fff}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none;transform:none}.mosaic-item img{transition:none}}
 </style>
 </head>
 <body>
@@ -166,17 +180,26 @@ footer .wrap{display:grid;gap:1.5rem}
   <div class="wrap">
     <p class="eyebrow">Elikya Énergies</p>
     <h2 class="big" style="max-width:20ch">L'énergie qui s'installe, se branche et s'entretient.</h2>
-    <p class="lead">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage, puis nous assurons le suivi technique des installations.</p>
+    <p class="lead">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage extérieur et d'entrepôts, puis nous assurons le suivi et la maintenance électrique des installations.</p>
     <div class="values" id="values"></div>
   </div>
 </section>
 
 <div id="poles"></div>
 
+<section class="sec" id="en-images" style="padding:0">
+  <div class="wrap" style="padding:3rem 1.5rem 1.5rem">
+    <p class="eyebrow">En images</p>
+    <h2 class="big">Nos 4 univers d'intervention</h2>
+    <p class="lead">Aperçu visuel de nos pôles d'activité. Cliquez sur une image pour accéder à la section correspondante.</p>
+  </div>
+  <div class="mosaic-grid" id="mosaic-grid"></div>
+</section>
+
 <section class="sec light" id="chiffres">
   <div class="wrap">
     <p class="eyebrow">En bref</p>
-    <h2 class="big">Une offre claire, de la pose au suivi.</h2>
+    <h2 class="big">Du pack résidentiel aux grosses bornes sur étude.</h2>
     <div class="nums" id="nums"></div>
   </div>
 </section>
@@ -184,9 +207,9 @@ footer .wrap{display:grid;gap:1.5rem}
 <section class="sec light" id="packs" style="padding-top:0">
   <div class="wrap" style="border-top:1px solid #ddd;padding-top:5rem">
     <div class="exit-lock-bar"><button type="button" class="btn sm exit-sub-btn">Quitter la section</button></div>
-    <p class="eyebrow">Bornes résidentielles</p>
+    <p class="eyebrow">Bornes de recharge</p>
     <h2 class="big">Packs P1, P2 et P3</h2>
-    <p class="lead">Chaque pack comprend la borne, le différentiel, le disjoncteur et 5 m de câble.</p>
+    <p class="lead">5 m de câble offerts sur le pack P1 résidentiel ; packs P2 et P3 pour sites à forte fréquentation sur étude puis sur devis.</p>
     <div class="packs" id="packs-list"></div>
   </div>
 </section>
@@ -205,13 +228,15 @@ footer .wrap{display:grid;gap:1.5rem}
     <p class="eyebrow">Recrutement</p>
     <h2 class="big">Rejoignez les équipes terrain.</h2>
     <div class="two" style="margin-top:3rem">
-      <article class="job">
-        <h3 style="font-size:1.5rem">Technicien IRVE</h3>
-        <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France, réparties en 4 secteurs.</p>
-        <ul><li>Rémunération : fixe + prime d'intervention</li><li>Carte carburant fournie</li></ul>
-        <button type="button" id="postuler-irve" class="btn main sm" style="justify-self:start">Postuler à ce poste</button>
-        <img src="https://plus.unsplash.com/premium_photo-1678766822040-f164a7d3299a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Technicien terrain portant un casque blanc et un gilet de sécurité intervenant sur le câblage" class="section-photo" loading="lazy" />
-      </article>
+      <div style="display:grid;gap:1.5rem">
+        <article class="job">
+          <h3 style="font-size:1.5rem">Technicien IRVE</h3>
+          <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France, réparties en 4 secteurs.</p>
+          <ul><li>Rémunération : fixe + prime d'intervention</li><li>Carte carburant fournie</li></ul>
+          <button type="button" id="postuler-irve" class="btn main sm" style="justify-self:start">Postuler à ce poste</button>
+        </article>
+        <img id="emploi-img" src="" alt="" width="800" height="600" class="section-photo" loading="lazy" />
+      </div>
       <div class="card">
         <h3 style="font-size:1.25rem;margin-bottom:1rem">Déposer une candidature</h3>
         <form id="application-form">
@@ -241,8 +266,8 @@ footer .wrap{display:grid;gap:1.5rem}
       <div>
         <p class="eyebrow">Devis</p>
         <h2 class="big">Parlez-nous de votre projet.</h2>
-        <p class="lead">Borne, panneaux solaires, éclairage ou maintenance : décrivez votre besoin et nous revenons vers vous avec une proposition.</p>
-        <img src="https://media.istockphoto.com/id/2204309551/photo/meeting-women-and-business-people-with-laptop-in-office-investment-project-and-discussion.jpg?s=612x612&w=0&k=20&c=GG7ASl_Xz18rQXAAW7UAeY5Kw9D80_EuRVwsgp_0t00=" alt="Échange autour d'un projet avec une interlocutrice devant un ordinateur portable" class="section-photo" style="margin-top:1.5rem" loading="lazy" />
+        <p class="lead">Borne, panneaux solaires, éclairage extérieur ou d'entrepôts, ou maintenance électrique : décrivez votre besoin et nous revenons vers vous avec une proposition.</p>
+        <img id="devis-img" src="" alt="" width="800" height="600" class="section-photo" style="margin-top:1.5rem" loading="lazy" />
         <div class="contact" id="contact-devis" style="margin-top:1.25rem"></div>
       </div>
       <div class="card">
@@ -263,11 +288,11 @@ footer .wrap{display:grid;gap:1.5rem}
               </select></div>
             <div id="bornes-pack-wrapper"><label class="l" for="pack-select">Pack borne</label>
               <select id="pack-select" name="pack_residentiel">
-                <option value="Pack P1 (borne + différentiel + disjoncteur + 5 m de câble fournis)">Pack P1</option>
-                <option value="Pack P2 (borne + différentiel + disjoncteur + 5 m de câble fournis)">Pack P2</option>
-                <option value="Pack P3 (borne + différentiel + disjoncteur + 5 m de câble fournis)">Pack P3</option>
+                <option value="Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)">Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)</option>
+                <option value="Pack P2 / P3 : grosse borne (sur étude et devis)">Pack P2 / P3 : grosse borne (sur étude et devis)</option>
               </select></div>
           </div>
+          <div id="etude-site-note" class="study-note hidden">Pour cette borne, nous étudions d'abord votre site. Décrivez le lieu, le nombre de places et la puissance disponible si vous la connaissez.</div>
           <div id="bornes-photos-wrapper" class="photos">
             <div style="display:flex;justify-content:space-between;font-size:.85rem"><strong>Photos de l'installation (facultatif, 4 maximum)</strong><span id="site-photos-counter" class="muted">0 / 4</span></div>
             <p class="muted" style="font-size:.8rem" id="photos-hint">Zone de pose, tableau électrique, passage de câble, vue d'ensemble. 8 Mo maximum par photo.</p>
@@ -292,7 +317,7 @@ footer .wrap{display:grid;gap:1.5rem}
 
 <footer id="mentions">
   <div class="wrap">
-    <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage public et d'entrepôts, maintenance technique.</div>
+    <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
     <div class="contact" id="contact-footer"></div>
     <div class="legal hidden" id="legal-body"></div>
     <div class="footer-meta">
@@ -305,12 +330,21 @@ footer .wrap{display:grid;gap:1.5rem}
 <script>
 // ===== À REMPLIR : un bloc vide reste masqué =====
 const SITE_CONFIG = { email:'', telephone:'', whatsapp:'', raisonSociale:'', siret:'', adresse:'', directeurPublication:'' };
-// Photos plein écran (fichiers déposés à la racine du dépôt, ex. 'maintenance.jpg', ou URL vérifiée).
+// Illustrations du site (dossier /images à la racine du dépôt ; bascule automatique sur .jpg si .webp absent)
 const IMAGES = {
-  bornes:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1600&q=80',
-  solaire:'https://valsaeng.co.za/wp-content/uploads/2025/07/new-rib-wide-deck-wide-span-roof-3.webp',
-  eclairage:'https://sunco.com/cdn/shop/files/58pic1-1036x518_1920x.png',
-  maintenance:'https://www.vistaprojects.com/wp-content/uploads/2026/01/industrial-equipment-maintenance-schedule-electrical-inspection.jpg-scaled.jpg'
+  heroBornes: '/images/hero-bornes.jpg',
+  heroSolaire: '/images/hero-solaire.jpg',
+  heroEclairage: '/images/hero-eclairage.jpg',
+  heroMaintenance: '/images/hero-maintenance.jpg',
+  poleBornes: '/images/pole-bornes.jpg',
+  poleSolaire: '/images/pole-solaire.jpg',
+  poleEclairage: '/images/pole-eclairage.jpg',
+  poleMaintenance: '/images/pole-maintenance.jpg',
+  packP1: '/images/pack-p1.jpg',
+  packP2: '/images/pack-p2.jpg',
+  packP3: '/images/pack-p3.jpg',
+  emploi: '/images/emploi.jpg',
+  devis: '/images/devis.jpg'
 };
 // { P1:{puissance:'', reseau:'', usage:'', tarif:''}, P2:{...}, P3:{...} }
 const PACKS_DATA = {};
@@ -321,25 +355,72 @@ const SECTEURS_DATA = {};
 
 const POLES = [
   { id:'bornes', service:'Bornes électriques', label:'Pôle bornes', titre:'Bornes de recharge pour véhicules électriques',
-    hero:'Bornes de recharge.', accroche:'Posées avec leurs protections, prêtes à servir.',
-    points:['Packs P1, P2 et P3 : borne, différentiel, disjoncteur et 5 m de câble fournis','Étude préalable à partir de photos de votre installation','Pose avec protection électrique dédiée'] },
+    hero:'Bornes de recharge.', accroche:'Du pack résidentiel aux grosses bornes sur étude.',
+    heroAlt:'Borne de recharge moderne connectée à une voiture électrique au crépuscule',
+    poleAlt:'Connecteur de borne de recharge branché sur la prise d\'une voiture électrique',
+    points:['Pack P1 résidentiel avec différentiel, disjoncteur et 5 m de câble offerts','Packs P2 et P3 pour sites à forte fréquentation : étude préalable puis devis','Pose avec protection électrique dédiée'] },
   { id:'solaire', service:'Panneaux solaires', label:'Pôle solaire', titre:'Panneaux solaires photovoltaïques',
     hero:'Énergie solaire.', accroche:'Dimensionnement et pose pour toitures et sites d\'activité.',
+    heroAlt:'Toiture de maison équipée de panneaux solaires sous un ciel bleu',
+    poleAlt:'Techniciens installant des panneaux solaires sur une toiture',
     points:['Maisons, locaux commerciaux et sites industriels','Dimensionnement du système selon le bâtiment','Pose sur toitures résidentielles et bâtiments'] },
-  { id:'eclairage', service:'Éclairage public et des entrepôts', label:'Pôle éclairage', titre:'Éclairage public et d\'entrepôts',
+  { id:'eclairage', service:'Éclairage public et des entrepôts', label:'Pôle éclairage', titre:'Éclairage extérieur et d\'entrepôts',
     hero:'Éclairage.', accroche:'Voies, abords, quais et grands volumes.',
+    heroAlt:'Allée extérieure et quai d\'entrepôt éclairés par des luminaires LED au crépuscule',
+    poleAlt:'Luminaires d\'éclairage extérieur le long d\'une zone de stationnement en soirée',
     points:['Voies et espaces publics','Quais, zones de manœuvre et allées d\'entrepôts','Éclairage extérieur et surfaces de stockage'] },
-  { id:'maintenance', service:'Maintenance technique', label:'Pôle maintenance', titre:'Maintenance technique',
+  { id:'maintenance', service:'Maintenance technique', label:'Pôle maintenance', titre:'Maintenance électrique',
     hero:'Maintenance.', accroche:'Contrôle, dépannage et suivi sur site.',
+    heroAlt:'Technicien de dos en casque et gilet devant un tableau électrique ouvert dans un local technique',
+    poleAlt:'Mains gantées vérifiant un disjoncteur dans un coffret électrique',
     points:['Inspection et contrôle des protections','Remise en état et dépannage','Suivi régulier des équipements énergétiques'] }
 ];
+
+const PACK_ITEMS = [
+  {
+    key: 'P1',
+    title: 'Pack P1',
+    img: IMAGES.packP1,
+    alt: 'Borne de recharge murale blanche installée au mur d\'un garage résidentiel avec véhicule électrique branché',
+    desc: 'Borne résidentielle pour maison ou garage. Offerts : différentiel, disjoncteur et 5 m de câble.',
+    cta: 'Choisir ce pack',
+    selectValue: 'Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)',
+    isStudy: false
+  },
+  {
+    key: 'P2',
+    title: 'Pack P2',
+    img: IMAGES.packP2,
+    alt: 'Borne de recharge sur pied installée sur un parking de commerce ou supermarché en journée',
+    desc: 'Borne de plus forte capacité pour supermarché, commerce ou site d\'entreprise. Installation sur étude de votre site, puis devis.',
+    cta: 'Demander une étude et un devis',
+    selectValue: 'Pack P2 / P3 : grosse borne (sur étude et devis)',
+    isStudy: true
+  },
+  {
+    key: 'P3',
+    title: 'Pack P3',
+    img: IMAGES.packP3,
+    alt: 'Plusieurs bornes de recharge alignées sur un grand parking d\'entreprise avec véhicules en charge',
+    desc: 'Ensemble de bornes haute capacité pour grands parkings et sites multi-véhicules. Installation sur étude de votre site, puis devis.',
+    cta: 'Demander une étude et un devis',
+    selectValue: 'Pack P2 / P3 : grosse borne (sur étude et devis)',
+    isStudy: true
+  }
+];
+
 const VALUES = [
-  ['01','Un pack complet','Borne, différentiel, disjoncteur et 5 m de câble sont fournis ensemble.'],
+  ['01','5 m de câble offerts sur le pack P1','Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
   ['02','Une étude sur photos','Quelques photos de l\'espace suffisent pour préparer votre devis.'],
   ['03','Partout en France','Nos interventions sont organisées en 4 secteurs.'],
   ['04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
 ];
-const NUMS = [['4','pôles d\'activité'],['3','packs de bornes'],['5 m','de câble fournis par pack'],['4','secteurs en France']];
+const NUMS = [
+  ['4','pôles d\'activité'],
+  ['3','types de bornes (P1, P2, P3)'],
+  ['5 m','de câble offerts sur le pack P1'],
+  ['4','secteurs en France']
+];
 
 // ===== SUPABASE (identique à l'original) =====
 const SUPABASE_URL = 'https://biylldokfmkrhznnswfc.supabase.co';
@@ -348,8 +429,26 @@ const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_U
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-const bg = (url) => url ? `background-image:url('${url}')` : '';
 $('year').textContent = new Date().getFullYear();
+
+// Résolution WebP si disponible, sinon fallback sur l'image configurée (JPG), fond sombre propre si manquant
+function resolveAssetSrc(path) {
+  if (!path) return '';
+  return path.replace(/\.(jpe?g|png)$/i, '.webp');
+}
+function bindAssetFallback(img, primaryPath) {
+  img.addEventListener('error', () => {
+    const current = img.getAttribute('src') || '';
+    if (primaryPath && current !== primaryPath && current.endsWith('.webp')) {
+      img.setAttribute('src', primaryPath);
+    } else {
+      img.removeAttribute('src');
+      img.style.background = '#141414';
+    }
+  });
+  const candidate = resolveAssetSrc(primaryPath);
+  if (candidate) img.setAttribute('src', candidate);
+}
 
 // ===== En-tête et menu =====
 const header = $('top'), nav = $('nav'), menuBtn = $('menu-btn');
@@ -360,11 +459,21 @@ nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classLis
 
 // ===== Bandeau plein écran (défilement dynamique toutes les 5 secondes) =====
 const hero = $('accueil');
+const heroKeys = ['heroBornes', 'heroSolaire', 'heroEclairage', 'heroMaintenance'];
 POLES.forEach((p, i) => {
   const s = el('div', 'slide' + (i === 0 ? ' on' : ''));
-  s.setAttribute('style', bg(IMAGES[p.id]));
-  s.innerHTML = `<div class="wrap"><p class="eyebrow">${p.label}</p>${i === 0 ? '<h1>' : '<h2>'}${p.hero}${i === 0 ? '</h1>' : '</h2>'}<p class="lead">${p.accroche}</p>
-    <div class="btns"><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a><a class="btn" href="#${p.id}">En savoir plus</a></div></div>`;
+  const img = document.createElement('img');
+  img.className = 'slide-img';
+  img.alt = p.heroAlt;
+  img.width = 1600;
+  img.height = 900;
+  if (i > 0) img.loading = 'lazy';
+  bindAssetFallback(img, IMAGES[heroKeys[i]]);
+
+  const content = el('div', 'wrap', `<p class="eyebrow">${p.label}</p>${i === 0 ? '<h1>' : '<h2>'}${p.hero}${i === 0 ? '</h1>' : '</h2>'}<p class="lead">${p.accroche}</p>
+    <div class="btns"><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a><a class="btn" href="#${p.id}">En savoir plus</a></div>`);
+
+  s.append(img, content);
   hero.appendChild(s);
 });
 const dots = el('div', 'dots'); const dw = el('div', 'wrap'); dots.appendChild(dw); hero.appendChild(dots);
@@ -396,16 +505,51 @@ startHeroLoop();
 hero.addEventListener('mouseenter', () => { heroPaused = true; });
 hero.addEventListener('mouseleave', () => { heroPaused = false; });
 
-// ===== Valeurs, pôles, chiffres =====
+// ===== Valeurs, pôles, mosaïque En images, chiffres =====
 VALUES.forEach(([n, t, d]) => $('values').appendChild(el('div', '', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`)));
 NUMS.forEach(([n, t]) => $('nums').appendChild(el('div', '', `<strong>${n}</strong><span>${t}</span>`)));
+
+const poleImageKeys = ['poleBornes', 'poleSolaire', 'poleEclairage', 'poleMaintenance'];
 POLES.forEach((p, i) => {
   const sec = el('section', 'pole' + (i % 2 ? ' rev' : '') + (i % 2 ? ' light' : '')); sec.id = p.id;
-  const pic = el('div', 'pic'); pic.setAttribute('style', bg(IMAGES[p.id])); pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', p.titre);
+  const pic = el('div', 'pic');
+  const pImg = document.createElement('img');
+  pImg.alt = p.poleAlt;
+  pImg.width = 800;
+  pImg.height = 600;
+  pImg.loading = 'lazy';
+  bindAssetFallback(pImg, IMAGES[poleImageKeys[i]]);
+  pic.appendChild(pImg);
+
   const t = el('div', 'txt', `<div class="exit-lock-bar"><button type="button" class="btn sm exit-sub-btn">Quitter la section</button></div><p class="eyebrow">${p.label}</p><h2>${p.titre}</h2><ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
     <div><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a></div>`);
   sec.append(pic, t); $('poles').appendChild(sec);
+
+  // Mosaïque « En images » cliquable vers la section du pôle
+  const tile = el('a', 'mosaic-item');
+  tile.href = `#${p.id}`;
+  const mImg = document.createElement('img');
+  mImg.alt = p.poleAlt;
+  mImg.width = 800;
+  mImg.height = 600;
+  mImg.loading = 'lazy';
+  bindAssetFallback(mImg, IMAGES[poleImageKeys[i]]);
+  const cap = el('span', 'mosaic-caption', p.titre);
+  tile.append(mImg, cap);
+  $('mosaic-grid').appendChild(tile);
 });
+
+// ===== Images Emploi & Devis =====
+const emploiImg = $('emploi-img');
+if (emploiImg) {
+  emploiImg.alt = 'Équipe de deux techniciens de dos en gilet devant un utilitaire regardant une borne de recharge';
+  bindAssetFallback(emploiImg, IMAGES.emploi);
+}
+const devisImg = $('devis-img');
+if (devisImg) {
+  devisImg.alt = 'Plan de bâtiment avec casque de chantier et tablette vus de dessus sur un plan de travail';
+  bindAssetFallback(devisImg, IMAGES.devis);
+}
 
 // ===== Verrouillage des sous-sections (blocage du défilement de la page) =====
 const LOCKABLE_IDS = new Set(['bornes', 'solaire', 'eclairage', 'maintenance', 'packs', 'emploi', 'devis']);
@@ -434,12 +578,33 @@ document.querySelectorAll('.exit-sub-btn').forEach((btn) => {
   btn.addEventListener('click', () => unlockSubSection());
 });
 
-// ===== Packs =====
-['P1','P2','P3'].forEach((k) => {
-  const info = PACKS_DATA[k] || {};
-  const d = [['Puissance',info.puissance],['Réseau',info.reseau],['Usage',info.usage],['Tarif',info.tarif]].filter(([,v]) => v).map(([a,v]) => `<div><dt>${a} :</dt><dd>${v}</dd></div>`).join('');
-  $('packs-list').appendChild(el('div', 'pack', `<h3>Pack ${k}</h3><p>Borne + différentiel + disjoncteur + 5 m de câble fournis</p>${d ? `<dl>${d}</dl>` : ''}
-    <button type="button" class="btn choose-pack" data-pack="Pack ${k} (borne + différentiel + disjoncteur + 5 m de câble fournis)">Choisir ce pack</button>`));
+// ===== Packs P1, P2 et P3 =====
+PACK_ITEMS.forEach((item) => {
+  const info = PACKS_DATA[item.key] || {};
+  const d = [['Puissance',info.puissance],['Réseau',info.reseau],['Usage',info.usage],['Tarif',info.tarif]]
+    .filter(([,v]) => v)
+    .map(([a,v]) => `<div><dt>${a} :</dt><dd>${v}</dd></div>`)
+    .join('');
+
+  const card = el('div', 'pack');
+  const pImg = document.createElement('img');
+  pImg.className = 'pack-media';
+  pImg.alt = item.alt;
+  pImg.width = 800;
+  pImg.height = 600;
+  pImg.loading = 'lazy';
+  bindAssetFallback(pImg, item.img);
+
+  const body = el('div', 'pack-body', `<h3>${item.title}</h3><p>${item.desc}</p>${d ? `<dl>${d}</dl>` : ''}`);
+  const btn = el('button', 'btn choose-pack', item.cta);
+  btn.type = 'button';
+  btn.dataset.packKey = item.key;
+  btn.dataset.packSelect = item.selectValue;
+  btn.dataset.packStudy = item.isStudy ? '1' : '0';
+  body.appendChild(btn);
+
+  card.append(pImg, body);
+  $('packs-list').appendChild(card);
 });
 
 // ===== Documents =====
@@ -513,16 +678,46 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
-// ===== Devis : pack et photos seulement pour « Bornes » =====
-const serviceSelect = $('service-select'), packSelect = $('pack-select');
-function syncBornes() { const b = serviceSelect.value === 'Bornes électriques'; $('bornes-pack-wrapper').classList.toggle('hidden', !b); $('bornes-photos-wrapper').classList.toggle('hidden', !b); packSelect.disabled = !b; }
-serviceSelect.addEventListener('change', syncBornes); syncBornes();
+// ===== Devis : pack et étude de site pour « Bornes » =====
+const serviceSelect = $('service-select'), packSelect = $('pack-select'), etudeNote = $('etude-site-note');
+let exactPackLabel = '';
+
+function syncBornes() {
+  const isBornes = serviceSelect.value === 'Bornes électriques';
+  $('bornes-pack-wrapper').classList.toggle('hidden', !isBornes);
+  $('bornes-photos-wrapper').classList.toggle('hidden', !isBornes);
+  packSelect.disabled = !isBornes;
+  const isStudyPack = isBornes && packSelect.value.indexOf('P2 / P3') !== -1;
+  etudeNote.classList.toggle('hidden', !isStudyPack);
+}
+serviceSelect.addEventListener('change', () => {
+  exactPackLabel = '';
+  syncBornes();
+});
+packSelect.addEventListener('change', () => {
+  exactPackLabel = '';
+  syncBornes();
+});
+syncBornes();
+
 document.addEventListener('click', (e) => {
   const b = e.target.closest('.choose-pack');
   if (b) {
-    serviceSelect.value = 'Bornes électriques'; syncBornes(); packSelect.value = b.dataset.pack;
-    const ta = $('quote-message-textarea'); if (!ta.value.trim()) ta.value = `Pack sélectionné : ${b.dataset.pack}. `;
+    const pKey = b.dataset.packKey || 'P1';
+    const pSelect = b.dataset.packSelect || 'Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)';
+    const isStudy = b.dataset.packStudy === '1';
+    exactPackLabel = isStudy ? `${pKey} (sur étude et devis)` : pSelect;
+    serviceSelect.value = 'Bornes électriques';
+    packSelect.value = pSelect;
+    syncBornes();
+    const ta = $('quote-message-textarea');
+    if (!ta.value.trim()) {
+      ta.value = isStudy
+        ? `Demande d'étude et de devis pour ${pKey}. Lieu / nombre de places / puissance disponible : `
+        : `Pack sélectionné : ${pSelect}. `;
+    }
     lockSubSection('devis');
+    $('devis').scrollIntoView({ behavior: 'smooth' });
   }
 });
 
@@ -606,9 +801,9 @@ $('quote-form').addEventListener('submit', async (e) => {
       const urls = await uploadPhotos(validFiles);
       photosLine = `Photos espace (${urls.length}): ${urls.join(' | ')}`;
     }
-    const pack = isBornes ? (fd.get('pack_residentiel') || '').toString().trim() : '';
+    const packValue = isBornes ? (exactPackLabel || (fd.get('pack_residentiel') || '').toString().trim()) : '';
     const msg = (fd.get('message') || '').toString().trim();
-    const fullMsg = [pack && `Pack choisi : ${pack}`, msg, photosLine].filter(Boolean).join('\n\n');
+    const fullMsg = [packValue && `Pack choisi : ${packValue}`, msg, photosLine].filter(Boolean).join('\n\n');
     const payload = {
       nom: (fd.get('nom') || '').toString().trim(),
       entreprise: (fd.get('entreprise') || '').toString().trim() || null,
@@ -621,6 +816,7 @@ $('quote-form').addEventListener('submit', async (e) => {
     if (error) throw new Error(error.message);
     showFb(fb, 'Votre demande de devis a bien été enregistrée.', true);
     form.reset();
+    exactPackLabel = '';
     selectedPhotos.fill(null);
     document.querySelectorAll('.preview').forEach((p) => p.remove());
     updateCounter();
