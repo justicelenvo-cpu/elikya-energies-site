@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://elikya-energies-site.vercel.app/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance" />
-<meta property="og:description" content="Installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique." />
+<meta property="og:description" content="Installation de bornes de recharge, panneaux solaires, éclairage et maintenance technique." />
 <meta property="og:url" content="https://elikya-energies-site.vercel.app/" />
 <meta property="og:image" content="https://elikya-energies-site.vercel.app/logo-elikya.png" />
 <meta name="twitter:card" content="summary" />
@@ -31,7 +31,7 @@ body.section-locked footer{display:none!important}
 .exit-lock-bar{display:none;padding:1rem 0}
 body.section-locked .exit-lock-bar{display:flex;justify-content:flex-end}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
-p{margin:0}a{color:inherit}img{max-width:100%;display:block;background:#161616}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block;background:#141414}
 .wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
 .hidden{display:none!important}
 .eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem}
@@ -85,7 +85,7 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 /* Pôles */
 .pole{display:grid;min-height:36rem}
 @media(min-width:900px){.pole{grid-template-columns:1fr 1fr}.pole.rev .pic{order:2}}
-.pic{min-height:22rem;background:#161616;overflow:hidden}.light .pic{background-color:#222}
+.pic{min-height:22rem;background:#141414;overflow:hidden}.light .pic{background-color:#141414}
 .pic img{width:100%;height:100%;object-fit:cover}
 .txt{padding:4rem 1.5rem;display:flex;flex-direction:column;justify-content:center;max-width:38rem}
 @media(min-width:900px){.txt{padding:5rem 4rem}}
@@ -97,7 +97,7 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 /* Mosaïque En images */
 .mosaic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
 @media(min-width:900px){.mosaic-grid{grid-template-columns:repeat(4,1fr)}}
-.mosaic-item{position:relative;aspect-ratio:4/3;overflow:hidden;display:block;text-decoration:none;background:#161616}
+.mosaic-item{position:relative;aspect-ratio:4/3;overflow:hidden;display:block;text-decoration:none;background:#141414}
 .mosaic-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .mosaic-item:hover img{transform:scale(1.05)}
 .mosaic-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.1) 60%)}
@@ -111,7 +111,7 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 /* Packs */
 .packs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:3rem}
 .pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.pack-media{width:100%;aspect-ratio:4/3;object-fit:cover;background:#181818}
+.pack-media{width:100%;aspect-ratio:4/3;object-fit:cover;background:#141414}
 .pack-body{padding:1.75rem;display:flex;flex-direction:column;gap:1rem;flex:1}
 .pack h3{font-size:1.8rem;font-weight:800}.pack p{color:var(--grey);font-size:.95rem}
 .pack dl{margin:0;display:grid;gap:.3rem;font-size:.9rem}.pack dt{display:inline;color:var(--grey)}.pack dd{display:inline;margin:0 0 0 .3rem}
@@ -330,7 +330,7 @@ footer .wrap{display:grid;gap:1.5rem}
 <script>
 // ===== À REMPLIR : un bloc vide reste masqué =====
 const SITE_CONFIG = { email:'', telephone:'', whatsapp:'', raisonSociale:'', siret:'', adresse:'', directeurPublication:'' };
-// Illustrations du site (dossier /images à la racine du dépôt ; bascule automatique sur .jpg si .webp absent)
+// Illustrations du site (dossier /images à la racine du dépôt)
 const IMAGES = {
   heroBornes: '/images/hero-bornes.jpg',
   heroSolaire: '/images/hero-solaire.jpg',
@@ -431,23 +431,16 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 $('year').textContent = new Date().getFullYear();
 
-// Résolution WebP si disponible, sinon fallback sur l'image configurée (JPG), fond sombre propre si manquant
-function resolveAssetSrc(path) {
-  if (!path) return '';
-  return path.replace(/\.(jpe?g|png)$/i, '.webp');
-}
-function bindAssetFallback(img, primaryPath) {
+function attachImage(img, src) {
+  if (!src) {
+    img.style.background = '#141414';
+    return;
+  }
   img.addEventListener('error', () => {
-    const current = img.getAttribute('src') || '';
-    if (primaryPath && current !== primaryPath && current.endsWith('.webp')) {
-      img.setAttribute('src', primaryPath);
-    } else {
-      img.removeAttribute('src');
-      img.style.background = '#141414';
-    }
+    img.style.opacity = '0';
+    img.style.background = '#141414';
   });
-  const candidate = resolveAssetSrc(primaryPath);
-  if (candidate) img.setAttribute('src', candidate);
+  img.src = src;
 }
 
 // ===== En-tête et menu =====
@@ -467,8 +460,7 @@ POLES.forEach((p, i) => {
   img.alt = p.heroAlt;
   img.width = 1600;
   img.height = 900;
-  if (i > 0) img.loading = 'lazy';
-  bindAssetFallback(img, IMAGES[heroKeys[i]]);
+  attachImage(img, IMAGES[heroKeys[i]]);
 
   const content = el('div', 'wrap', `<p class="eyebrow">${p.label}</p>${i === 0 ? '<h1>' : '<h2>'}${p.hero}${i === 0 ? '</h1>' : '</h2>'}<p class="lead">${p.accroche}</p>
     <div class="btns"><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a><a class="btn" href="#${p.id}">En savoir plus</a></div>`);
@@ -518,14 +510,13 @@ POLES.forEach((p, i) => {
   pImg.width = 800;
   pImg.height = 600;
   pImg.loading = 'lazy';
-  bindAssetFallback(pImg, IMAGES[poleImageKeys[i]]);
+  attachImage(pImg, IMAGES[poleImageKeys[i]]);
   pic.appendChild(pImg);
 
   const t = el('div', 'txt', `<div class="exit-lock-bar"><button type="button" class="btn sm exit-sub-btn">Quitter la section</button></div><p class="eyebrow">${p.label}</p><h2>${p.titre}</h2><ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
     <div><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a></div>`);
   sec.append(pic, t); $('poles').appendChild(sec);
 
-  // Mosaïque « En images » cliquable vers la section du pôle
   const tile = el('a', 'mosaic-item');
   tile.href = `#${p.id}`;
   const mImg = document.createElement('img');
@@ -533,7 +524,7 @@ POLES.forEach((p, i) => {
   mImg.width = 800;
   mImg.height = 600;
   mImg.loading = 'lazy';
-  bindAssetFallback(mImg, IMAGES[poleImageKeys[i]]);
+  attachImage(mImg, IMAGES[poleImageKeys[i]]);
   const cap = el('span', 'mosaic-caption', p.titre);
   tile.append(mImg, cap);
   $('mosaic-grid').appendChild(tile);
@@ -543,12 +534,12 @@ POLES.forEach((p, i) => {
 const emploiImg = $('emploi-img');
 if (emploiImg) {
   emploiImg.alt = 'Équipe de deux techniciens de dos en gilet devant un utilitaire regardant une borne de recharge';
-  bindAssetFallback(emploiImg, IMAGES.emploi);
+  attachImage(emploiImg, IMAGES.emploi);
 }
 const devisImg = $('devis-img');
 if (devisImg) {
   devisImg.alt = 'Plan de bâtiment avec casque de chantier et tablette vus de dessus sur un plan de travail';
-  bindAssetFallback(devisImg, IMAGES.devis);
+  attachImage(devisImg, IMAGES.devis);
 }
 
 // ===== Verrouillage des sous-sections (blocage du défilement de la page) =====
@@ -593,7 +584,7 @@ PACK_ITEMS.forEach((item) => {
   pImg.width = 800;
   pImg.height = 600;
   pImg.loading = 'lazy';
-  bindAssetFallback(pImg, item.img);
+  attachImage(pImg, item.img);
 
   const body = el('div', 'pack-body', `<h3>${item.title}</h3><p>${item.desc}</p>${d ? `<dl>${d}</dl>` : ''}`);
   const btn = el('button', 'btn choose-pack', item.cta);
