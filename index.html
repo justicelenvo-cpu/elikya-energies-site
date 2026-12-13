@@ -343,11 +343,9 @@ const IMAGES = {
   packP1: 'https://podenergy.com/sites/default/files/styles/news_banner/public/2025-11/Stock-2.jpg.webp?itok=SOwKmjep',
   packP2: 'https://btcpower.com/wp-content/uploads/2025/02/btc-blog-commercial-chargers.jpg',
   packP3: 'https://eu-images.contentstack.com/v3/assets/blt452efb5f3e725f7e/bltc26b86bdf31bcb70/69b1994e413d8afcfbdcbfc8/UNP-Gridserve-47584-Fort-Kinnaird-Edinburgh015-1024x683.jpg?width=1280&auto=webp&quality=80&disable=upscale',
-  emploi: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFv0SjD1w57m_j0H6R-A_qVatS0V0S6n9T67L3tY26g8s9g9s9e9c9f9v9g9h9j9k9l9m9n9b9v9c9x9z9q9w9e9r9t9y9u9i9o9p9a9s9d9f9g9h9j9k9l9m-technician-ev-charging-station-back-view-4-3',
+  emploi: 'https://electrical-contractor-philadelphia.pa-biz.com/wp-content/uploads/2022/07/IMG20220421144805.jpg',
   devis: 'https://media.istockphoto.com/id/1031809512/photo/architect-workplace-tablet-with-white-blank-screen-project-construction-blueprints-and.jpg?s=612x612&w=0&k=20&c=BVWAJlAydT3uiVUoRm66hXE4iqQ1cF47pPQDLk1tVxc='
 };
-// Attribution de l'image générée de technicien sur chantier de bornes
-IMAGES.emploi = '5774335675169866916.jpg';
 
 // { P1:{puissance:'', reseau:'', usage:'', tarif:''}, P2:{...}, P3:{...} }
 const PACKS_DATA = {};
@@ -536,7 +534,7 @@ POLES.forEach((p, i) => {
 // ===== Images Emploi & Devis =====
 const emploiImg = $('emploi-img');
 if (emploiImg) {
-  emploiImg.alt = 'Technicien de dos avec casque blanc et gilet haute visibilité intervenant sur une borne de recharge extérieure sur chantier';
+  emploiImg.alt = 'Technicien intervenant sur le câblage et le branchement d\'une borne de recharge';
   attachImage(emploiImg, IMAGES.emploi);
 }
 const devisImg = $('devis-img');
