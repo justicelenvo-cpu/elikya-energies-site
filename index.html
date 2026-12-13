@@ -330,21 +330,21 @@ footer .wrap{display:grid;gap:1.5rem}
 <script>
 // ===== À REMPLIR : un bloc vide reste masqué =====
 const SITE_CONFIG = { email:'', telephone:'', whatsapp:'', raisonSociale:'', siret:'', adresse:'', directeurPublication:'' };
-// Illustrations du site (dossier /images à la racine du dépôt)
+// Illustrations intégrées directement dans le code
 const IMAGES = {
-  heroBornes: '/images/hero-bornes.jpg',
-  heroSolaire: '/images/hero-solaire.jpg',
-  heroEclairage: '/images/hero-eclairage.jpg',
-  heroMaintenance: '/images/hero-maintenance.jpg',
-  poleBornes: '/images/pole-bornes.jpg',
-  poleSolaire: '/images/pole-solaire.jpg',
-  poleEclairage: '/images/pole-eclairage.jpg',
-  poleMaintenance: '/images/pole-maintenance.jpg',
-  packP1: '/images/pack-p1.jpg',
-  packP2: '/images/pack-p2.jpg',
-  packP3: '/images/pack-p3.jpg',
-  emploi: '/images/emploi.jpg',
-  devis: '/images/devis.jpg'
+  heroBornes: 'https://www.ey.com/adobe/dynamicmedia/deliver/dm-aid--8816acf7-3bac-4a04-b424-36e083d5d3ed/ey-white-electric-car-in-a-charging-station-at-night-background.jpg?quality=85&preferwebp=true',
+  heroSolaire: 'https://blueskysparky.com/wp-content/uploads/2023/02/Monocrystalline-solar-panels-1024x731.webp',
+  heroEclairage: 'https://cdn.shopify.com/s/files/1/0061/3213/8048/files/LED_Flood_-_Tube_Lights.webp?v=1786213233',
+  heroMaintenance: 'https://callbeebright.com/wp-content/uploads/2026/06/electrician-gloved-hands-wiring-electrical-panel.jpg',
+  poleBornes: 'https://skywell-uk.com/wp-content/uploads/2026/04/tethered-ev-charger-cable-type-2-connector.jpg',
+  poleSolaire: 'https://www.electricchoice.com/blog/how-panels-installed/how-panels-installed-featured.webp',
+  poleEclairage: 'https://melnorthey.com/wp-content/themes/melnorthey-cinematic/assets/img/pages/phero-lamp-lpra.jpg',
+  poleMaintenance: 'https://irp.cdn-website.com/05b45a74/dms3rep/multi/opt/Upgrade-Your-Home-s-Electrical-Panel-640w.jpg',
+  packP1: 'https://podenergy.com/sites/default/files/styles/news_banner/public/2025-11/Stock-2.jpg.webp?itok=SOwKmjep',
+  packP2: 'https://btcpower.com/wp-content/uploads/2025/02/btc-blog-commercial-chargers.jpg',
+  packP3: 'https://eu-images.contentstack.com/v3/assets/blt452efb5f3e725f7e/bltc26b86bdf31bcb70/69b1994e413d8afcfbdcbfc8/UNP-Gridserve-47584-Fort-Kinnaird-Edinburgh015-1024x683.jpg?width=1280&auto=webp&quality=80&disable=upscale',
+  emploi: 'https://iesc1.com/wp-content/uploads/2025/02/IESC-Service-Van.png',
+  devis: 'https://media.istockphoto.com/id/1031809512/photo/architect-workplace-tablet-with-white-blank-screen-project-construction-blueprints-and.jpg?s=612x612&w=0&k=20&c=BVWAJlAydT3uiVUoRm66hXE4iqQ1cF47pPQDLk1tVxc='
 };
 // { P1:{puissance:'', reseau:'', usage:'', tarif:''}, P2:{...}, P3:{...} }
 const PACKS_DATA = {};
@@ -533,7 +533,7 @@ POLES.forEach((p, i) => {
 // ===== Images Emploi & Devis =====
 const emploiImg = $('emploi-img');
 if (emploiImg) {
-  emploiImg.alt = 'Équipe de deux techniciens de dos en gilet devant un utilitaire regardant une borne de recharge';
+  emploiImg.alt = 'Véhicule d\'intervention électrique et équipement technique de terrain';
   attachImage(emploiImg, IMAGES.emploi);
 }
 const devisImg = $('devis-img');
