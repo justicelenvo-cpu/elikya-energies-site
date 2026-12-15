@@ -528,6 +528,8 @@ const SITE_CONFIG = {
   directeurPublication: ''
 };
 
+const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80';
+
 const IMAGES = {
   heroBornes: 'https://www.ey.com/adobe/dynamicmedia/deliver/dm-aid--8816acf7-3bac-4a04-b424-36e083d5d3ed/ey-white-electric-car-in-a-charging-station-at-night-background.jpg?quality=85&preferwebp=true',
   heroSolaire: 'https://blueskysparky.com/wp-content/uploads/2023/02/Monocrystalline-solar-panels-1024x731.webp',
@@ -536,4 +538,509 @@ const IMAGES = {
   poleBornes: 'https://skywell-uk.com/wp-content/uploads/2026/04/tethered-ev-charger-cable-type-2-connector.jpg',
   poleSolaire: 'https://www.electricchoice.com/blog/how-panels-installed/how-panels-installed-featured.webp',
   poleEclairage: 'https://melnorthey.com/wp-content/themes/melnorthey-cinematic/assets/img/pages/phero-lamp-lpra.jpg',
-  poleMaintenance: '
+  poleMaintenance: 'https://irp.cdn-website.com/05b45a74/dms3rep/multi/opt/Upgrade-Your-Home-s-Electrical-Panel-640w.jpg',
+  packP1: 'https://podenergy.com/sites/default/files/styles/news_banner/public/2025-11/Stock-2.jpg.webp?itok=SOwKmjep',
+  packP2: 'https://btcpower.com/wp-content/uploads/2025/02/btc-blog-commercial-chargers.jpg',
+  packP3: 'https://eu-images.contentstack.com/v3/assets/blt452efb5f3e725f7e/bltc26b86bdf31bcb70/69b1994e413d8afcfbdcbfc8/UNP-Gridserve-47584-Fort-Kinnaird-Edinburgh015-1024x683.jpg?width=1280&auto=webp&quality=80&disable=upscale',
+  emploi: 'https://electrical-contractor-philadelphia.pa-biz.com/wp-content/uploads/2022/07/IMG20220421144805.jpg',
+  devis: 'https://media.istockphoto.com/id/1031809512/photo/architect-workplace-tablet-with-white-blank-screen-project-construction-blueprints-and.jpg?s=612x612&w=0&k=20&c=BVWAJlAydT3uiVUoRm66hXE4iqQ1cF47pPQDLk1tVxc='
+};
+
+document.addEventListener('error', (event) => {
+  const target = event.target;
+  if (target && target.tagName === 'IMG' && target.dataset.fallbackApplied !== '1') {
+    target.dataset.fallbackApplied = '1';
+    target.src = FALLBACK_IMAGE;
+  }
+}, true);
+
+const PACKS_DATA = {};
+const DOCS_DATA = [];
+const SECTEURS_DATA = {};
+
+const POLES = [
+  {
+    id: 'bornes',
+    service: 'Bornes électriques',
+    label: 'Pôle bornes',
+    titre: 'Bornes de recharge pour véhicules électriques',
+    hero: 'Bornes de recharge.',
+    accroche: 'Du pack résidentiel aux grosses bornes sur étude.',
+    heroAlt: 'Borne de recharge moderne connectée à une voiture électrique au crépuscule',
+    poleAlt: 'Connecteur de borne de recharge branché sur la prise d\'une voiture électrique',
+    points: [
+      'Pack P1 résidentiel avec différentiel, disjoncteur et 5 m de câble offerts',
+      'Packs P2 et P3 pour sites à forte fréquentation : étude préalable puis devis',
+      'Pose avec protection électrique dédiée'
+    ]
+  },
+  {
+    id: 'solaire',
+    service: 'Panneaux solaires',
+    label: 'Pôle solaire',
+    titre: 'Panneaux solaires photovoltaïques',
+    hero: 'Énergie solaire.',
+    accroche: 'Dimensionnement et pose pour toitures et sites d\'activité.',
+    heroAlt: 'Toiture de maison équipée de panneaux solaires sous un ciel bleu',
+    poleAlt: 'Techniciens installant des panneaux solaires sur une toiture',
+    points: [
+      'Maisons, locaux commerciaux et sites industriels',
+      'Dimensionnement du système selon le bâtiment',
+      'Pose sur toitures résidentielles et bâtiments'
+    ]
+  },
+  {
+    id: 'eclairage',
+    service: 'Éclairage public et des entrepôts',
+    label: 'Pôle éclairage',
+    titre: 'Éclairage extérieur et d\'entrepôts',
+    hero: 'Éclairage.',
+    accroche: 'Voies, abords, quais et grands volumes.',
+    heroAlt: 'Allée extérieure et quai d\'entrepôt éclairés par des luminaires LED au crépuscule',
+    poleAlt: 'Luminaires d\'éclairage extérieur le long d\'une zone de stationnement en soirée',
+    points: [
+      'Voies et espaces publics',
+      'Quais, zones de manœuvre et allées d\'entrepôts',
+      'Éclairage extérieur et surfaces de stockage'
+    ]
+  },
+  {
+    id: 'maintenance',
+    service: 'Maintenance technique',
+    label: 'Pôle maintenance',
+    titre: 'Maintenance électrique',
+    hero: 'Maintenance.',
+    accroche: 'Contrôle, dépannage et suivi sur site.',
+    heroAlt: 'Technicien de dos en casque et gilet devant un tableau électrique ouvert dans un local technique',
+    poleAlt: 'Mains gantées vérifiant un disjoncteur dans un coffret électrique',
+    points: [
+      'Inspection et contrôle des protections',
+      'Remise en état et dépannage',
+      'Suivi régulier des équipements énergétiques'
+    ]
+  }
+];
+
+const PACK_ITEMS = [
+  {
+    key: 'P1',
+    title: 'Pack P1',
+    img: IMAGES.packP1,
+    alt: 'Borne de recharge murale blanche installée au mur d\'un garage résidentiel avec véhicule électrique branché',
+    desc: 'Borne résidentielle pour maison ou garage. Offerts : différentiel, disjoncteur et 5 m de câble.',
+    cta: 'Choisir ce pack',
+    selectValue: 'Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)'
+  },
+  {
+    key: 'P2',
+    title: 'Pack P2',
+    img: IMAGES.packP2,
+    alt: 'Borne de recharge sur pied installée sur un parking de commerce ou supermarché en journée',
+    desc: 'Borne de plus forte capacité pour supermarché, commerce ou site d\'entreprise. Installation sur étude de votre site, puis devis.',
+    cta: 'Demander une étude et un devis',
+    selectValue: 'Pack P2 / P3 : grosse borne (sur étude et devis)'
+  },
+  {
+    key: 'P3',
+    title: 'Pack P3',
+    img: IMAGES.packP3,
+    alt: 'Plusieurs bornes de recharge alignées sur un grand parking d\'entreprise avec véhicules en charge',
+    desc: 'Ensemble de bornes haute capacité pour grands parkings et sites multi-véhicules. Installation sur étude de votre site, puis devis.',
+    cta: 'Demander une étude et un devis',
+    selectValue: 'Pack P2 / P3 : grosse borne (sur étude et devis)'
+  }
+];
+
+const VALUES = [
+  ['01', '5 m de câble offerts sur le pack P1', 'Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
+  ['02', 'Une étude sur photos', 'Quelques photos de l\'espace suffisent pour préparer votre devis.'],
+  ['03', 'Partout en France', 'Nos interventions sont organisées en 4 secteurs.'],
+  ['04', 'De l\'installation au suivi', 'Nous posons, puis nous vérifions, dépannons et entretenons.']
+];
+
+const NUMS = [
+  ['4', 'pôles d\'activité'],
+  ['3', 'types de bornes (P1, P2, P3)'],
+  ['5 m', 'de câble offerts sur le pack P1'],
+  ['4', 'secteurs en France']
+];
+
+const SUPABASE_URL = 'https://ghjqhtqqlkmtdhkgzrxw.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_xV3RAtbp-72d4HD9CnVglQ_trTODKF4';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Carrousel héro
+const heroSection = document.getElementById('accueil');
+const heroSlidesData = [
+  { img: IMAGES.heroBornes, alt: POLES[0].heroAlt, title: POLES[0].hero, sub: POLES[0].accroche, ctaHref: '#bornes', ctaLabel: 'Découvrir les bornes' },
+  { img: IMAGES.heroSolaire, alt: POLES[1].heroAlt, title: POLES[1].hero, sub: POLES[1].accroche, ctaHref: '#solaire', ctaLabel: 'Découvrir le solaire' },
+  { img: IMAGES.heroEclairage, alt: POLES[2].heroAlt, title: POLES[2].hero, sub: POLES[2].accroche, ctaHref: '#eclairage', ctaLabel: 'Découvrir l\'éclairage' },
+  { img: IMAGES.heroMaintenance, alt: POLES[3].heroAlt, title: POLES[3].hero, sub: POLES[3].accroche, ctaHref: '#maintenance', ctaLabel: 'Découvrir la maintenance' }
+];
+
+if (heroSection) {
+  heroSection.innerHTML =
+    heroSlidesData.map((s, i) => `
+      <div class="slide ${i === 0 ? 'on' : ''}">
+        <img src="${s.img}" alt="${s.alt}" class="slide-img" />
+        <div class="wrap">
+          <${i === 0 ? 'h1' : 'h2'}>${s.title}</${i === 0 ? 'h1' : 'h2'}>
+          <p class="lead">${s.sub}</p>
+          <div class="btns">
+            <a href="${s.ctaHref}" class="btn main">${s.ctaLabel}</a>
+            <a href="#devis" class="btn">Demander un devis</a>
+          </div>
+        </div>
+      </div>
+    `).join('') +
+    `<div class="dots"><div class="wrap">${
+      heroSlidesData.map((_, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" aria-label="Diapositive ${i + 1}"></button>`).join('')
+    }</div></div>`;
+
+  const slides = Array.from(heroSection.querySelectorAll('.slide'));
+  const dots = Array.from(heroSection.querySelectorAll('.dots button'));
+  let currentSlide = 0;
+
+  function goToSlide(idx) {
+    slides[currentSlide]?.classList.remove('on');
+    dots[currentSlide]?.classList.remove('on');
+    currentSlide = (idx + slides.length) % slides.length;
+    slides[currentSlide]?.classList.add('on');
+    dots[currentSlide]?.classList.add('on');
+  }
+
+  dots.forEach((btn, idx) => btn.addEventListener('click', () => goToSlide(idx)));
+  setInterval(() => goToSlide(currentSlide + 1), 6000);
+}
+
+// Menu mobile & header
+const menuBtn = document.getElementById('menu-btn');
+const nav = document.getElementById('nav');
+const header = document.getElementById('top');
+
+menuBtn?.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
+});
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('solid', window.scrollY > 30);
+});
+
+// Remplissage des sections dynamiques
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const valuesEl = document.getElementById('values');
+if (valuesEl) {
+  valuesEl.innerHTML = VALUES.map(([num, title, desc]) =>
+    `<div><b>${num}</b><h3>${title}</h3><p>${desc}</p></div>`
+  ).join('');
+}
+
+const numsEl = document.getElementById('nums');
+if (numsEl) {
+  numsEl.innerHTML = NUMS.map(([val, label]) =>
+    `<div><strong>${val}</strong><span>${label}</span></div>`
+  ).join('');
+}
+
+const packsListEl = document.getElementById('packs-list');
+if (packsListEl) {
+  packsListEl.innerHTML = PACK_ITEMS.map((p) => `
+    <article class="pack">
+      <img src="${p.img}" alt="${p.alt}" class="pack-media" loading="lazy" />
+      <div class="pack-body">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <a href="#devis" class="btn main pack-cta" data-pack="${p.selectValue}">${p.cta}</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+const polesEl = document.getElementById('poles');
+const mosaicEl = document.getElementById('mosaic-grid');
+if (polesEl && mosaicEl) {
+  const polePics = {
+    bornes: IMAGES.poleBornes,
+    solaire: IMAGES.poleSolaire,
+    eclairage: IMAGES.poleEclairage,
+    maintenance: IMAGES.poleMaintenance
+  };
+  polesEl.innerHTML = POLES.map((pole, idx) => `
+    <section class="pole ${idx % 2 === 1 ? 'rev' : ''} ${idx % 2 === 1 ? 'light' : ''}" id="${pole.id}">
+      <div class="pic"><img src="${polePics[pole.id] || ''}" alt="${pole.poleAlt}" loading="lazy" /></div>
+      <div class="txt">
+        <p class="eyebrow">${pole.label}</p>
+        <h2>${pole.titre}</h2>
+        <p class="lead">${pole.accroche}</p>
+        <ul class="pts">${pole.points.map((pt) => `<li>${pt}</li>`).join('')}</ul>
+        <div><a href="#devis" class="btn main pole-cta" data-service="${pole.service}">Demander un devis</a></div>
+      </div>
+    </section>
+  `).join('');
+
+  mosaicEl.innerHTML = POLES.map((pole) => `
+    <a href="#${pole.id}" class="mosaic-item">
+      <img src="${polePics[pole.id] || ''}" alt="${pole.poleAlt}" loading="lazy" />
+      <span class="mosaic-caption">${pole.label}</span>
+    </a>
+  `).join('');
+}
+
+const emploiImg = document.getElementById('emploi-img');
+if (emploiImg) {
+  emploiImg.src = IMAGES.emploi;
+  emploiImg.alt = 'Technicien intervenant sur une installation électrique';
+}
+const devisImg = document.getElementById('devis-img');
+if (devisImg) {
+  devisImg.src = IMAGES.devis;
+  devisImg.alt = 'Étude technique et préparation de projet énergétique';
+}
+
+// Pré-sélection pack / pôle au clic sur un bouton
+document.querySelectorAll('.pack-cta').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const serviceSelect = document.getElementById('service-select');
+    const packSelect = document.getElementById('pack-select');
+    if (serviceSelect) serviceSelect.value = 'Bornes électriques';
+    if (packSelect && btn.dataset.pack) packSelect.value = btn.dataset.pack;
+    updateDevisOptions();
+  });
+});
+
+document.querySelectorAll('.pole-cta').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const serviceSelect = document.getElementById('service-select');
+    if (serviceSelect && btn.dataset.service) serviceSelect.value = btn.dataset.service;
+    updateDevisOptions();
+  });
+});
+
+// Affichage conditionnel Devis (pack / note d'étude / photos)
+const serviceSelect = document.getElementById('service-select');
+const packSelect = document.getElementById('pack-select');
+const packWrapper = document.getElementById('bornes-pack-wrapper');
+const studyNote = document.getElementById('etude-site-note');
+
+function updateDevisOptions() {
+  const isBornes = serviceSelect?.value === 'Bornes électriques';
+  const isStudyPack = isBornes && packSelect?.value?.startsWith('Pack P2 / P3');
+  packWrapper?.classList.toggle('hidden', !isBornes);
+  studyNote?.classList.toggle('hidden', !isStudyPack);
+}
+serviceSelect?.addEventListener('change', updateDevisOptions);
+packSelect?.addEventListener('change', updateDevisOptions);
+updateDevisOptions();
+
+// Gestion des 4 emplacements photos (max 8 Mo chacune)
+const MAX_BYTES = 8 * 1024 * 1024;
+const photoInputs = Array.from(document.querySelectorAll('.site-photo-input'));
+const photosCounter = document.getElementById('site-photos-counter');
+
+function updatePhotosCounter() {
+  const count = photoInputs.filter((inp) => inp.files && inp.files[0]).length;
+  if (photosCounter) photosCounter.textContent = `${count} / 4`;
+}
+
+photoInputs.forEach((input, index) => {
+  input.addEventListener('change', () => {
+    const file = input.files?.[0];
+    const slot = input.closest('.slot');
+    slot?.querySelector('.preview')?.remove();
+
+    if (!file) {
+      updatePhotosCounter();
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      alert(`La photo ${index + 1} dépasse 8 Mo.`);
+      input.value = '';
+      updatePhotosCounter();
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const preview = document.createElement('div');
+      preview.className = 'preview';
+      preview.innerHTML = `
+        <img src="${ev.target.result}" alt="Aperçu photo ${index + 1}" />
+        <div>
+          <span>${file.name.slice(0, 14)}</span>
+          <button type="button" aria-label="Supprimer la photo ${index + 1}">Suppr.</button>
+        </div>
+      `;
+      preview.querySelector('button').addEventListener('click', () => {
+        input.value = '';
+        preview.remove();
+        updatePhotosCounter();
+      });
+      slot?.appendChild(preview);
+    };
+    reader.readAsDataURL(file);
+    updatePhotosCounter();
+  });
+});
+
+async function uploadSelectedPhotos() {
+  const urls = [];
+  for (const input of photoInputs) {
+    const file = input.files?.[0];
+    if (!file) continue;
+
+    const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = `devis/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${cleanName}`;
+
+    const { error: uploadError } = await sb.storage
+      .from('devis-photos')
+      .upload(path, file, { upsert: false });
+
+    if (uploadError) throw uploadError;
+
+    const { data: pubData } = sb.storage
+      .from('devis-photos')
+      .getPublicUrl(path);
+
+    if (pubData?.publicUrl) urls.push(pubData.publicUrl);
+  }
+  return urls;
+}
+
+function showFeedback(el, type, msg) {
+  if (!el) return;
+  el.className = `fb ${type}`;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+// Envoi du formulaire Devis -> table "devis"
+const quoteForm = document.getElementById('quote-form');
+const quoteFeedback = document.getElementById('quote-feedback');
+
+quoteForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const submitBtn = quoteForm.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  quoteFeedback?.classList.add('hidden');
+
+  try {
+    const photoUrls = await uploadSelectedPhotos();
+    const fd = new FormData(quoteForm);
+
+    const payload = {
+      nom: String(fd.get('nom') || '').trim(),
+      entreprise: String(fd.get('entreprise') || '').trim() || null,
+      email: String(fd.get('email') || '').trim(),
+      telephone: String(fd.get('telephone') || '').trim(),
+      service: String(fd.get('service') || '').trim(),
+      pack_residentiel: serviceSelect?.value === 'Bornes électriques'
+        ? String(fd.get('pack_residentiel') || '').trim() || null
+        : null,
+      message: String(fd.get('message') || '').trim(),
+      photos: photoUrls.length > 0 ? photoUrls : null
+    };
+
+    const { error } = await sb.from('devis').insert([payload]);
+    if (error) throw error;
+
+    quoteForm.reset();
+    document.querySelectorAll('.slot .preview').forEach((p) => p.remove());
+    updatePhotosCounter();
+    updateDevisOptions();
+    showFeedback(quoteFeedback, 'ok', 'Votre demande de devis a bien été envoyée.');
+  } catch (err) {
+    console.error('Erreur envoi devis :', err);
+    showFeedback(quoteFeedback, 'err', err?.message || 'Erreur lors de l\'envoi du devis. Veuillez réessayer.');
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+// Envoi du formulaire Candidature -> table "candidatures"
+const appForm = document.getElementById('application-form');
+const appFeedback = document.getElementById('application-feedback');
+const posteSelect = document.getElementById('poste-select');
+const secteurWrap = document.getElementById('secteur-wrap');
+const secteurSelect = document.getElementById('secteur-select');
+
+const secteursList = Object.keys(SECTEURS_DATA).length
+  ? Object.keys(SECTEURS_DATA)
+  : ['Secteur 1', 'Secteur 2', 'Secteur 3', 'Secteur 4'];
+
+if (secteurSelect) {
+  secteurSelect.innerHTML = `<option value="">Choisir un secteur</option>` +
+    secteursList.map((s) => `<option value="${s}">${s}</option>`).join('');
+}
+
+function updateSecteurVisibility() {
+  const show = posteSelect?.value === 'Technicien IRVE';
+  secteurWrap?.classList.toggle('hidden', !show);
+  if (secteurSelect) secteurSelect.required = Boolean(show);
+}
+posteSelect?.addEventListener('change', updateSecteurVisibility);
+updateSecteurVisibility();
+
+document.getElementById('postuler-irve')?.addEventListener('click', () => {
+  if (posteSelect) {
+    posteSelect.value = 'Technicien IRVE';
+    updateSecteurVisibility();
+  }
+  document.getElementById('a-nom')?.focus();
+});
+
+appForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const submitBtn = appForm.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  appFeedback?.classList.add('hidden');
+
+  try {
+    const fd = new FormData(appForm);
+    const payload = {
+      nom_complet: String(fd.get('nom_complet') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      telephone: String(fd.get('telephone') || '').trim(),
+      poste_vise: String(fd.get('poste_vise') || '').trim(),
+      secteur_souhaite: String(fd.get('secteur_souhaite') || '').trim() || null,
+      message: String(fd.get('message') || '').trim() || null
+    };
+
+    const { error } = await sb.from('candidatures').insert([payload]);
+    if (error) throw error;
+
+    appForm.reset();
+    updateSecteurVisibility();
+    showFeedback(appFeedback, 'ok', 'Candidature envoyée. Merci pour votre intérêt.');
+  } catch (err) {
+    console.error('Erreur envoi candidature :', err);
+    showFeedback(appFeedback, 'err', err?.message || 'Erreur lors de l\'envoi de la candidature. Veuillez réessayer.');
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+// Mentions légales
+const toggleLegalLink = document.getElementById('toggle-legal-link');
+const legalBody = document.getElementById('legal-body');
+if (legalBody) {
+  legalBody.innerHTML = `
+    <div><strong>Éditeur :</strong> ${SITE_CONFIG.raisonSociale || 'Elikya Énergies'} ${SITE_CONFIG.siret ? `— SIRET : ${SITE_CONFIG.siret}` : ''}</div>
+    ${SITE_CONFIG.adresse ? `<div><strong>Adresse :</strong> ${SITE_CONFIG.adresse}</div>` : ''}
+    ${SITE_CONFIG.directeurPublication ? `<div><strong>Directeur de la publication :</strong> ${SITE_CONFIG.directeurPublication}</div>` : ''}
+    <div><strong>Données personnelles :</strong> Les informations transmises via les formulaires de devis et de candidature sont utilisées uniquement pour traiter votre demande.</div>
+  `;
+}
+toggleLegalLink?.addEventListener('click', (e) => {
+  e.preventDefault();
+  legalBody?.classList.toggle('hidden');
+});
+document.querySelectorAll('.open-legal-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    legalBody?.classList.remove('hidden');
+  });
+});
+</script>
+</body>
+</html>
