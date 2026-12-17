@@ -17,6 +17,7 @@
 <link rel="apple-touch-icon" href="/logo-elikya.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.pexels.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -66,17 +67,17 @@ nav{position:absolute;left:0;right:0;top:4.5rem;background:var(--black);display:
 nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.2rem}
 nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 
-/* Bandeau */
+/* Bandeau : défilement rapide (3 s par image) */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
-.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility .8s}
+.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto}
 .slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.3))}
-.slide .media img,.slide .media svg{transform:scale(1.1);transition:opacity .4s,transform 9s ease-out}
+.slide .media img,.slide .media svg{transform:scale(1.08);transition:opacity .4s,transform 4s ease-out}
 .slide.on .media img,.slide.on .media svg{transform:scale(1)}
 .slide .wrap{position:relative;z-index:2;padding-bottom:9rem;width:100%}
-.slide .wrap>*{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.slide .wrap>*{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
 .slide.on .wrap>*{opacity:1;transform:none}
-.slide.on .wrap>:nth-child(1){transition-delay:.15s}.slide.on .wrap>:nth-child(2){transition-delay:.3s}.slide.on .wrap>:nth-child(3){transition-delay:.45s}.slide.on .wrap>:nth-child(4){transition-delay:.6s}
+.slide.on .wrap>:nth-child(1){transition-delay:.05s}.slide.on .wrap>:nth-child(2){transition-delay:.12s}.slide.on .wrap>:nth-child(3){transition-delay:.2s}.slide.on .wrap>:nth-child(4){transition-delay:.28s}
 .slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
 .slide p.lead{color:#e5e5e5}
 .slide .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
@@ -84,7 +85,7 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .dots .wrap{display:flex;gap:.6rem}
 .dots button{width:3.2rem;height:5px;border:0;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;padding:0;overflow:hidden}
 .dots button i{display:block;height:100%;width:0;background:var(--accent)}
-.dots button.on i{animation:fill 6s linear forwards}
+.dots button.on i{animation:fill 3s linear forwards}
 .hero:hover .dots button.on i{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
 .scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl;animation:bob 2s ease-in-out infinite}
@@ -362,12 +363,25 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
 <script>
 // ===== À REMPLIR : un bloc vide reste masqué =====
 const SITE_CONFIG = { email:'', telephone:'', whatsapp:'', raisonSociale:'', siret:'', adresse:'', directeurPublication:'' };
-// Photos du site : déposez vos fichiers dans le dossier /images (mêmes noms). Sans fichier, une illustration s'affiche.
+
+// ===== Photos (Pexels, libres de droits). Pour utiliser vos propres photos : 'images/nom.jpg' =====
+const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
 const IMAGES = {
-  'hero-bornes':'images/hero-bornes.jpg','hero-solaire':'images/hero-solaire.jpg','hero-eclairage':'images/hero-eclairage.jpg','hero-maintenance':'images/hero-maintenance.jpg',
-  'pole-bornes':'images/pole-bornes.jpg','pole-solaire':'images/pole-solaire.jpg','pole-eclairage':'images/pole-eclairage.jpg','pole-maintenance':'images/pole-maintenance.jpg',
-  'pack-p1':'images/pack-p1.jpg','pack-p2':'images/pack-p2.jpg','pack-p3':'images/pack-p3.jpg','emploi':'images/emploi.jpg','devis':'images/devis.jpg'
+  'hero-bornes': PX(9799991),       // voiture électrique branchée sur un parking extérieur
+  'hero-solaire': PX(356036),       // panneaux solaires sous un ciel bleu
+  'hero-eclairage': PX(3089470),    // rue le soir avec lampadaires allumés
+  'hero-maintenance': PX(257736),   // main d'électricien sur un tableau de disjoncteurs
+  'pole-bornes': PX(9800002),       // gros plan d'un véhicule branché sur une borne
+  'pole-solaire': PX(9875411),      // technicien posant des panneaux solaires sur un toit
+  'pole-eclairage': PX(1756957),    // parking éclairé de nuit
+  'pole-maintenance': PX(5767595),  // tableau électrique avec disjoncteurs
+  'pack-p1': PX(3846205),           // voiture blanche branchée, gros plan de la prise
+  'pack-p2': PX(9800006),           // borne de recharge extérieure en plein jour
+  'pack-p3': PX(9799740),           // voiture en charge avec d'autres véhicules en arrière-plan
+  'emploi': PX(9875418),            // installateur en lunettes de sécurité sur un toit
+  'devis': ''                       // vide : l'illustration « plan de bâtiment » s'affiche
 };
+const SLIDE_SECONDS = 3;            // durée d'affichage de chaque image du bandeau (modifiable ici ET dans le CSS : .dots button.on i)
 const PACKS_DATA = {};    // { P1:{puissance:'',reseau:'',usage:'',tarif:''}, P2:{...}, P3:{...} }
 const DOCS_DATA = [];     // [{ titre:'Catalogue', fichier:'catalogue.pdf' }]
 const SECTEURS_DATA = {}; // { 'Secteur 1':'Régions ou départements…', ... } : le champ n'apparaît que s'il est rempli
@@ -398,10 +412,10 @@ function media(scene, imgKey, alt) {
   d.innerHTML = `<svg viewBox='0 0 800 600' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>${SCENES[scene]()}</svg>`;
   const src = IMAGES[imgKey];
   if (src) {
-    const base = src.replace(/\.(jpe?g|png|webp)$/i, ''), exts = ['jpg', 'jpeg', 'png', 'webp']; let i = 0;
-    const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.style.opacity = '0';
+    const img = new Image(); img.alt = ''; img.style.opacity = '0';
+    img.loading = imgKey.startsWith('hero-') ? 'eager' : 'lazy';
     img.onload = () => { img.style.opacity = '1'; };
-    img.onerror = () => { if (i < exts.length) img.src = base + '.' + exts[i++]; else img.remove(); };
+    img.onerror = () => img.remove();
     img.src = src; d.appendChild(img);
   }
   return d;
@@ -413,23 +427,23 @@ const POLES = [
     alt:'Borne de recharge branchée à une voiture électrique',
     points:['Pack P1 résidentiel avec différentiel, disjoncteur et 5 m de câble offerts','Packs P2 et P3 pour sites à forte fréquentation : étude préalable puis devis','Pose avec protection électrique dédiée'] },
   { id:'solaire', service:'Panneaux solaires', label:'Pôle solaire', titre:'Panneaux solaires photovoltaïques', hero:'Énergie solaire.', accroche:'Dimensionnement et pose pour toitures et sites d\'activité.',
-    alt:'Maison équipée de panneaux solaires sur sa toiture',
+    alt:'Panneaux solaires sous un ciel bleu',
     points:['Maisons, locaux commerciaux et sites industriels','Dimensionnement du système selon le bâtiment','Pose sur toitures résidentielles et bâtiments'] },
   { id:'eclairage', service:'Éclairage public et des entrepôts', label:'Pôle éclairage', titre:'Éclairage extérieur et d\'entrepôts', hero:'Éclairage.', accroche:'Voies, abords, quais et grands volumes.',
-    alt:'Lampadaires éclairant une voie et un entrepôt la nuit',
+    alt:'Voie et parking éclairés par des lampadaires en soirée',
     points:['Voies et espaces publics','Quais, zones de manœuvre et allées d\'entrepôts','Éclairage extérieur et surfaces de stockage'] },
   { id:'maintenance', service:'Maintenance technique', label:'Pôle maintenance', titre:'Maintenance électrique', hero:'Maintenance.', accroche:'Contrôle, dépannage et suivi sur site.',
-    alt:'Technicien devant un tableau électrique ouvert',
+    alt:'Électricien travaillant sur un tableau de disjoncteurs',
     points:['Inspection et contrôle des protections','Remise en état et dépannage','Suivi régulier des équipements énergétiques'] }
 ];
 const PACK_ITEMS = [
-  { key:'P1', tag:'Résidentiel', scene:'p1', img:'pack-p1', alt:'Borne murale installée au mur d\'un garage, voiture branchée',
+  { key:'P1', tag:'Résidentiel', scene:'p1', img:'pack-p1', alt:'Voiture électrique branchée sur une borne de recharge',
     desc:'Borne résidentielle pour maison ou garage. Offerts : différentiel, disjoncteur et 5 m de câble.', cta:'Choisir ce pack', study:false,
     value:'Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)' },
-  { key:'P2', tag:'Sur étude et devis', scene:'p2', img:'pack-p2', alt:'Borne sur pied devant un supermarché',
+  { key:'P2', tag:'Sur étude et devis', scene:'p2', img:'pack-p2', alt:'Borne de recharge extérieure pour commerce ou site d\'entreprise',
     desc:'Borne de plus forte capacité pour supermarché, commerce ou site d\'entreprise. Installation sur étude de votre site, puis devis.', cta:'Demander une étude et un devis', study:true,
     value:'Pack P2 : grosse borne (sur étude et devis)' },
-  { key:'P3', tag:'Sur étude et devis', scene:'p3', img:'pack-p3', alt:'Plusieurs bornes alignées sur un grand parking',
+  { key:'P3', tag:'Sur étude et devis', scene:'p3', img:'pack-p3', alt:'Voiture en charge sur un parking avec d\'autres véhicules',
     desc:'Plusieurs bornes de forte capacité pour grands parkings et sites multi-véhicules. Installation sur étude de votre site, puis devis.', cta:'Demander une étude et un devis', study:true,
     value:'Pack P3 : grosse borne (sur étude et devis)' }
 ];
@@ -465,7 +479,7 @@ topBtn.addEventListener('click', () => scrollTo({ top:0, behavior: reduced ? 'au
 menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 
-// ===== Bandeau : barre de progression, défilement auto, flèches et balayage =====
+// ===== Bandeau : défilement rapide des 4 images =====
 const hero = $('accueil');
 POLES.forEach((p, i) => {
   const s = el('div', 'slide' + (i === 0 ? ' on' : '')); s.setAttribute('aria-roledescription', 'diapositive');
@@ -489,6 +503,7 @@ function show(i) {
 }
 dw.addEventListener('animationend', () => show(cur + 1));
 show(0);
+if (reduced) setInterval(() => { if (!document.hidden) show(cur + 1); }, SLIDE_SECONDS * 1000 + 1500);
 let x0 = null;
 hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive:true });
 hero.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
@@ -531,7 +546,7 @@ FINDER.forEach(([label, key]) => {
 });
 
 // ===== Emploi, devis : visuels =====
-$('emploi-media').appendChild(media('emploi', 'emploi', 'Techniciens devant une borne de recharge'));
+$('emploi-media').appendChild(media('emploi', 'emploi', 'Installateur en tenue de sécurité sur un chantier'));
 $('devis-media').appendChild(media('devis', 'devis', 'Plan de bâtiment et casque de chantier'));
 
 // ===== Documents et secteurs =====
