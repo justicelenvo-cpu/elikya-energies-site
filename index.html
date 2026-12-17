@@ -1,296 +1,194 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance</title>
-  <meta name="description" content="Elikya Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.groupeelikiaenergie.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance" />
-  <meta property="og:description" content="Installation de bornes de recharge, panneaux solaires, éclairage et maintenance technique." />
-  <meta property="og:url" content="https://www.groupeelikiaenergie.com/" />
-  <meta property="og:image" content="https://www.groupeelikiaenergie.com/logo-elikya.png" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/png" href="/logo-elikya.png" />
-  <link rel="apple-touch-icon" href="/logo-elikya.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <style>
-    :root {
-      --accent: #B45309;
-      --black: #0A0A0A;
-      --dark: #141414;
-      --light: #F3F3F1;
-      --white: #FFFFFF;
-      --line: #2A2A2A;
-      --grey: #9A9A9A;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, sans-serif;
-      background: var(--black);
-      color: var(--white);
-      line-height: 1.6;
-      overflow-x: clip;
-    }
-    h1, h2, h3 { font-family: Archivo, Inter, sans-serif; margin: 0; line-height: 1.1; }
-    p { margin: 0; }
-    a { color: inherit; }
-    img { max-width: 100%; display: block; background: var(--dark); }
-    .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
-    .hidden { display: none !important; }
-    .eyebrow {
-      font-size: .75rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    .big { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; }
-    .lead { font-size: 1.05rem; color: var(--grey); max-width: 42rem; margin-top: 1.25rem; }
-    .light { background: var(--light); color: var(--black); }
-    .light .lead, .light .muted { color: #555555; }
-    .sec { padding: 6rem 0; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .btn {
-      display: inline-block;
-      padding: .85rem 1.7rem;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      font: 600 .9rem Inter, sans-serif;
-      text-decoration: none;
-      cursor: pointer;
-      background: transparent;
-      color: inherit;
-      text-align: center;
-    }
-    .btn:hover { background: rgba(255,255,255,.12); }
-    .light .btn:hover { background: rgba(0,0,0,.07); }
-    .btn.main { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
-    .btn.main:hover { filter: brightness(.92); }
-    .btn.sm { padding: .5rem 1.1rem; font-size: .8rem; }
-    .btn.full { width: 100%; border-radius: 6px; }
-    .btn:disabled { opacity: .6; cursor: wait; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance</title>
+<meta name="description" content="Elikya Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.groupeelikiaenergie.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance" />
+<meta property="og:description" content="Installation de bornes de recharge, panneaux solaires, éclairage et maintenance technique." />
+<meta property="og:url" content="https://www.groupeelikiaenergie.com/" />
+<meta property="og:image" content="https://www.groupeelikiaenergie.com/logo-elikya.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/png" href="/logo-elikya.png" />
+<link rel="apple-touch-icon" href="/logo-elikya.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--accent:#B45309;/* À remplacer par la couleur exacte du logo */--black:#0A0A0A;--dark:#141414;--light:#F3F3F1;--line:#2A2A2A;--grey:#9A9A9A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--black);color:#fff;line-height:1.6;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
+.hidden{display:none!important}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem}
+.big{font-size:clamp(2rem,5vw,3.6rem);font-weight:800}
+.lead{font-size:1.05rem;color:var(--grey);max-width:42rem;margin-top:1.25rem}
+.light{background:var(--light);color:var(--black)}.light .lead,.light .muted{color:#555}
+.sec{padding:6rem 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-    header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s; }
-    header.solid { background: rgba(10, 10, 10, .96); border-bottom: 1px solid var(--line); }
-    .bar { display: flex; align-items: center; justify-content: space-between; height: 4.5rem; gap: 1rem; }
-    .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font: 800 1.1rem Archivo, sans-serif; }
-    .brand img { height: 2.4rem; width: auto; background: transparent; }
-    nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; align-items: center; }
-    nav a { text-decoration: none; font-size: .85rem; font-weight: 500; opacity: .9; }
-    nav a:hover { opacity: 1; color: var(--accent); }
-    nav a.btn:hover { color: #FFFFFF; }
-    #menu-btn { display: none; }
-    @media (max-width: 960px) {
-      #menu-btn { display: inline-block; }
-      nav {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 4.5rem;
-        background: var(--black);
-        display: none;
-        border-bottom: 1px solid var(--line);
-      }
-      nav.open { display: block; }
-      nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.5rem 1.2rem; }
-      nav li a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-    }
+/* Apparition au défilement */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--black); }
-    .slide {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-end;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity .6s ease, transform .8s cubic-bezier(.22,1,.36,1), visibility .6s;
-      transform: scale(1.04);
-      background: var(--dark);
-    }
-    .slide.on { opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1); }
-    .slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--dark); }
-    .slide::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.28) 100%);
-    }
-    .slide .wrap { position: relative; z-index: 2; padding-bottom: 9rem; width: 100%; }
-    .slide h1, .slide h2 { font-size: clamp(2.4rem, 7vw, 5.2rem); font-weight: 800; max-width: 15ch; }
-    .slide p.lead { color: #E5E5E5; }
-    .slide .btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
-    .dots { position: absolute; bottom: 3rem; left: 0; right: 0; z-index: 5; }
-    .dots .wrap { display: flex; gap: .6rem; }
-    .dots button { width: 2.6rem; height: 4px; border: 0; border-radius: 2px; background: rgba(255,255,255,.35); cursor: pointer; padding: 0; }
-    .dots button.on { background: var(--accent); }
+/* Illustrations et photos */
+.media{position:absolute;inset:0;background:#141414;overflow:hidden}
+.media svg{width:100%;height:100%;display:block}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 
-    .values {
-      display: grid;
-      gap: 2.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-      margin-top: 3.5rem;
-      border-top: 1px solid var(--line);
-      padding-top: 2.5rem;
-    }
-    .values b { font: 800 1rem Archivo, sans-serif; color: var(--accent); display: block; margin-bottom: .6rem; }
-    .values h3 { font-size: 1.25rem; margin-bottom: .5rem; }
-    .values p { color: var(--grey); font-size: .95rem; }
+/* Boutons */
+.btn{display:inline-block;padding:.85rem 1.7rem;border-radius:999px;border:1px solid currentColor;font:600 .9rem Inter,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:inherit;text-align:center;transition:transform .2s,background .2s,filter .2s}
+.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}.light .btn:hover{background:rgba(0,0,0,.07)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}.btn.main:hover{filter:brightness(.92)}
+.btn.sm{padding:.5rem 1.1rem;font-size:.8rem}.btn.full{width:100%;border-radius:6px}.btn:disabled{opacity:.6;cursor:wait;transform:none}
 
-    .pole { display: grid; min-height: 36rem; }
-    @media (min-width: 900px) {
-      .pole { grid-template-columns: 1fr 1fr; }
-      .pole.rev .pic { order: 2; }
-    }
-    .pic { min-height: 22rem; background: var(--dark); overflow: hidden; }
-    .pic img { width: 100%; height: 100%; object-fit: cover; }
-    .txt { padding: 4rem 1.5rem; display: flex; flex-direction: column; justify-content: center; max-width: 38rem; }
-    @media (min-width: 900px) { .txt { padding: 5rem 4rem; } }
-    .txt h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; }
-    .pts { list-style: none; padding: 0; margin: 1.75rem 0; display: grid; gap: .9rem; }
-    .pts li { padding-left: 1.6rem; position: relative; font-size: .95rem; }
-    .pts li::before { content: ""; position: absolute; left: 0; top: .65rem; width: .8rem; height: 2px; background: var(--accent); }
+/* Barre de progression et en-tête */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
+header.solid{background:rgba(10,10,10,.96);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif}
+.brand img{height:2.4rem;width:auto}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;font-size:.85rem;font-weight:500;opacity:.9;transition:color .2s}
+nav a:hover,nav a.active{opacity:1;color:var(--accent)}nav a.btn:hover{color:#fff}
+#menu-btn{display:none}
+@media(max-width:960px){#menu-btn{display:inline-block}
+nav{position:absolute;left:0;right:0;top:4.5rem;background:var(--black);display:none;border-bottom:1px solid var(--line)}
+nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.2rem}
+nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 
-    .mosaic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
-    @media (min-width: 900px) { .mosaic-grid { grid-template-columns: repeat(4, 1fr); } }
-    .mosaic-item { position: relative; aspect-ratio: 4/3; overflow: hidden; display: block; text-decoration: none; background: var(--dark); }
-    .mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-    .mosaic-item:hover img { transform: scale(1.05); }
-    .mosaic-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 60%); }
-    .mosaic-caption {
-      z-index: 2;
-      position: absolute;
-      left: 1.25rem;
-      right: 1.25rem;
-      bottom: 1.15rem;
-      font-family: Archivo, Inter, sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      color: #FFFFFF;
-    }
+/* Bandeau */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
+.slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility .8s}
+.slide.on{opacity:1;visibility:visible;pointer-events:auto}
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.3))}
+.slide .media img,.slide .media svg{transform:scale(1.1);transition:opacity .4s,transform 9s ease-out}
+.slide.on .media img,.slide.on .media svg{transform:scale(1)}
+.slide .wrap{position:relative;z-index:2;padding-bottom:9rem;width:100%}
+.slide .wrap>*{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.slide.on .wrap>*{opacity:1;transform:none}
+.slide.on .wrap>:nth-child(1){transition-delay:.15s}.slide.on .wrap>:nth-child(2){transition-delay:.3s}.slide.on .wrap>:nth-child(3){transition-delay:.45s}.slide.on .wrap>:nth-child(4){transition-delay:.6s}
+.slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
+.slide p.lead{color:#e5e5e5}
+.slide .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.dots{position:absolute;bottom:3rem;left:0;right:0;z-index:5}
+.dots .wrap{display:flex;gap:.6rem}
+.dots button{width:3.2rem;height:5px;border:0;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;padding:0;overflow:hidden}
+.dots button i{display:block;height:100%;width:0;background:var(--accent)}
+.dots button.on i{animation:fill 6s linear forwards}
+.hero:hover .dots button.on i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
 
-    .nums { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin-top: 3rem; }
-    .nums strong { display: block; font: 800 clamp(3rem, 7vw, 5rem) Archivo, sans-serif; line-height: 1; }
-    .nums span { color: #555555; font-size: .95rem; }
+/* Intro et valeurs */
+.values{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:3.5rem;border-top:1px solid var(--line);padding-top:2.5rem}
+.values b{font:800 1rem Archivo,sans-serif;color:var(--accent);display:block;margin-bottom:.6rem}
+.values h3{font-size:1.25rem;margin-bottom:.5rem}.values p{color:var(--grey);font-size:.95rem}
 
-    .packs { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-top: 3rem; }
-    .pack { background: var(--black); color: #FFFFFF; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
-    .pack-media { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--dark); }
-    .pack-body { padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; flex: 1; }
-    .pack h3 { font-size: 1.8rem; font-weight: 800; }
-    .pack p { color: var(--grey); font-size: .95rem; }
-    .pack dl { margin: 0; display: grid; gap: .3rem; font-size: .9rem; }
-    .pack dt { display: inline; color: var(--grey); }
-    .pack dd { display: inline; margin: 0 0 0 .3rem; }
-    .pack .btn { margin-top: auto; }
+/* Pôles */
+.pole{display:grid;min-height:36rem}
+@media(min-width:900px){.pole{grid-template-columns:1fr 1fr}.pole.rev .pic{order:2}}
+.pic{position:relative;min-height:22rem;overflow:hidden}
+.pic .media img,.pic .media svg{transition:transform 1.2s ease,opacity .4s}.pole:hover .pic .media img,.pole:hover .pic .media svg{transform:scale(1.05)}
+.txt{padding:4rem 1.5rem;display:flex;flex-direction:column;justify-content:center;max-width:38rem}
+@media(min-width:900px){.txt{padding:5rem 4rem}}
+.txt h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800}
+.pts{list-style:none;padding:0;margin:1.75rem 0;display:grid;gap:.9rem}
+.pts li{padding-left:1.6rem;position:relative;font-size:.95rem}
+.pts li::before{content:"";position:absolute;left:0;top:.65rem;width:.8rem;height:2px;background:var(--accent)}
 
-    .docs { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 2.5rem; }
-    .doc { border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; display: grid; gap: 1rem; background: var(--dark); }
+/* Mosaïque */
+.mosaic-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.mosaic-grid{grid-template-columns:repeat(4,1fr)}}
+.mosaic-item{position:relative;aspect-ratio:4/3;overflow:hidden;display:block;text-decoration:none}
+.mosaic-item::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.05) 60%)}
+.mosaic-item .media img,.mosaic-item .media svg{transition:transform .6s,opacity .4s}.mosaic-item:hover .media img,.mosaic-item:hover .media svg{transform:scale(1.08)}
+.mosaic-caption{position:absolute;z-index:2;left:1.25rem;right:1.25rem;bottom:1.15rem;font:700 1rem Archivo,sans-serif;color:#fff}
 
-    .two { display: grid; gap: 3rem; }
-    @media (min-width: 900px) { .two { grid-template-columns: 5fr 7fr; align-items: start; } }
-    .card { background: var(--dark); border: 1px solid var(--line); border-radius: 8px; padding: 2rem; }
-    .light .card { background: #FFFFFF; border-color: #DDDDDD; }
-    form { display: grid; gap: 1rem; }
-    .row { display: grid; gap: 1rem; }
-    @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
-    label.l { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .3rem; }
-    input[type=text], input[type=email], input[type=tel], select, textarea {
-      width: 100%;
-      padding: .7rem .85rem;
-      border-radius: 6px;
-      border: 1px solid #444444;
-      background: #1B1B1B;
-      color: #FFFFFF;
-      font: inherit;
-    }
-    .light input[type=text], .light input[type=email], .light input[type=tel], .light select, .light textarea {
-      background: #FFFFFF;
-      color: #111111;
-      border-color: #CCCCCC;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .consent { display: flex; gap: .6rem; font-size: .8rem; color: var(--grey); align-items: flex-start; }
-    .consent input { margin-top: .25rem; }
-    .fb { font-size: .85rem; padding: .75rem; border-radius: 6px; border: 1px solid; }
-    .fb.ok { background: #ECFDF5; color: #065F46; border-color: #6EE7B7; }
-    .fb.err { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
-    .study-note {
-      font-size: .85rem;
-      padding: .75rem .9rem;
-      border-radius: 6px;
-      border: 1px solid #D97706;
-      background: rgba(180, 83, 9, .08);
-      color: inherit;
-    }
-    .photos { border: 1px solid #CCCCCC; border-radius: 6px; padding: 1rem; display: grid; gap: .75rem; }
-    .pgrid { display: grid; gap: .6rem; grid-template-columns: repeat(2, 1fr); }
-    @media (min-width: 640px) { .pgrid { grid-template-columns: repeat(4, 1fr); } }
-    .slot {
-      position: relative;
-      min-height: 6rem;
-      border: 1px dashed #888888;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: #FAFAFA;
-    }
-    .slot label { cursor: pointer; width: 100%; height: 100%; padding: .8rem; font-size: .8rem; }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-    .preview {
-      position: absolute;
-      inset: 0;
-      background: #FFFFFF;
-      border: 1px solid #111111;
-      border-radius: 6px;
-      padding: .4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .preview img { height: 3.8rem; width: 100%; object-fit: cover; border-radius: 4px; }
-    .preview div { display: flex; justify-content: space-between; font-size: .7rem; }
-    .preview button { background: none; border: 0; color: #B91C1C; text-decoration: underline; font-size: .7rem; cursor: pointer; padding: 0; }
+/* Chiffres */
+.nums{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:3rem}
+.nums strong{display:block;font:800 clamp(3rem,7vw,5rem) Archivo,sans-serif;line-height:1;color:var(--accent)}
+.nums span{color:#555;font-size:.95rem}
 
-    .job { border: 1px solid var(--line); border-radius: 8px; padding: 2rem; display: grid; gap: 1rem; background: var(--dark); }
-    .job ul { margin: 0; padding-left: 1.2rem; color: var(--grey); font-size: .95rem; }
-    .section-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; margin-top: .25rem; }
-    .contact a { margin-right: 1.2rem; font-weight: 600; }
+/* Sélecteur et packs */
+.finder{margin-top:2.5rem;display:grid;gap:1rem}
+.finder h3{font-size:1.2rem}
+.choices{display:flex;flex-wrap:wrap;gap:.7rem}
+.choices button{padding:.7rem 1.2rem;border-radius:999px;border:1px solid #bbb;background:#fff;font:500 .9rem Inter,sans-serif;cursor:pointer;transition:all .2s}
+.choices button:hover{border-color:var(--accent)}
+.choices button[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
+.finder-result{background:#fff;border:1px solid #ddd;border-left:4px solid var(--accent);border-radius:6px;padding:1.1rem 1.25rem;display:grid;gap:.8rem;justify-items:start}
+.packs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:2.5rem}
+.pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pack:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.pack.pick{outline:3px solid var(--accent);outline-offset:3px}
+.pack-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pack-body{padding:1.75rem;display:flex;flex-direction:column;gap:1rem;flex:1}
+.pack .tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.pack h3{font-size:1.8rem;font-weight:800}.pack p{color:var(--grey);font-size:.95rem}
+.pack dl{margin:0;display:grid;gap:.3rem;font-size:.9rem}.pack dt{display:inline;color:var(--grey)}.pack dd{display:inline;margin:0 0 0 .3rem}
+.pack .btn{margin-top:auto}
 
-    footer { background: #050505; border-top: 1px solid var(--line); padding: 3rem 0; font-size: .85rem; color: var(--grey); }
-    footer .wrap { display: grid; gap: 1.5rem; }
-    .footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
-    .legal { display: grid; gap: .6rem; max-width: 50rem; margin-top: .5rem; }
-    .legal strong { color: #FFFFFF; }
+/* Documents */
+.docs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:2.5rem}
+.doc{border:1px solid var(--line);border-radius:8px;padding:1.5rem;display:grid;gap:1rem;background:var(--dark)}
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .slide { transition: none; transform: none; }
-      .mosaic-item img { transition: none; }
-    }
-  </style>
+/* Formulaires */
+.two{display:grid;gap:3rem}@media(min-width:900px){.two{grid-template-columns:5fr 7fr;align-items:start}}
+.card{background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:2rem}
+.light .card{background:#fff;border-color:#ddd}
+form{display:grid;gap:1rem}.row{display:grid;gap:1rem}@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+label.l{display:block;font-size:.85rem;font-weight:600;margin-bottom:.3rem}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:.7rem .85rem;border-radius:6px;border:1px solid #444;background:#1b1b1b;color:#fff;font:inherit;transition:border-color .2s,box-shadow .2s}
+.light input[type=text],.light input[type=email],.light input[type=tel],.light select,.light textarea{background:#fff;color:#111;border-color:#ccc}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,83,9,.2)}
+.consent{display:flex;gap:.6rem;font-size:.8rem;color:var(--grey);align-items:flex-start}.consent input{margin-top:.25rem}
+.fb{font-size:.9rem;padding:.8rem;border-radius:6px;border:1px solid;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.fb.ok{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}.fb.err{background:#fef2f2;color:#991b1b;border-color:#fca5a5}
+.study-note{font-size:.85rem;padding:.75rem .9rem;border-radius:6px;border:1px solid var(--accent);background:rgba(180,83,9,.1);animation:pop .4s}
+.photos{border:1px solid #ccc;border-radius:6px;padding:1rem;display:grid;gap:.75rem}
+.pgrid{display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr)}@media(min-width:640px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+.slot{position:relative;min-height:6rem;border:1px dashed #888;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fafafa;transition:border-color .2s}
+.slot:hover{border-color:var(--accent)}
+.slot label{cursor:pointer;width:100%;height:100%;padding:.8rem;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.preview{position:absolute;inset:0;background:#fff;border:1px solid #111;border-radius:6px;padding:.4rem;display:flex;flex-direction:column;justify-content:space-between}
+.preview img{height:3.8rem;width:100%;object-fit:cover;border-radius:4px}.preview div{display:flex;justify-content:space-between;font-size:.7rem}
+.preview button{background:none;border:0;color:#b91c1c;text-decoration:underline;font-size:.7rem;cursor:pointer;padding:0}
+.job{border:1px solid var(--line);border-radius:8px;padding:2rem;display:grid;gap:1rem;background:var(--dark)}
+.job ul{margin:0;padding-left:1.2rem;color:var(--grey);font-size:.95rem}
+.photo{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
+.contact a{margin-right:1.2rem;font-weight:600}
+
+footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
+footer .wrap{display:grid;gap:1.5rem}
+.footer-meta{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+.legal{display:grid;gap:.6rem;max-width:50rem}.legal strong{color:#fff}
+#top-btn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:55;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
+#top-btn.show{opacity:1;visibility:visible;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition:none}
+.slide,.slide .media img,.slide .media svg,.pack,.btn{transition:none}.dots button.on i{animation:none;width:100%}.scroll-hint{animation:none}}
+</style>
 </head>
 <body>
+<div id="prog"></div>
 
 <header id="top">
   <div class="wrap bar">
-    <a href="#accueil" class="brand">
-      <img src="/logo-elikya.png" alt="Logo Elikya Énergies" onerror="this.style.display='none'" />
-      <span>Elikya Énergies</span>
-    </a>
+    <a href="#accueil" class="brand"><img src="logo-elikya.png" alt="" onerror="this.style.display='none'" />Elikya Énergies</a>
     <nav id="nav" aria-label="Navigation principale">
       <ul>
         <li><a href="#bornes">Bornes</a></li>
@@ -307,739 +205,488 @@
 </header>
 
 <main>
-  <section class="hero" id="accueil" aria-roledescription="carrousel"></section>
+<section class="hero" id="accueil" aria-roledescription="carrousel" aria-label="Nos pôles d'activité"></section>
 
-  <section class="sec" id="intro">
-    <div class="wrap">
-      <p class="eyebrow">Elikya Énergies</p>
-      <h2 class="big" style="max-width:20ch">L'énergie qui s'installe, se branche et s'entretient.</h2>
-      <p class="lead">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage extérieur et d'entrepôts, puis nous assurons le suivi et la maintenance électrique des installations.</p>
-      <div class="values" id="values"></div>
+<section class="sec" id="intro">
+  <div class="wrap">
+    <p class="eyebrow rv">Elikya Énergies</p>
+    <h2 class="big rv" style="max-width:20ch;--d:.1s">L'énergie qui s'installe, se branche et s'entretient.</h2>
+    <p class="lead rv" style="--d:.2s">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage extérieur et d'entrepôts, puis nous assurons le suivi et la maintenance électrique des installations.</p>
+    <div class="values" id="values"></div>
+  </div>
+</section>
+
+<div id="poles"></div>
+
+<section id="en-images" style="padding:0">
+  <div class="wrap" style="padding:4rem 1.5rem 1.5rem">
+    <p class="eyebrow rv">En images</p>
+    <h2 class="big rv" style="--d:.1s">Nos 4 univers d'intervention</h2>
+    <p class="lead rv" style="--d:.2s">Cliquez sur une image pour accéder à la section correspondante.</p>
+  </div>
+  <div class="mosaic-grid" id="mosaic-grid"></div>
+</section>
+
+<section class="sec light" id="chiffres">
+  <div class="wrap">
+    <p class="eyebrow rv">En bref</p>
+    <h2 class="big rv" style="--d:.1s">Du pack résidentiel aux grosses bornes sur étude.</h2>
+    <div class="nums" id="nums"></div>
+  </div>
+</section>
+
+<section class="sec light" id="packs" style="padding-top:0">
+  <div class="wrap" style="border-top:1px solid #ddd;padding-top:5rem">
+    <p class="eyebrow rv">Bornes de recharge</p>
+    <h2 class="big rv" style="--d:.1s">Packs P1, P2 et P3</h2>
+    <p class="lead rv" style="--d:.2s">Le pack P1 est une borne résidentielle avec 5 m de câble offerts. Les packs P2 et P3 sont de plus grosses bornes pour sites à forte fréquentation, sur étude puis sur devis.</p>
+    <div class="finder rv">
+      <h3>Quel pack pour mon site ?</h3>
+      <div class="choices" id="choices" role="group" aria-label="Type de site"></div>
+      <div class="finder-result hidden" id="finder-result" aria-live="polite"></div>
     </div>
-  </section>
+    <div class="packs" id="packs-list"></div>
+  </div>
+</section>
 
-  <div id="poles"></div>
+<section class="sec hidden" id="docs-section">
+  <div class="wrap">
+    <p class="eyebrow">Documentation</p>
+    <h2 class="big">À télécharger</h2>
+    <div class="docs" id="docs-list"></div>
+  </div>
+</section>
 
-  <section class="sec" id="en-images" style="padding:0">
-    <div class="wrap" style="padding:3rem 1.5rem 1.5rem">
-      <p class="eyebrow">En images</p>
-      <h2 class="big">Nos 4 univers d'intervention</h2>
-      <p class="lead">Aperçu visuel de nos pôles d'activité. Cliquez sur une image pour accéder à la section correspondante.</p>
-    </div>
-    <div class="mosaic-grid" id="mosaic-grid"></div>
-  </section>
-
-  <section class="sec light" id="chiffres">
-    <div class="wrap">
-      <p class="eyebrow">En bref</p>
-      <h2 class="big">Du pack résidentiel aux grosses bornes sur étude.</h2>
-      <div class="nums" id="nums"></div>
-    </div>
-  </section>
-
-  <section class="sec light" id="packs" style="padding-top:0">
-    <div class="wrap" style="border-top:1px solid #DDDDDD;padding-top:5rem">
-      <p class="eyebrow">Bornes de recharge</p>
-      <h2 class="big">Packs P1, P2 et P3</h2>
-      <p class="lead">5 m de câble offerts sur le pack P1 résidentiel ; packs P2 et P3 pour sites à forte fréquentation sur étude puis sur devis.</p>
-      <div class="packs" id="packs-list"></div>
-    </div>
-  </section>
-
-  <section class="sec hidden" id="docs-section">
-    <div class="wrap">
-      <p class="eyebrow">Documentation</p>
-      <h2 class="big">À télécharger</h2>
-      <div class="docs" id="docs-list"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="emploi">
-    <div class="wrap">
-      <p class="eyebrow">Recrutement</p>
-      <h2 class="big">Rejoignez les équipes terrain.</h2>
-      <div class="two" style="margin-top:3rem">
-        <div style="display:grid;gap:1.5rem">
-          <article class="job">
-            <h3 style="font-size:1.5rem">Technicien IRVE</h3>
-            <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France, réparties en 4 secteurs.</p>
-            <ul>
-              <li>Rémunération : fixe + prime d'intervention</li>
-              <li>Carte carburant fournie</li>
-            </ul>
-            <button type="button" id="postuler-irve" class="btn main sm" style="justify-self:start">Postuler à ce poste</button>
-          </article>
-          <img id="emploi-img" src="" alt="" width="800" height="600" class="section-photo" loading="lazy" />
-        </div>
-
-        <div class="card">
-          <h3 style="font-size:1.25rem;margin-bottom:1rem">Déposer une candidature</h3>
-          <form id="application-form">
-            <div>
-              <label class="l" for="a-nom">Nom complet *</label>
-              <input type="text" id="a-nom" name="nom_complet" required autocomplete="name" />
-            </div>
-            <div class="row">
-              <div>
-                <label class="l" for="a-email">Email *</label>
-                <input type="email" id="a-email" name="email" required autocomplete="email" />
-              </div>
-              <div>
-                <label class="l" for="a-tel">Téléphone *</label>
-                <input type="tel" id="a-tel" name="telephone" required autocomplete="tel" />
-              </div>
-            </div>
-            <div class="row">
-              <div>
-                <label class="l" for="poste-select">Poste visé *</label>
-                <select id="poste-select" name="poste_vise" required>
-                  <option value="Technicien IRVE">Technicien IRVE</option>
-                  <option value="Candidature spontanée">Candidature spontanée</option>
-                </select>
-              </div>
-              <div id="secteur-wrap" class="hidden">
-                <label class="l" for="secteur-select">Secteur souhaité *</label>
-                <select id="secteur-select" name="secteur_souhaite"></select>
-              </div>
-            </div>
-            <div>
-              <label class="l" for="a-msg">Expérience et habilitations</label>
-              <textarea id="a-msg" name="message" rows="3"></textarea>
-            </div>
-            <label class="consent">
-              <input type="checkbox" id="consent-job" required />
-              <span>J'accepte que Elikya Énergies traite ma candidature selon les <a href="#mentions" class="open-legal-link">mentions légales</a>. *</span>
-            </label>
-            <button type="submit" class="btn main full">Envoyer ma candidature</button>
-            <div id="application-feedback" class="fb hidden" role="status"></div>
-          </form>
-        </div>
+<section class="sec" id="emploi">
+  <div class="wrap">
+    <p class="eyebrow rv">Recrutement</p>
+    <h2 class="big rv" style="--d:.1s">Rejoignez les équipes terrain.</h2>
+    <div class="two" style="margin-top:3rem">
+      <div style="display:grid;gap:1.5rem" class="rv">
+        <article class="job">
+          <h3 style="font-size:1.5rem">Technicien IRVE</h3>
+          <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France, réparties en 4 secteurs.</p>
+          <ul><li>Rémunération : fixe + prime d'intervention</li><li>Carte carburant fournie</li></ul>
+          <button type="button" id="postuler-irve" class="btn main sm" style="justify-self:start">Postuler à ce poste</button>
+        </article>
+        <div class="photo" id="emploi-media"></div>
+      </div>
+      <div class="card rv" style="--d:.15s">
+        <h3 style="font-size:1.25rem;margin-bottom:1rem">Déposer une candidature</h3>
+        <form id="application-form">
+          <div><label class="l" for="a-nom">Nom complet *</label><input type="text" id="a-nom" name="nom_complet" required autocomplete="name" /></div>
+          <div class="row">
+            <div><label class="l" for="a-email">Email *</label><input type="email" id="a-email" name="email" required autocomplete="email" /></div>
+            <div><label class="l" for="a-tel">Téléphone *</label><input type="tel" id="a-tel" name="telephone" required autocomplete="tel" /></div>
+          </div>
+          <div class="row">
+            <div><label class="l" for="poste-select">Poste visé *</label><select id="poste-select" name="poste_vise" required><option>Technicien IRVE</option><option>Candidature spontanée</option></select></div>
+            <div id="secteur-wrap" class="hidden"><label class="l" for="secteur-select">Secteur souhaité *</label><select id="secteur-select" name="secteur_souhaite"></select></div>
+          </div>
+          <div><label class="l" for="a-msg">Expérience et habilitations</label><textarea id="a-msg" name="message" rows="3"></textarea></div>
+          <label class="consent"><input type="checkbox" id="consent-job" required /><span>J'accepte que Elikya Énergies traite ma candidature selon les <a href="#mentions" class="open-legal">mentions légales</a>. *</span></label>
+          <button type="submit" class="btn main full">Envoyer ma candidature</button>
+          <div id="application-feedback" class="fb hidden" role="status"></div>
+        </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec light" id="devis">
-    <div class="wrap">
-      <div class="two">
-        <div>
-          <p class="eyebrow">Devis</p>
-          <h2 class="big">Parlez-nous de votre projet.</h2>
-          <p class="lead">Borne, panneaux solaires, éclairage extérieur ou d'entrepôts, ou maintenance électrique : décrivez votre besoin et nous revenons vers vous avec une proposition.</p>
-          <img id="devis-img" src="" alt="" width="800" height="600" class="section-photo" style="margin-top:1.5rem" loading="lazy" />
-          <div class="contact" id="contact-devis" style="margin-top:1.25rem"></div>
-        </div>
-
-        <div class="card">
-          <form id="quote-form">
-            <div class="row">
-              <div>
-                <label class="l" for="q-nom">Nom / contact *</label>
-                <input type="text" id="q-nom" name="nom" required autocomplete="name" />
-              </div>
-              <div>
-                <label class="l" for="q-ent">Entreprise, entrepôt ou collectivité</label>
-                <input type="text" id="q-ent" name="entreprise" autocomplete="organization" />
-              </div>
+<section class="sec light" id="devis">
+  <div class="wrap">
+    <div class="two">
+      <div class="rv">
+        <p class="eyebrow">Devis</p>
+        <h2 class="big">Parlez-nous de votre projet.</h2>
+        <p class="lead">Borne, panneaux solaires, éclairage extérieur ou d'entrepôts, ou maintenance électrique : décrivez votre besoin et nous revenons vers vous avec une proposition.</p>
+        <div class="photo" id="devis-media" style="margin-top:1.5rem"></div>
+        <div class="contact" id="contact-devis" style="margin-top:1.25rem"></div>
+      </div>
+      <div class="card rv" style="--d:.15s">
+        <form id="quote-form">
+          <div class="row">
+            <div><label class="l" for="q-nom">Nom / contact *</label><input type="text" id="q-nom" name="nom" required autocomplete="name" /></div>
+            <div><label class="l" for="q-ent">Entreprise, entrepôt ou collectivité</label><input type="text" id="q-ent" name="entreprise" autocomplete="organization" /></div>
+          </div>
+          <div class="row">
+            <div><label class="l" for="q-email">Email *</label><input type="email" id="q-email" name="email" required autocomplete="email" /></div>
+            <div><label class="l" for="q-tel">Téléphone *</label><input type="tel" id="q-tel" name="telephone" required autocomplete="tel" /></div>
+          </div>
+          <div class="row">
+            <div><label class="l" for="service-select">Pôle concerné *</label>
+              <select id="service-select" name="service" required>
+                <option value="Bornes électriques">Bornes</option><option value="Panneaux solaires">Panneaux solaires</option>
+                <option value="Éclairage public et des entrepôts">Éclairage public et des entrepôts</option><option value="Maintenance technique">Maintenance technique</option>
+              </select></div>
+            <div id="bornes-pack-wrapper"><label class="l" for="pack-select">Pack borne</label>
+              <select id="pack-select" name="pack_residentiel">
+                <option value="Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)">Pack P1 : borne résidentielle</option>
+                <option value="Pack P2 : grosse borne (sur étude et devis)">Pack P2 : grosse borne (sur étude)</option>
+                <option value="Pack P3 : grosse borne (sur étude et devis)">Pack P3 : grosse borne (sur étude)</option>
+              </select></div>
+          </div>
+          <div id="etude-note" class="study-note hidden">Pour cette borne, nous étudions d'abord votre site. Décrivez le lieu, le nombre de places et la puissance disponible si vous la connaissez.</div>
+          <div id="bornes-photos-wrapper" class="photos">
+            <div style="display:flex;justify-content:space-between;font-size:.85rem"><strong>Photos de l'installation (facultatif, 4 maximum)</strong><span id="site-photos-counter" class="muted">0 / 4</span></div>
+            <p class="muted" style="font-size:.8rem" id="photos-hint">Zone de pose, tableau électrique, passage de câble, vue d'ensemble. 8 Mo maximum par photo.</p>
+            <div class="pgrid">
+              <div class="slot"><input type="file" id="site-photo-1" class="sr site-photo-input" accept="image/*" /><label for="site-photo-1">+ Photo 1</label></div>
+              <div class="slot"><input type="file" id="site-photo-2" class="sr site-photo-input" accept="image/*" /><label for="site-photo-2">+ Photo 2</label></div>
+              <div class="slot"><input type="file" id="site-photo-3" class="sr site-photo-input" accept="image/*" /><label for="site-photo-3">+ Photo 3</label></div>
+              <div class="slot"><input type="file" id="site-photo-4" class="sr site-photo-input" accept="image/*" /><label for="site-photo-4">+ Photo 4</label></div>
             </div>
-            <div class="row">
-              <div>
-                <label class="l" for="q-email">Email *</label>
-                <input type="email" id="q-email" name="email" required autocomplete="email" />
-              </div>
-              <div>
-                <label class="l" for="q-tel">Téléphone *</label>
-                <input type="tel" id="q-tel" name="telephone" required autocomplete="tel" />
-              </div>
-            </div>
-            <div class="row">
-              <div>
-                <label class="l" for="service-select">Pôle concerné *</label>
-                <select id="service-select" name="service" required>
-                  <option value="Bornes électriques">Bornes</option>
-                  <option value="Panneaux solaires">Panneaux solaires</option>
-                  <option value="Éclairage public et des entrepôts">Éclairage public et des entrepôts</option>
-                  <option value="Maintenance technique">Maintenance technique</option>
-                </select>
-              </div>
-              <div id="bornes-pack-wrapper">
-                <label class="l" for="pack-select">Pack borne</label>
-                <select id="pack-select" name="pack_residentiel">
-                  <option value="Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)">Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)</option>
-                  <option value="Pack P2 / P3 : grosse borne (sur étude et devis)">Pack P2 / P3 : grosse borne (sur étude et devis)</option>
-                </select>
-              </div>
-            </div>
-            <div id="etude-site-note" class="study-note hidden">
-              Pour cette borne, nous étudions d'abord votre site. Décrivez le lieu, le nombre de places et la puissance disponible si vous la connaissez.
-            </div>
-            <div id="bornes-photos-wrapper" class="photos">
-              <div style="display:flex;justify-content:space-between;font-size:.85rem">
-                <strong>Photos de l'installation (facultatif, 4 maximum)</strong>
-                <span id="site-photos-counter" class="muted">0 / 4</span>
-              </div>
-              <p class="muted" style="font-size:.8rem" id="photos-hint">Zone de pose, tableau électrique, passage de câble, vue d'ensemble. 8 Mo maximum par photo.</p>
-              <div class="pgrid">
-                <div class="slot"><input type="file" id="site-photo-1" class="sr site-photo-input" accept="image/*" /><label for="site-photo-1">+ Photo 1</label></div>
-                <div class="slot"><input type="file" id="site-photo-2" class="sr site-photo-input" accept="image/*" /><label for="site-photo-2">+ Photo 2</label></div>
-                <div class="slot"><input type="file" id="site-photo-3" class="sr site-photo-input" accept="image/*" /><label for="site-photo-3">+ Photo 3</label></div>
-                <div class="slot"><input type="file" id="site-photo-4" class="sr site-photo-input" accept="image/*" /><label for="site-photo-4">+ Photo 4</label></div>
-              </div>
-            </div>
-            <div>
-              <label class="l" for="quote-message-textarea">Détails du projet *</label>
-              <textarea id="quote-message-textarea" name="message" rows="4" required placeholder="Votre besoin, l'adresse du chantier, la distance de câble estimée."></textarea>
-            </div>
-            <label class="consent">
-              <input type="checkbox" id="consent-quote" required />
-              <span>J'accepte le traitement de ma demande par Elikya Énergies conformément aux <a href="#mentions" class="open-legal-link">mentions légales</a>. *</span>
-            </label>
-            <button type="submit" class="btn main full">Envoyer ma demande de devis</button>
-            <div id="quote-feedback" class="fb hidden" role="status"></div>
-          </form>
-        </div>
+          </div>
+          <div><label class="l" for="quote-message-textarea">Détails du projet *</label>
+            <textarea id="quote-message-textarea" name="message" rows="4" required placeholder="Votre besoin, l'adresse du chantier, la distance de câble estimée."></textarea></div>
+          <label class="consent"><input type="checkbox" id="consent-quote" required /><span>J'accepte le traitement de ma demande par Elikya Énergies conformément aux <a href="#mentions" class="open-legal">mentions légales</a>. *</span></label>
+          <button type="submit" class="btn main full">Envoyer ma demande de devis</button>
+          <div id="quote-feedback" class="fb hidden" role="status"></div>
+        </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer id="mentions">
   <div class="wrap">
-    <div>
-      <strong style="color:#FFFFFF;font-size:1rem">Elikya Énergies</strong><br />
-      Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.
-    </div>
+    <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
     <div class="contact" id="contact-footer"></div>
     <div class="legal hidden" id="legal-body"></div>
-    <div class="footer-meta">
-      <a href="#mentions" id="toggle-legal-link">Mentions légales</a>
-      <span>© <span id="year"></span> Elikya Énergies</span>
-    </div>
+    <div class="footer-meta"><a href="#mentions" id="toggle-legal">Mentions légales</a><span>© <span id="year"></span> Elikya Énergies</span></div>
   </div>
 </footer>
+<button id="top-btn" type="button" aria-label="Retour en haut">↑</button>
 
 <script>
-const SITE_CONFIG = {
-  email: '',
-  telephone: '',
-  whatsapp: '',
-  raisonSociale: '',
-  siret: '',
-  adresse: '',
-  directeurPublication: ''
-};
-
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80';
-
+// ===== À REMPLIR : un bloc vide reste masqué =====
+const SITE_CONFIG = { email:'', telephone:'', whatsapp:'', raisonSociale:'', siret:'', adresse:'', directeurPublication:'' };
+// Photos du site : déposez vos fichiers dans le dossier /images (mêmes noms). Sans fichier, une illustration s'affiche.
 const IMAGES = {
-  heroBornes: 'https://www.ey.com/adobe/dynamicmedia/deliver/dm-aid--8816acf7-3bac-4a04-b424-36e083d5d3ed/ey-white-electric-car-in-a-charging-station-at-night-background.jpg?quality=85&preferwebp=true',
-  heroSolaire: 'https://blueskysparky.com/wp-content/uploads/2023/02/Monocrystalline-solar-panels-1024x731.webp',
-  heroEclairage: 'https://cdn.shopify.com/s/files/1/0061/3213/8048/files/LED_Flood_-_Tube_Lights.webp?v=1786213233',
-  heroMaintenance: 'https://callbeebright.com/wp-content/uploads/2026/06/electrician-gloved-hands-wiring-electrical-panel.jpg',
-  poleBornes: 'https://skywell-uk.com/wp-content/uploads/2026/04/tethered-ev-charger-cable-type-2-connector.jpg',
-  poleSolaire: 'https://www.electricchoice.com/blog/how-panels-installed/how-panels-installed-featured.webp',
-  poleEclairage: 'https://melnorthey.com/wp-content/themes/melnorthey-cinematic/assets/img/pages/phero-lamp-lpra.jpg',
-  poleMaintenance: 'https://irp.cdn-website.com/05b45a74/dms3rep/multi/opt/Upgrade-Your-Home-s-Electrical-Panel-640w.jpg',
-  packP1: 'https://podenergy.com/sites/default/files/styles/news_banner/public/2025-11/Stock-2.jpg.webp?itok=SOwKmjep',
-  packP2: 'https://btcpower.com/wp-content/uploads/2025/02/btc-blog-commercial-chargers.jpg',
-  packP3: 'https://eu-images.contentstack.com/v3/assets/blt452efb5f3e725f7e/bltc26b86bdf31bcb70/69b1994e413d8afcfbdcbfc8/UNP-Gridserve-47584-Fort-Kinnaird-Edinburgh015-1024x683.jpg?width=1280&auto=webp&quality=80&disable=upscale',
-  emploi: 'https://electrical-contractor-philadelphia.pa-biz.com/wp-content/uploads/2022/07/IMG20220421144805.jpg',
-  devis: 'https://media.istockphoto.com/id/1031809512/photo/architect-workplace-tablet-with-white-blank-screen-project-construction-blueprints-and.jpg?s=612x612&w=0&k=20&c=BVWAJlAydT3uiVUoRm66hXE4iqQ1cF47pPQDLk1tVxc='
+  'hero-bornes':'images/hero-bornes.jpg','hero-solaire':'images/hero-solaire.jpg','hero-eclairage':'images/hero-eclairage.jpg','hero-maintenance':'images/hero-maintenance.jpg',
+  'pole-bornes':'images/pole-bornes.jpg','pole-solaire':'images/pole-solaire.jpg','pole-eclairage':'images/pole-eclairage.jpg','pole-maintenance':'images/pole-maintenance.jpg',
+  'pack-p1':'images/pack-p1.jpg','pack-p2':'images/pack-p2.jpg','pack-p3':'images/pack-p3.jpg','emploi':'images/emploi.jpg','devis':'images/devis.jpg'
 };
+const PACKS_DATA = {};    // { P1:{puissance:'',reseau:'',usage:'',tarif:''}, P2:{...}, P3:{...} }
+const DOCS_DATA = [];     // [{ titre:'Catalogue', fichier:'catalogue.pdf' }]
+const SECTEURS_DATA = {}; // { 'Secteur 1':'Régions ou départements…', ... } : le champ n'apparaît que s'il est rempli
 
-document.addEventListener('error', (event) => {
-  const target = event.target;
-  if (target && target.tagName === 'IMG' && target.dataset.fallbackApplied !== '1') {
-    target.dataset.fallbackApplied = '1';
-    target.src = FALLBACK_IMAGE;
+// ===== Illustrations de secours (SVG) =====
+const AC = '#E07B1A';
+const sky = (a, b) => `<rect width='800' height='600' fill='${a}'/><rect y='430' width='800' height='170' fill='${b}'/>`;
+const car = (x, y, c) => `<g transform='translate(${x} ${y})'><rect y='40' width='250' height='62' rx='20' fill='${c}'/><path d='M48 40L84 0H178L214 40Z' fill='${c}'/><path d='M76 38L94 10H166L188 38Z' fill='#9fc3d9' opacity='.85'/><circle cx='62' cy='104' r='23' fill='#111'/><circle cx='190' cy='104' r='23' fill='#111'/></g>`;
+const column = (x, y, s) => `<g transform='translate(${x} ${y}) scale(${s})'><rect width='62' height='200' rx='10' fill='#ececec'/><rect x='10' y='22' width='42' height='56' rx='5' fill='#1b1b1b'/><rect x='16' y='30' width='30' height='10' fill='${AC}'/><circle cx='31' cy='110' r='9' fill='${AC}'/><rect x='-6' y='196' width='74' height='10' fill='#555'/></g>`;
+const lamp = (x) => `<rect x='${x}' y='150' width='8' height='290' fill='#2b2f36'/><rect x='${x - 30}' y='142' width='70' height='12' rx='6' fill='#2b2f36'/><polygon points='${x - 30},154 ${x + 40},154 ${x + 110},440 ${x - 100},440' fill='#ffd45c' opacity='.22'/><circle cx='${x + 4}' cy='152' r='9' fill='#ffe58a'/>`;
+const person = (x, y) => `<g transform='translate(${x} ${y})'><circle r='24' fill='#c58b62'/><path d='M-28 -4A28 24 0 0 1 28 -4Z' fill='#f2c200'/><rect x='-32' y='24' width='64' height='110' rx='16' fill='${AC}'/><rect x='-32' y='62' width='64' height='10' fill='#eee'/><rect x='-26' y='134' width='22' height='80' fill='#2b2f36'/><rect x='4' y='134' width='22' height='80' fill='#2b2f36'/></g>`;
+const grid = (x, y, w, h, cols, rows, fill, stroke) => { let s = ''; const cw = w / cols, rh = h / rows; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) s += `<rect x='${x + c * cw + 2}' y='${y + r * rh + 2}' width='${cw - 4}' height='${rh - 4}' fill='${fill}' stroke='${stroke}' stroke-width='2'/>`; return s; };
+const breakers = () => { let s = ''; for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) s += `<rect x='${372 + c * 38}' y='${160 + r * 120}' width='30' height='80' rx='4' fill='#e9e9e9'/><rect x='${380 + c * 38}' y='${170 + r * 120}' width='14' height='26' fill='${AC}'/>`; return s; };
+const SCENES = {
+  bornes: () => sky('#14202e', '#1f2630') + `<circle cx='650' cy='110' r='60' fill='#f5b25a' opacity='.35'/>` + column(150, 230, 1.4) + car(380, 330, '#cfd6de') + `<path d='M237 345C290 460 360 430 395 400' fill='none' stroke='${AC}' stroke-width='7'/>`,
+  solaire: () => sky('#8ec9f0', '#6a8f5b') + `<circle cx='680' cy='90' r='50' fill='#ffd45c'/><rect x='180' y='300' width='440' height='170' fill='#eadfc8'/><polygon points='140,300 400,150 660,300' fill='#4a3f3a'/>` + grid(290, 232, 220, 66, 4, 2, '#1f3b63', '#8fb4d9') + `<rect x='370' y='380' width='60' height='90' fill='#7a5a3c'/><rect x='230' y='350' width='70' height='60' fill='#9fc3d9'/><rect x='500' y='350' width='70' height='60' fill='#9fc3d9'/>`,
+  eclairage: () => sky('#0e1624', '#1c222c') + `<rect x='470' y='330' width='290' height='110' fill='#2a313a'/><rect x='520' y='370' width='80' height='70' fill='#161a1f'/><rect x='630' y='370' width='80' height='70' fill='#161a1f'/>` + lamp(150) + lamp(400) + lamp(650),
+  maintenance: () => sky('#1d232b', '#2a313a') + `<rect x='330' y='90' width='300' height='360' rx='8' fill='#d9dde2'/><rect x='350' y='110' width='260' height='320' fill='#161a1f'/>` + breakers() + person(190, 250),
+  p1: () => sky('#cfe3f0', '#9aa39a') + `<rect width='800' height='430' fill='#e7e2d8'/><rect x='420' y='110' width='340' height='320' fill='#c9c3b6'/><path d='M420 190H760M420 270H760M420 350H760' stroke='#b4ae9f' stroke-width='3'/><rect x='300' y='220' width='70' height='110' rx='10' fill='#fff' stroke='#ccc' stroke-width='3'/><circle cx='335' cy='262' r='9' fill='${AC}'/>` + car(430, 360, '#9bb0c4') + `<path d='M335 330C340 420 400 430 450 410' fill='none' stroke='${AC}' stroke-width='6'/>`,
+  p2: () => sky('#bfe0f5', '#6b6f75') + `<rect y='170' width='800' height='260' fill='#d8d4cc'/><rect y='170' width='800' height='34' fill='${AC}'/><rect x='80' y='250' width='260' height='180' fill='#9fc3d9' opacity='.7'/>` + column(400, 240, 1.2) + car(500, 345, '#7b8fa6') + `<path d='M470 330C500 440 540 430 560 405' fill='none' stroke='${AC}' stroke-width='6'/>`,
+  p3: () => sky('#c5def0', '#5f646b') + car(110, 360, '#7b8fa6') + car(470, 360, '#cfd6de') + column(70, 250, 1.05) + column(230, 250, 1.05) + column(390, 250, 1.05) + column(550, 250, 1.05),
+  emploi: () => sky('#cfe3f0', '#8a8f96') + person(240, 240) + person(360, 250) + column(520, 230, 1.3),
+  devis: () => `<defs><pattern id='bp' width='40' height='40' patternUnits='userSpaceOnUse'><path d='M40 0H0V40' fill='none' stroke='#2b5e94' stroke-width='1'/></pattern></defs><rect width='800' height='600' fill='#0f3a66'/><rect width='800' height='600' fill='url(#bp)'/><rect x='140' y='110' width='520' height='340' fill='none' stroke='#cfe3f7' stroke-width='4'/><path d='M140 280H420M420 110V450M540 280H660' fill='none' stroke='#cfe3f7' stroke-width='3'/><path d='M560 540A80 70 0 0 1 720 540Z' fill='#f2c200'/><rect x='540' y='536' width='200' height='16' rx='8' fill='#d9a800'/>`
+};
+function media(scene, imgKey, alt) {
+  const d = document.createElement('div');
+  d.className = 'media'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', alt);
+  d.innerHTML = `<svg viewBox='0 0 800 600' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>${SCENES[scene]()}</svg>`;
+  const src = IMAGES[imgKey];
+  if (src) {
+    const base = src.replace(/\.(jpe?g|png|webp)$/i, ''), exts = ['jpg', 'jpeg', 'png', 'webp']; let i = 0;
+    const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.style.opacity = '0';
+    img.onload = () => { img.style.opacity = '1'; };
+    img.onerror = () => { if (i < exts.length) img.src = base + '.' + exts[i++]; else img.remove(); };
+    img.src = src; d.appendChild(img);
   }
-}, true);
+  return d;
+}
 
-const PACKS_DATA = {};
-const DOCS_DATA = [];
-const SECTEURS_DATA = {};
-
+// ===== Contenu =====
 const POLES = [
-  {
-    id: 'bornes',
-    service: 'Bornes électriques',
-    label: 'Pôle bornes',
-    titre: 'Bornes de recharge pour véhicules électriques',
-    hero: 'Bornes de recharge.',
-    accroche: 'Du pack résidentiel aux grosses bornes sur étude.',
-    heroAlt: 'Borne de recharge moderne connectée à une voiture électrique au crépuscule',
-    poleAlt: 'Connecteur de borne de recharge branché sur la prise d\'une voiture électrique',
-    points: [
-      'Pack P1 résidentiel avec différentiel, disjoncteur et 5 m de câble offerts',
-      'Packs P2 et P3 pour sites à forte fréquentation : étude préalable puis devis',
-      'Pose avec protection électrique dédiée'
-    ]
-  },
-  {
-    id: 'solaire',
-    service: 'Panneaux solaires',
-    label: 'Pôle solaire',
-    titre: 'Panneaux solaires photovoltaïques',
-    hero: 'Énergie solaire.',
-    accroche: 'Dimensionnement et pose pour toitures et sites d\'activité.',
-    heroAlt: 'Toiture de maison équipée de panneaux solaires sous un ciel bleu',
-    poleAlt: 'Techniciens installant des panneaux solaires sur une toiture',
-    points: [
-      'Maisons, locaux commerciaux et sites industriels',
-      'Dimensionnement du système selon le bâtiment',
-      'Pose sur toitures résidentielles et bâtiments'
-    ]
-  },
-  {
-    id: 'eclairage',
-    service: 'Éclairage public et des entrepôts',
-    label: 'Pôle éclairage',
-    titre: 'Éclairage extérieur et d\'entrepôts',
-    hero: 'Éclairage.',
-    accroche: 'Voies, abords, quais et grands volumes.',
-    heroAlt: 'Allée extérieure et quai d\'entrepôt éclairés par des luminaires LED au crépuscule',
-    poleAlt: 'Luminaires d\'éclairage extérieur le long d\'une zone de stationnement en soirée',
-    points: [
-      'Voies et espaces publics',
-      'Quais, zones de manœuvre et allées d\'entrepôts',
-      'Éclairage extérieur et surfaces de stockage'
-    ]
-  },
-  {
-    id: 'maintenance',
-    service: 'Maintenance technique',
-    label: 'Pôle maintenance',
-    titre: 'Maintenance électrique',
-    hero: 'Maintenance.',
-    accroche: 'Contrôle, dépannage et suivi sur site.',
-    heroAlt: 'Technicien de dos en casque et gilet devant un tableau électrique ouvert dans un local technique',
-    poleAlt: 'Mains gantées vérifiant un disjoncteur dans un coffret électrique',
-    points: [
-      'Inspection et contrôle des protections',
-      'Remise en état et dépannage',
-      'Suivi régulier des équipements énergétiques'
-    ]
-  }
+  { id:'bornes', service:'Bornes électriques', label:'Pôle bornes', titre:'Bornes de recharge pour véhicules électriques', hero:'Bornes de recharge.', accroche:'Du pack résidentiel aux grosses bornes sur étude.',
+    alt:'Borne de recharge branchée à une voiture électrique',
+    points:['Pack P1 résidentiel avec différentiel, disjoncteur et 5 m de câble offerts','Packs P2 et P3 pour sites à forte fréquentation : étude préalable puis devis','Pose avec protection électrique dédiée'] },
+  { id:'solaire', service:'Panneaux solaires', label:'Pôle solaire', titre:'Panneaux solaires photovoltaïques', hero:'Énergie solaire.', accroche:'Dimensionnement et pose pour toitures et sites d\'activité.',
+    alt:'Maison équipée de panneaux solaires sur sa toiture',
+    points:['Maisons, locaux commerciaux et sites industriels','Dimensionnement du système selon le bâtiment','Pose sur toitures résidentielles et bâtiments'] },
+  { id:'eclairage', service:'Éclairage public et des entrepôts', label:'Pôle éclairage', titre:'Éclairage extérieur et d\'entrepôts', hero:'Éclairage.', accroche:'Voies, abords, quais et grands volumes.',
+    alt:'Lampadaires éclairant une voie et un entrepôt la nuit',
+    points:['Voies et espaces publics','Quais, zones de manœuvre et allées d\'entrepôts','Éclairage extérieur et surfaces de stockage'] },
+  { id:'maintenance', service:'Maintenance technique', label:'Pôle maintenance', titre:'Maintenance électrique', hero:'Maintenance.', accroche:'Contrôle, dépannage et suivi sur site.',
+    alt:'Technicien devant un tableau électrique ouvert',
+    points:['Inspection et contrôle des protections','Remise en état et dépannage','Suivi régulier des équipements énergétiques'] }
 ];
-
 const PACK_ITEMS = [
-  {
-    key: 'P1',
-    title: 'Pack P1',
-    img: IMAGES.packP1,
-    alt: 'Borne de recharge murale blanche installée au mur d\'un garage résidentiel avec véhicule électrique branché',
-    desc: 'Borne résidentielle pour maison ou garage. Offerts : différentiel, disjoncteur et 5 m de câble.',
-    cta: 'Choisir ce pack',
-    selectValue: 'Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)'
-  },
-  {
-    key: 'P2',
-    title: 'Pack P2',
-    img: IMAGES.packP2,
-    alt: 'Borne de recharge sur pied installée sur un parking de commerce ou supermarché en journée',
-    desc: 'Borne de plus forte capacité pour supermarché, commerce ou site d\'entreprise. Installation sur étude de votre site, puis devis.',
-    cta: 'Demander une étude et un devis',
-    selectValue: 'Pack P2 / P3 : grosse borne (sur étude et devis)'
-  },
-  {
-    key: 'P3',
-    title: 'Pack P3',
-    img: IMAGES.packP3,
-    alt: 'Plusieurs bornes de recharge alignées sur un grand parking d\'entreprise avec véhicules en charge',
-    desc: 'Ensemble de bornes haute capacité pour grands parkings et sites multi-véhicules. Installation sur étude de votre site, puis devis.',
-    cta: 'Demander une étude et un devis',
-    selectValue: 'Pack P2 / P3 : grosse borne (sur étude et devis)'
-  }
+  { key:'P1', tag:'Résidentiel', scene:'p1', img:'pack-p1', alt:'Borne murale installée au mur d\'un garage, voiture branchée',
+    desc:'Borne résidentielle pour maison ou garage. Offerts : différentiel, disjoncteur et 5 m de câble.', cta:'Choisir ce pack', study:false,
+    value:'Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)' },
+  { key:'P2', tag:'Sur étude et devis', scene:'p2', img:'pack-p2', alt:'Borne sur pied devant un supermarché',
+    desc:'Borne de plus forte capacité pour supermarché, commerce ou site d\'entreprise. Installation sur étude de votre site, puis devis.', cta:'Demander une étude et un devis', study:true,
+    value:'Pack P2 : grosse borne (sur étude et devis)' },
+  { key:'P3', tag:'Sur étude et devis', scene:'p3', img:'pack-p3', alt:'Plusieurs bornes alignées sur un grand parking',
+    desc:'Plusieurs bornes de forte capacité pour grands parkings et sites multi-véhicules. Installation sur étude de votre site, puis devis.', cta:'Demander une étude et un devis', study:true,
+    value:'Pack P3 : grosse borne (sur étude et devis)' }
 ];
-
+const FINDER = [['Ma maison ou mon garage','P1'],['Un commerce ou un supermarché','P2'],['Un grand parking ou plusieurs bornes','P3']];
 const VALUES = [
-  ['01', '5 m de câble offerts sur le pack P1', 'Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
-  ['02', 'Une étude sur photos', 'Quelques photos de l\'espace suffisent pour préparer votre devis.'],
-  ['03', 'Partout en France', 'Nos interventions sont organisées en 4 secteurs.'],
-  ['04', 'De l\'installation au suivi', 'Nous posons, puis nous vérifions, dépannons et entretenons.']
+  ['01','5 m de câble offerts sur le pack P1','Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
+  ['02','Des grosses bornes sur étude','Pour les supermarchés et grands sites, nous étudions votre site puis établissons un devis.'],
+  ['03','Partout en France','Nos interventions sont organisées en 4 secteurs.'],
+  ['04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
 ];
+const NUMS = [[4,'','pôles d\'activité'],[3,'','types de bornes (P1, P2, P3)'],[5,' m','de câble offerts sur le pack P1'],[4,'','secteurs en France']];
 
-const NUMS = [
-  ['4', 'pôles d\'activité'],
-  ['3', 'types de bornes (P1, P2, P3)'],
-  ['5 m', 'de câble offerts sur le pack P1'],
-  ['4', 'secteurs en France']
-];
-
+// ===== SUPABASE (protégé : le site fonctionne même si le script est bloqué) =====
 const SUPABASE_URL = 'https://ghjqhtqqlkmtdhkgzrxw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_xV3RAtbp-72d4HD9CnVglQ_trTODKF4';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-// Carrousel héro
-const heroSection = document.getElementById('accueil');
-const heroSlidesData = [
-  { img: IMAGES.heroBornes, alt: POLES[0].heroAlt, title: POLES[0].hero, sub: POLES[0].accroche, ctaHref: '#bornes', ctaLabel: 'Découvrir les bornes' },
-  { img: IMAGES.heroSolaire, alt: POLES[1].heroAlt, title: POLES[1].hero, sub: POLES[1].accroche, ctaHref: '#solaire', ctaLabel: 'Découvrir le solaire' },
-  { img: IMAGES.heroEclairage, alt: POLES[2].heroAlt, title: POLES[2].hero, sub: POLES[2].accroche, ctaHref: '#eclairage', ctaLabel: 'Découvrir l\'éclairage' },
-  { img: IMAGES.heroMaintenance, alt: POLES[3].heroAlt, title: POLES[3].hero, sub: POLES[3].accroche, ctaHref: '#maintenance', ctaLabel: 'Découvrir la maintenance' }
-];
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('year').textContent = new Date().getFullYear();
 
-if (heroSection) {
-  heroSection.innerHTML =
-    heroSlidesData.map((s, i) => `
-      <div class="slide ${i === 0 ? 'on' : ''}">
-        <img src="${s.img}" alt="${s.alt}" class="slide-img" />
-        <div class="wrap">
-          <${i === 0 ? 'h1' : 'h2'}>${s.title}</${i === 0 ? 'h1' : 'h2'}>
-          <p class="lead">${s.sub}</p>
-          <div class="btns">
-            <a href="${s.ctaHref}" class="btn main">${s.ctaLabel}</a>
-            <a href="#devis" class="btn">Demander un devis</a>
-          </div>
-        </div>
-      </div>
-    `).join('') +
-    `<div class="dots"><div class="wrap">${
-      heroSlidesData.map((_, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" aria-label="Diapositive ${i + 1}"></button>`).join('')
-    }</div></div>`;
+// ===== En-tête, progression, retour en haut, menu =====
+const header = $('top'), nav = $('nav'), menuBtn = $('menu-btn'), prog = $('prog'), topBtn = $('top-btn');
+function onScroll() {
+  const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  header.classList.toggle('solid', y > 40);
+  prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  topBtn.classList.toggle('show', y > 800);
+}
+window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+topBtn.addEventListener('click', () => scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }));
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 
-  const slides = Array.from(heroSection.querySelectorAll('.slide'));
-  const dots = Array.from(heroSection.querySelectorAll('.dots button'));
-  let currentSlide = 0;
+// ===== Bandeau : barre de progression, défilement auto, flèches et balayage =====
+const hero = $('accueil');
+POLES.forEach((p, i) => {
+  const s = el('div', 'slide' + (i === 0 ? ' on' : '')); s.setAttribute('aria-roledescription', 'diapositive');
+  s.appendChild(media(p.id, 'hero-' + p.id, p.alt));
+  s.appendChild(el('div', 'wrap', `<p class="eyebrow">${p.label}</p>${i === 0 ? '<h1>' : '<h2>'}${p.hero}${i === 0 ? '</h1>' : '</h2>'}<p class="lead">${p.accroche}</p>
+    <div class="btns"><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a><a class="btn" href="#${p.id}">En savoir plus</a></div>`));
+  hero.appendChild(s);
+});
+const dots = el('div', 'dots'), dw = el('div', 'wrap'); dots.appendChild(dw); hero.appendChild(dots);
+hero.appendChild(el('span', 'scroll-hint', 'Défiler'));
+const slides = hero.querySelectorAll('.slide'), dotBtns = [];
+let cur = 0;
+slides.forEach((_, i) => {
+  const b = el('button', '', '<i></i>'); b.type = 'button'; b.setAttribute('aria-label', 'Diapositive ' + (i + 1));
+  b.addEventListener('click', () => show(i)); dw.appendChild(b); dotBtns.push(b);
+});
+function show(i) {
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  dotBtns.forEach((b, k) => { b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k === cur); });
+}
+dw.addEventListener('animationend', () => show(cur + 1));
+show(0);
+let x0 = null;
+hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive:true });
+hero.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+document.addEventListener('keydown', (e) => { if (scrollY < innerHeight * .8 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(cur + (e.key === 'ArrowRight' ? 1 : -1)); });
 
-  function goToSlide(idx) {
-    slides[currentSlide]?.classList.remove('on');
-    dots[currentSlide]?.classList.remove('on');
-    currentSlide = (idx + slides.length) % slides.length;
-    slides[currentSlide]?.classList.add('on');
-    dots[currentSlide]?.classList.add('on');
+// ===== Valeurs, pôles, mosaïque, chiffres =====
+VALUES.forEach(([n, t, d], i) => $('values').appendChild(el('div', 'rv', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`)).style.setProperty('--d', (i * .1) + 's'));
+NUMS.forEach(([n, suf, t], i) => { const d = el('div', 'rv', `<strong data-count="${n}" data-suffix="${suf}">0${suf}</strong><span>${t}</span>`); d.style.setProperty('--d', (i * .1) + 's'); $('nums').appendChild(d); });
+POLES.forEach((p, i) => {
+  const sec = el('section', 'pole' + (i % 2 ? ' rev light' : '')); sec.id = p.id;
+  const pic = el('div', 'pic'); pic.appendChild(media(p.id, 'pole-' + p.id, p.alt));
+  const t = el('div', 'txt rv', `<p class="eyebrow">${p.label}</p><h2>${p.titre}</h2><ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a></div>`);
+  sec.append(pic, t); $('poles').appendChild(sec);
+  const tile = el('a', 'mosaic-item'); tile.href = '#' + p.id;
+  tile.append(media(p.id, 'pole-' + p.id, p.alt), el('span', 'mosaic-caption', p.titre)); $('mosaic-grid').appendChild(tile);
+});
+
+// ===== Packs et sélecteur =====
+PACK_ITEMS.forEach((it, i) => {
+  const info = PACKS_DATA[it.key] || {};
+  const d = [['Puissance', info.puissance], ['Réseau', info.reseau], ['Usage', info.usage], ['Tarif', info.tarif]].filter(([, v]) => v).map(([a, v]) => `<div><dt>${a} :</dt><dd>${v}</dd></div>`).join('');
+  const card = el('div', 'pack rv'); card.dataset.key = it.key; card.style.setProperty('--d', (i * .12) + 's');
+  const pm = el('div', 'pack-media'); pm.appendChild(media(it.scene, it.img, it.alt));
+  const body = el('div', 'pack-body', `<span class="tag">${it.tag}</span><h3>Pack ${it.key}</h3><p>${it.desc}</p>${d ? `<dl>${d}</dl>` : ''}`);
+  const btn = el('button', 'btn choose-pack', it.cta); btn.type = 'button'; btn.dataset.key = it.key; btn.dataset.value = it.value; btn.dataset.study = it.study ? '1' : '0';
+  body.appendChild(btn); card.append(pm, body); $('packs-list').appendChild(card);
+});
+FINDER.forEach(([label, key]) => {
+  const b = el('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => {
+    $('choices').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.pack').forEach((c) => c.classList.toggle('pick', c.dataset.key === key));
+    const it = PACK_ITEMS.find((p) => p.key === key), r = $('finder-result');
+    r.innerHTML = `<p><strong>Nous vous conseillons le pack ${it.key}.</strong> ${it.desc}</p>`;
+    const go = el('button', 'btn main sm choose-pack', it.cta); go.type = 'button'; go.dataset.key = it.key; go.dataset.value = it.value; go.dataset.study = it.study ? '1' : '0';
+    r.appendChild(go); r.classList.remove('hidden');
+  });
+  $('choices').appendChild(b);
+});
+
+// ===== Emploi, devis : visuels =====
+$('emploi-media').appendChild(media('emploi', 'emploi', 'Techniciens devant une borne de recharge'));
+$('devis-media').appendChild(media('devis', 'devis', 'Plan de bâtiment et casque de chantier'));
+
+// ===== Documents et secteurs =====
+if (DOCS_DATA.length) { $('docs-section').classList.remove('hidden'); DOCS_DATA.forEach((d) => $('docs-list').appendChild(el('div', 'doc', `<h3 style="font-size:1.1rem">${d.titre}</h3><a class="btn sm" href="${d.fichier}" download>Télécharger</a>`))); }
+const hasSecteurs = Object.keys(SECTEURS_DATA).length > 0;
+const secteurWrap = $('secteur-wrap'), secteurSelect = $('secteur-select'), posteSelect = $('poste-select');
+if (hasSecteurs) {
+  secteurSelect.innerHTML = '<option value="">Choisir un secteur</option>' + Object.entries(SECTEURS_DATA).map(([n, z]) => `<option value="${n}">${z ? n + ' : ' + z : n}</option>`).join('');
+}
+function syncSecteur() { const show = hasSecteurs && posteSelect.value === 'Technicien IRVE'; secteurWrap.classList.toggle('hidden', !show); secteurSelect.required = show; }
+posteSelect.addEventListener('change', syncSecteur); syncSecteur();
+
+// ===== Contact et mentions légales =====
+function contactLinks() {
+  const c = SITE_CONFIG, o = [];
+  if (c.email) o.push(`<a href="mailto:${c.email}">${c.email}</a>`);
+  if (c.telephone) o.push(`<a href="tel:${c.telephone.replace(/\s/g, '')}">${c.telephone}</a>`);
+  if (c.whatsapp) o.push(`<a href="https://wa.me/${c.whatsapp}" rel="noopener">WhatsApp</a>`);
+  return o.join('');
+}
+$('contact-footer').innerHTML = contactLinks(); $('contact-devis').innerHTML = contactLinks();
+if (SITE_CONFIG.email || SITE_CONFIG.whatsapp) $('photos-hint').textContent += ' Vous pouvez aussi nous les envoyer plus tard par e-mail ou WhatsApp.';
+$('legal-body').innerHTML = `
+  <div><strong>Éditeur :</strong> ${SITE_CONFIG.raisonSociale || 'Elikya Énergies'} ${SITE_CONFIG.siret ? `— SIRET : ${SITE_CONFIG.siret}` : ''}</div>
+  ${SITE_CONFIG.adresse ? `<div><strong>Adresse :</strong> ${SITE_CONFIG.adresse}</div>` : ''}
+  ${SITE_CONFIG.directeurPublication ? `<div><strong>Directeur de la publication :</strong> ${SITE_CONFIG.directeurPublication}</div>` : ''}
+  <div><strong>Hébergeur :</strong> Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</div>
+  <div><strong>Données personnelles :</strong> les informations des formulaires de devis et de candidature sont enregistrées (base Supabase) pour traiter votre demande, et uniquement pour cela. Les photos facultatives servent à l'étude technique. Les données sont conservées le temps nécessaire au suivi du devis ou de la candidature.</div>
+  <div><strong>Vos droits :</strong> accès, rectification et suppression de vos données${SITE_CONFIG.email ? ` en écrivant à ${SITE_CONFIG.email}` : ''}.</div>`;
+function openLegal() { const l = $('legal-body'); l.classList.remove('hidden'); l.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+$('toggle-legal').addEventListener('click', (e) => { e.preventDefault(); const l = $('legal-body'); if (l.classList.contains('hidden')) openLegal(); else l.classList.add('hidden'); });
+document.querySelectorAll('.open-legal').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openLegal(); }));
+
+// ===== Apparition au défilement, compteurs, menu actif =====
+function countUp(node) {
+  const end = +node.dataset.count, suf = node.dataset.suffix || '';
+  if (reduced) { node.textContent = end + suf; return; }
+  const t0 = performance.now(), dur = 1300;
+  (function step(t) { const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3))); node.textContent = v + suf; if (k < 1) requestAnimationFrame(step); })(t0);
+}
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(en.target);
+  }), { threshold:.15 });
+  document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+  const links = {}; nav.querySelectorAll('a[href^="#"]').forEach((a) => { links[a.getAttribute('href').slice(1)] = a; });
+  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting && links[en.target.id]) { Object.values(links).forEach((a) => a.classList.remove('active')); links[en.target.id].classList.add('active'); }
+  }), { rootMargin:'-45% 0px -50% 0px' });
+  Object.keys(links).forEach((id) => { const s = $(id); if (s) spy.observe(s); });
+} else {
+  document.querySelectorAll('.rv').forEach((n) => n.classList.add('in')); document.querySelectorAll('[data-count]').forEach(countUp);
+}
+
+// ===== Devis : pack, étude et photos selon le pôle =====
+const serviceSelect = $('service-select'), packSelect = $('pack-select');
+function syncDevis() {
+  const b = serviceSelect.value === 'Bornes électriques';
+  $('bornes-pack-wrapper').classList.toggle('hidden', !b); $('bornes-photos-wrapper').classList.toggle('hidden', !b); packSelect.disabled = !b;
+  $('etude-note').classList.toggle('hidden', !(b && /^Pack P[23]/.test(packSelect.value)));
+}
+serviceSelect.addEventListener('change', syncDevis); packSelect.addEventListener('change', syncDevis); syncDevis();
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-service]'); if (a) { serviceSelect.value = a.dataset.service; syncDevis(); }
+  const b = e.target.closest('.choose-pack');
+  if (b) {
+    serviceSelect.value = 'Bornes électriques'; packSelect.value = b.dataset.value; syncDevis();
+    const ta = $('quote-message-textarea');
+    if (!ta.value.trim()) ta.value = b.dataset.study === '1' ? `Demande d'étude et de devis pour le pack ${b.dataset.key}. Lieu, nombre de places, puissance disponible : ` : `Pack sélectionné : ${b.dataset.value}. `;
+    $('devis').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   }
-
-  dots.forEach((btn, idx) => btn.addEventListener('click', () => goToSlide(idx)));
-  setInterval(() => goToSlide(currentSlide + 1), 6000);
-}
-
-// Menu mobile & header
-const menuBtn = document.getElementById('menu-btn');
-const nav = document.getElementById('nav');
-const header = document.getElementById('top');
-
-menuBtn?.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(isOpen));
 });
+$('postuler-irve').addEventListener('click', () => { posteSelect.value = 'Technicien IRVE'; syncSecteur(); $('a-nom').focus(); });
 
-window.addEventListener('scroll', () => {
-  header.classList.toggle('solid', window.scrollY > 30);
-});
-
-// Remplissage des sections dynamiques
-document.getElementById('year').textContent = new Date().getFullYear();
-
-const valuesEl = document.getElementById('values');
-if (valuesEl) {
-  valuesEl.innerHTML = VALUES.map(([num, title, desc]) =>
-    `<div><b>${num}</b><h3>${title}</h3><p>${desc}</p></div>`
-  ).join('');
-}
-
-const numsEl = document.getElementById('nums');
-if (numsEl) {
-  numsEl.innerHTML = NUMS.map(([val, label]) =>
-    `<div><strong>${val}</strong><span>${label}</span></div>`
-  ).join('');
-}
-
-const packsListEl = document.getElementById('packs-list');
-if (packsListEl) {
-  packsListEl.innerHTML = PACK_ITEMS.map((p) => `
-    <article class="pack">
-      <img src="${p.img}" alt="${p.alt}" class="pack-media" loading="lazy" />
-      <div class="pack-body">
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-        <a href="#devis" class="btn main pack-cta" data-pack="${p.selectValue}">${p.cta}</a>
-      </div>
-    </article>
-  `).join('');
-}
-
-const polesEl = document.getElementById('poles');
-const mosaicEl = document.getElementById('mosaic-grid');
-if (polesEl && mosaicEl) {
-  const polePics = {
-    bornes: IMAGES.poleBornes,
-    solaire: IMAGES.poleSolaire,
-    eclairage: IMAGES.poleEclairage,
-    maintenance: IMAGES.poleMaintenance
-  };
-  polesEl.innerHTML = POLES.map((pole, idx) => `
-    <section class="pole ${idx % 2 === 1 ? 'rev' : ''} ${idx % 2 === 1 ? 'light' : ''}" id="${pole.id}">
-      <div class="pic"><img src="${polePics[pole.id] || ''}" alt="${pole.poleAlt}" loading="lazy" /></div>
-      <div class="txt">
-        <p class="eyebrow">${pole.label}</p>
-        <h2>${pole.titre}</h2>
-        <p class="lead">${pole.accroche}</p>
-        <ul class="pts">${pole.points.map((pt) => `<li>${pt}</li>`).join('')}</ul>
-        <div><a href="#devis" class="btn main pole-cta" data-service="${pole.service}">Demander un devis</a></div>
-      </div>
-    </section>
-  `).join('');
-
-  mosaicEl.innerHTML = POLES.map((pole) => `
-    <a href="#${pole.id}" class="mosaic-item">
-      <img src="${polePics[pole.id] || ''}" alt="${pole.poleAlt}" loading="lazy" />
-      <span class="mosaic-caption">${pole.label}</span>
-    </a>
-  `).join('');
-}
-
-const emploiImg = document.getElementById('emploi-img');
-if (emploiImg) {
-  emploiImg.src = IMAGES.emploi;
-  emploiImg.alt = 'Technicien intervenant sur une installation électrique';
-}
-const devisImg = document.getElementById('devis-img');
-if (devisImg) {
-  devisImg.src = IMAGES.devis;
-  devisImg.alt = 'Étude technique et préparation de projet énergétique';
-}
-
-// Pré-sélection pack / pôle au clic sur un bouton
-document.querySelectorAll('.pack-cta').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const serviceSelect = document.getElementById('service-select');
-    const packSelect = document.getElementById('pack-select');
-    if (serviceSelect) serviceSelect.value = 'Bornes électriques';
-    if (packSelect && btn.dataset.pack) packSelect.value = btn.dataset.pack;
-    updateDevisOptions();
-  });
-});
-
-document.querySelectorAll('.pole-cta').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const serviceSelect = document.getElementById('service-select');
-    if (serviceSelect && btn.dataset.service) serviceSelect.value = btn.dataset.service;
-    updateDevisOptions();
-  });
-});
-
-// Affichage conditionnel Devis (pack / note d'étude / photos)
-const serviceSelect = document.getElementById('service-select');
-const packSelect = document.getElementById('pack-select');
-const packWrapper = document.getElementById('bornes-pack-wrapper');
-const studyNote = document.getElementById('etude-site-note');
-
-function updateDevisOptions() {
-  const isBornes = serviceSelect?.value === 'Bornes électriques';
-  const isStudyPack = isBornes && packSelect?.value?.startsWith('Pack P2 / P3');
-  packWrapper?.classList.toggle('hidden', !isBornes);
-  studyNote?.classList.toggle('hidden', !isStudyPack);
-}
-serviceSelect?.addEventListener('change', updateDevisOptions);
-packSelect?.addEventListener('change', updateDevisOptions);
-updateDevisOptions();
-
-// Gestion des 4 emplacements photos (max 8 Mo chacune)
+// ===== Photos facultatives (8 Mo max) =====
 const MAX_BYTES = 8 * 1024 * 1024;
 const photoInputs = Array.from(document.querySelectorAll('.site-photo-input'));
-const photosCounter = document.getElementById('site-photos-counter');
-
-function updatePhotosCounter() {
-  const count = photoInputs.filter((inp) => inp.files && inp.files[0]).length;
-  if (photosCounter) photosCounter.textContent = `${count} / 4`;
-}
-
-photoInputs.forEach((input, index) => {
-  input.addEventListener('change', () => {
-    const file = input.files?.[0];
-    const slot = input.closest('.slot');
-    slot?.querySelector('.preview')?.remove();
-
-    if (!file) {
-      updatePhotosCounter();
-      return;
-    }
-    if (file.size > MAX_BYTES) {
-      alert(`La photo ${index + 1} dépasse 8 Mo.`);
-      input.value = '';
-      updatePhotosCounter();
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const preview = document.createElement('div');
-      preview.className = 'preview';
-      preview.innerHTML = `
-        <img src="${ev.target.result}" alt="Aperçu photo ${index + 1}" />
-        <div>
-          <span>${file.name.slice(0, 14)}</span>
-          <button type="button" aria-label="Supprimer la photo ${index + 1}">Suppr.</button>
-        </div>
-      `;
-      preview.querySelector('button').addEventListener('click', () => {
-        input.value = '';
-        preview.remove();
-        updatePhotosCounter();
-      });
-      slot?.appendChild(preview);
-    };
-    reader.readAsDataURL(file);
-    updatePhotosCounter();
-  });
-});
-
-async function uploadSelectedPhotos() {
+const updateCounter = () => { $('site-photos-counter').textContent = `${photoInputs.filter((i) => i.files && i.files[0]).length} / 4`; };
+const showFb = (node, ok, msg) => { node.textContent = msg; node.className = 'fb ' + (ok ? 'ok' : 'err'); node.scrollIntoView({ behavior:'smooth', block:'nearest' }); };
+photoInputs.forEach((input, idx) => input.addEventListener('change', () => {
+  const slot = input.closest('.slot'); slot.querySelector('.preview')?.remove();
+  const file = input.files && input.files[0] ? input.files[0] : null;
+  if (!file) return updateCounter();
+  if (!file.type.startsWith('image/') || file.size > MAX_BYTES) { input.value = ''; updateCounter(); return showFb($('quote-feedback'), false, 'Photo refusée : format image uniquement, 8 Mo maximum.'); }
+  const url = URL.createObjectURL(file);
+  const prev = el('div', 'preview', `<img src="${url}" alt="Aperçu photo ${idx + 1}" /><div><span>Photo ${idx + 1}</span><button type="button">Retirer</button></div>`);
+  prev.querySelector('button').addEventListener('click', () => { input.value = ''; URL.revokeObjectURL(url); prev.remove(); updateCounter(); });
+  slot.appendChild(prev); updateCounter();
+}));
+async function uploadPhotos() {
   const urls = [];
   for (const input of photoInputs) {
-    const file = input.files?.[0];
-    if (!file) continue;
-
-    const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const path = `devis/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${cleanName}`;
-
-    const { error: uploadError } = await sb.storage
-      .from('devis-photos')
-      .upload(path, file, { upsert: false });
-
-    if (uploadError) throw uploadError;
-
-    const { data: pubData } = sb.storage
-      .from('devis-photos')
-      .getPublicUrl(path);
-
-    if (pubData?.publicUrl) urls.push(pubData.publicUrl);
+    const file = input.files && input.files[0]; if (!file) continue;
+    const clean = file.name.replace(/[^a-zA-Z0-9._-]/g, '_'), path = `devis/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${clean}`;
+    const { error } = await sb.storage.from('devis-photos').upload(path, file, { upsert:false });
+    if (error) throw error;
+    const { data } = sb.storage.from('devis-photos').getPublicUrl(path);
+    if (data?.publicUrl) urls.push(data.publicUrl);
   }
   return urls;
 }
 
-function showFeedback(el, type, msg) {
-  if (!el) return;
-  el.className = `fb ${type}`;
-  el.textContent = msg;
-  el.classList.remove('hidden');
-}
-
-// Envoi du formulaire Devis -> table "devis"
-const quoteForm = document.getElementById('quote-form');
-const quoteFeedback = document.getElementById('quote-feedback');
-
-quoteForm?.addEventListener('submit', async (e) => {
+// ===== Devis -> table "devis" =====
+const GENERIC_ERR = 'L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.';
+$('quote-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const submitBtn = quoteForm.querySelector('button[type="submit"]');
-  submitBtn.disabled = true;
-  quoteFeedback?.classList.add('hidden');
-
+  const form = e.target, fb = $('quote-feedback'); fb.classList.add('hidden');
+  if (!sb) return showFb(fb, false, 'Envoi impossible pour le moment. Rechargez la page ou réessayez plus tard.');
+  const btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Envoi en cours…';
   try {
-    const photoUrls = await uploadSelectedPhotos();
-    const fd = new FormData(quoteForm);
-
+    const fd = new FormData(form), isBornes = serviceSelect.value === 'Bornes électriques';
+    const photos = isBornes ? await uploadPhotos() : [];
     const payload = {
       nom: String(fd.get('nom') || '').trim(),
       entreprise: String(fd.get('entreprise') || '').trim() || null,
       email: String(fd.get('email') || '').trim(),
       telephone: String(fd.get('telephone') || '').trim(),
       service: String(fd.get('service') || '').trim(),
-      pack_residentiel: serviceSelect?.value === 'Bornes électriques'
-        ? String(fd.get('pack_residentiel') || '').trim() || null
-        : null,
+      pack_residentiel: isBornes ? (String(fd.get('pack_residentiel') || '').trim() || null) : null,
       message: String(fd.get('message') || '').trim(),
-      photos: photoUrls.length > 0 ? photoUrls : null
+      photos: photos.length ? photos : null
     };
-
     const { error } = await sb.from('devis').insert([payload]);
     if (error) throw error;
-
-    quoteForm.reset();
-    document.querySelectorAll('.slot .preview').forEach((p) => p.remove());
-    updatePhotosCounter();
-    updateDevisOptions();
-    showFeedback(quoteFeedback, 'ok', 'Votre demande de devis a bien été envoyée.');
-  } catch (err) {
-    console.error('Erreur envoi devis :', err);
-    showFeedback(quoteFeedback, 'err', err?.message || 'Erreur lors de l\'envoi du devis. Veuillez réessayer.');
-  } finally {
-    submitBtn.disabled = false;
-  }
+    form.reset(); document.querySelectorAll('.slot .preview').forEach((p) => p.remove()); updateCounter(); syncDevis();
+    showFb(fb, true, 'Merci ! Votre demande de devis a bien été envoyée. Nous revenons vers vous rapidement.');
+  } catch (err) { console.error('Erreur envoi devis :', err); showFb(fb, false, GENERIC_ERR); }
+  finally { btn.disabled = false; btn.textContent = label; }
 });
 
-// Envoi du formulaire Candidature -> table "candidatures"
-const appForm = document.getElementById('application-form');
-const appFeedback = document.getElementById('application-feedback');
-const posteSelect = document.getElementById('poste-select');
-const secteurWrap = document.getElementById('secteur-wrap');
-const secteurSelect = document.getElementById('secteur-select');
-
-const secteursList = Object.keys(SECTEURS_DATA).length
-  ? Object.keys(SECTEURS_DATA)
-  : ['Secteur 1', 'Secteur 2', 'Secteur 3', 'Secteur 4'];
-
-if (secteurSelect) {
-  secteurSelect.innerHTML = `<option value="">Choisir un secteur</option>` +
-    secteursList.map((s) => `<option value="${s}">${s}</option>`).join('');
-}
-
-function updateSecteurVisibility() {
-  const show = posteSelect?.value === 'Technicien IRVE';
-  secteurWrap?.classList.toggle('hidden', !show);
-  if (secteurSelect) secteurSelect.required = Boolean(show);
-}
-posteSelect?.addEventListener('change', updateSecteurVisibility);
-updateSecteurVisibility();
-
-document.getElementById('postuler-irve')?.addEventListener('click', () => {
-  if (posteSelect) {
-    posteSelect.value = 'Technicien IRVE';
-    updateSecteurVisibility();
-  }
-  document.getElementById('a-nom')?.focus();
-});
-
-appForm?.addEventListener('submit', async (e) => {
+// ===== Candidature -> table "candidatures" =====
+$('application-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const submitBtn = appForm.querySelector('button[type="submit"]');
-  submitBtn.disabled = true;
-  appFeedback?.classList.add('hidden');
-
+  const form = e.target, fb = $('application-feedback'); fb.classList.add('hidden');
+  if (!sb) return showFb(fb, false, 'Envoi impossible pour le moment. Rechargez la page ou réessayez plus tard.');
+  const btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Envoi en cours…';
   try {
-    const fd = new FormData(appForm);
+    const fd = new FormData(form);
     const payload = {
       nom_complet: String(fd.get('nom_complet') || '').trim(),
       email: String(fd.get('email') || '').trim(),
       telephone: String(fd.get('telephone') || '').trim(),
       poste_vise: String(fd.get('poste_vise') || '').trim(),
-      secteur_souhaite: String(fd.get('secteur_souhaite') || '').trim() || null,
+      secteur_souhaite: hasSecteurs ? (String(fd.get('secteur_souhaite') || '').trim() || null) : null,
       message: String(fd.get('message') || '').trim() || null
     };
-
     const { error } = await sb.from('candidatures').insert([payload]);
     if (error) throw error;
-
-    appForm.reset();
-    updateSecteurVisibility();
-    showFeedback(appFeedback, 'ok', 'Candidature envoyée. Merci pour votre intérêt.');
-  } catch (err) {
-    console.error('Erreur envoi candidature :', err);
-    showFeedback(appFeedback, 'err', err?.message || 'Erreur lors de l\'envoi de la candidature. Veuillez réessayer.');
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
-
-// Mentions légales
-const toggleLegalLink = document.getElementById('toggle-legal-link');
-const legalBody = document.getElementById('legal-body');
-if (legalBody) {
-  legalBody.innerHTML = `
-    <div><strong>Éditeur :</strong> ${SITE_CONFIG.raisonSociale || 'Elikya Énergies'} ${SITE_CONFIG.siret ? `— SIRET : ${SITE_CONFIG.siret}` : ''}</div>
-    ${SITE_CONFIG.adresse ? `<div><strong>Adresse :</strong> ${SITE_CONFIG.adresse}</div>` : ''}
-    ${SITE_CONFIG.directeurPublication ? `<div><strong>Directeur de la publication :</strong> ${SITE_CONFIG.directeurPublication}</div>` : ''}
-    <div><strong>Données personnelles :</strong> Les informations transmises via les formulaires de devis et de candidature sont utilisées uniquement pour traiter votre demande.</div>
-  `;
-}
-toggleLegalLink?.addEventListener('click', (e) => {
-  e.preventDefault();
-  legalBody?.classList.toggle('hidden');
-});
-document.querySelectorAll('.open-legal-link').forEach((link) => {
-  link.addEventListener('click', () => {
-    legalBody?.classList.remove('hidden');
-  });
+    form.reset(); syncSecteur();
+    showFb(fb, true, 'Merci ! Votre candidature a bien été envoyée.');
+  } catch (err) { console.error('Erreur envoi candidature :', err); showFb(fb, false, GENERIC_ERR); }
+  finally { btn.disabled = false; btn.textContent = label; }
 });
 </script>
 </body>
