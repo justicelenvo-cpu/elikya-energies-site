@@ -21,9 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--accent:#B45309;/* À remplacer par la couleur exacte du logo */--black:#0A0A0A;--dark:#141414;--light:#F3F3F1;--line:#2A2A2A;--grey:#9A9A9A}
+:root{--accent:#B45309;--black:#0A0A0A;--dark:#141414;--light:#F3F3F1;--line:#2A2A2A;--grey:#9A9A9A}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+html{scroll-behavior:auto;scroll-padding-top:4.5rem}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--black);color:#fff;line-height:1.6;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}
@@ -35,9 +35,8 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .light{background:var(--light);color:var(--black)}.light .lead,.light .muted{color:#555}
 .sec{padding:6rem 0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-/* Apparition au défilement */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
+/* Apparition au défilement sans blocage de section */
+.rv{opacity:1;transform:none}
 /* Illustrations et photos */
 .media{position:absolute;inset:0;background:#141414;overflow:hidden}
 .media svg{width:100%;height:100%;display:block}
@@ -62,17 +61,12 @@ nav a:hover,nav a.active{opacity:1;color:var(--accent)}nav a.btn:hover{color:#ff
 nav{position:absolute;left:0;right:0;top:4.5rem;background:var(--black);display:none;border-bottom:1px solid var(--line)}
 nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.2rem}
 nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
-/* Bandeau : défilement rapide (3 s par image) */
+/* Bandeau */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
 .slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto}
 .slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.3))}
-.slide .media img,.slide .media svg{transform:scale(1.08);transition:opacity .4s,transform 4s ease-out}
-.slide.on .media img,.slide.on .media svg{transform:scale(1)}
 .slide .wrap{position:relative;z-index:2;padding-bottom:9rem;width:100%}
-.slide .wrap>*{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
-.slide.on .wrap>*{opacity:1;transform:none}
-.slide.on .wrap>:nth-child(1){transition-delay:.05s}.slide.on .wrap>:nth-child(2){transition-delay:.12s}.slide.on .wrap>:nth-child(3){transition-delay:.2s}.slide.on .wrap>:nth-child(4){transition-delay:.28s}
 .slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
 .slide p.lead{color:#e5e5e5}
 .slide .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
@@ -83,8 +77,7 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .dots button.on i{animation:fill 3s linear forwards}
 .hero:hover .dots button.on i{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
-.scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl;animation:bob 2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(8px)}}
+.scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl}
 /* Intro et valeurs */
 .values{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:3.5rem;border-top:1px solid var(--line);padding-top:2.5rem}
 .values b{font:800 1rem Archivo,sans-serif;color:var(--accent);display:block;margin-bottom:.6rem}
@@ -93,7 +86,6 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .pole{display:grid;min-height:36rem}
 @media(min-width:900px){.pole{grid-template-columns:1fr 1fr}.pole.rev .pic{order:2}}
 .pic{position:relative;min-height:22rem;overflow:hidden}
-.pic .media img,.pic .media svg{transition:transform 1.2s ease,opacity .4s}.pole:hover .pic .media img,.pole:hover .pic .media svg{transform:scale(1.05)}
 .txt{padding:4rem 1.5rem;display:flex;flex-direction:column;justify-content:center;max-width:38rem}
 @media(min-width:900px){.txt{padding:5rem 4rem}}
 .txt h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800}
@@ -105,7 +97,6 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 @media(min-width:900px){.mosaic-grid{grid-template-columns:repeat(4,1fr)}}
 .mosaic-item{position:relative;aspect-ratio:4/3;overflow:hidden;display:block;text-decoration:none}
 .mosaic-item::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.05) 60%)}
-.mosaic-item .media img,.mosaic-item .media svg{transition:transform .6s,opacity .4s}.mosaic-item:hover .media img,.mosaic-item:hover .media svg{transform:scale(1.08)}
 .mosaic-caption{position:absolute;z-index:2;left:1.25rem;right:1.25rem;bottom:1.15rem;font:700 1rem Archivo,sans-serif;color:#fff}
 /* Chiffres */
 .nums{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:3rem}
@@ -120,8 +111,7 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .choices button[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
 .finder-result{background:#fff;border:1px solid #ddd;border-left:4px solid var(--accent);border-radius:6px;padding:1.1rem 1.25rem;display:grid;gap:.8rem;justify-items:start}
 .packs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:2.5rem}
-.pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.pack:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .pack.pick{outline:3px solid var(--accent);outline-offset:3px}
 .pack-media{position:relative;aspect-ratio:4/3;overflow:hidden}
 .pack-body{padding:1.75rem;display:flex;flex-direction:column;gap:1rem;flex:1}
@@ -138,18 +128,16 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .light .card{background:#fff;border-color:#ddd}
 form{display:grid;gap:1rem}.row{display:grid;gap:1rem}@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
 label.l{display:block;font-size:.85rem;font-weight:600;margin-bottom:.3rem}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:.7rem .85rem;border-radius:6px;border:1px solid #444;background:#1b1b1b;color:#fff;font:inherit;transition:border-color .2s,box-shadow .2s}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:.7rem .85rem;border-radius:6px;border:1px solid #444;background:#1b1b1b;color:#fff;font:inherit}
 .light input[type=text],.light input[type=email],.light input[type=tel],.light select,.light textarea{background:#fff;color:#111;border-color:#ccc}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,83,9,.2)}
 .consent{display:flex;gap:.6rem;font-size:.8rem;color:var(--grey);align-items:flex-start}.consent input{margin-top:.25rem}
-.fb{font-size:.9rem;padding:.8rem;border-radius:6px;border:1px solid;animation:pop .4s}
-@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.fb{font-size:.9rem;padding:.8rem;border-radius:6px;border:1px solid}
 .fb.ok{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}.fb.err{background:#fef2f2;color:#991b1b;border-color:#fca5a5}
-.study-note{font-size:.85rem;padding:.75rem .9rem;border-radius:6px;border:1px solid var(--accent);background:rgba(180,83,9,.1);animation:pop .4s}
+.study-note{font-size:.85rem;padding:.75rem .9rem;border-radius:6px;border:1px solid var(--accent);background:rgba(180,83,9,.1)}
 .photos{border:1px solid #ccc;border-radius:6px;padding:1rem;display:grid;gap:.75rem}
 .pgrid{display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr)}@media(min-width:640px){.pgrid{grid-template-columns:repeat(4,1fr)}}
-.slot{position:relative;min-height:6rem;border:1px dashed #888;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fafafa;transition:border-color .2s}
-.slot:hover{border-color:var(--accent)}
+.slot{position:relative;min-height:6rem;border:1px dashed #888;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fafafa}
 .slot label{cursor:pointer;width:100%;height:100%;padding:.8rem;font-size:.8rem;display:flex;align-items:center;justify-content:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .preview{position:absolute;inset:0;background:#fff;border:1px solid #111;border-radius:6px;padding:.4rem;display:flex;flex-direction:column;justify-content:space-between}
@@ -158,16 +146,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .job{border:1px solid var(--line);border-radius:8px;padding:2rem;display:grid;gap:1rem;background:var(--dark)}
 .job ul{margin:0;padding-left:1.2rem;color:var(--grey);font-size:.95rem}
 .photo{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
-.contact a{margin-right:1.2rem;font-weight:600}
+.contact{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center}
+.contact a{font-weight:600;text-decoration:none}
+.contact a:hover{text-decoration:underline}
 footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
 footer .wrap{display:grid;gap:1.5rem}
 .footer-meta{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
 .legal{display:grid;gap:.6rem;max-width:50rem}.legal strong{color:#fff}
 #top-btn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:55;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
 #top-btn.show{opacity:1;visibility:visible;transform:none}
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition:none}
-.slide,.slide .media img,.slide .media svg,.pack,.btn{transition:none}.dots button.on i{animation:none;width:100%}.scroll-hint{animation:none}}
 </style>
 </head>
 <body>
@@ -183,7 +170,7 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
         <li><a href="#maintenance">Maintenance</a></li>
         <li><a href="#packs">Packs</a></li>
         <li><a href="#emploi">Emploi</a></li>
-        <li><a class="btn main sm" href="#devis">Demander un devis</a></li>
+        <li><a class="btn main sm" href="#devis">Contactez-nous</a></li>
       </ul>
     </nav>
     <button id="menu-btn" type="button" class="btn sm" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -274,11 +261,12 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
   <div class="wrap">
     <div class="two">
       <div class="rv">
-        <p class="eyebrow">Devis</p>
+        <p class="eyebrow">Contact &amp; Devis</p>
         <h2 class="big">Parlez-nous de votre projet.</h2>
         <p class="lead">Borne, panneaux solaires, éclairage extérieur ou d'entrepôts, ou maintenance électrique : décrivez votre besoin et nous revenons vers vous avec une proposition.</p>
         <div class="photo" id="devis-media" style="margin-top:1.5rem"></div>
         <div class="contact" id="contact-devis" style="margin-top:1.25rem"></div>
+        <div style="margin-top:1rem"><a class="btn main sm" href="#quote-form">Contactez-nous</a></div>
       </div>
       <div class="card rv" style="--d:.15s">
         <form id="quote-form">
@@ -329,13 +317,13 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
   <div class="wrap">
     <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
     <div class="contact" id="contact-footer"></div>
+    <div><a class="btn main sm" href="#devis">Contactez-nous</a></div>
     <div class="legal hidden" id="legal-body"></div>
     <div class="footer-meta"><a href="#mentions" id="toggle-legal">Mentions légales</a><span>© <span id="year"></span> Elikya Énergies</span></div>
   </div>
 </footer>
 <button id="top-btn" type="button" aria-label="Retour en haut">↑</button>
 <script>
-// ===== À REMPLIR : un bloc vide reste masqué =====
 const SITE_CONFIG = {
   email: 'contact@groupeelikiaenergie.com',
   telephone: '+33 6 05 50 44 42',
@@ -345,7 +333,6 @@ const SITE_CONFIG = {
   adresse: '',
   directeurPublication: ''
 };
-// ===== Photos (Pexels, libres de droits). Pour utiliser vos propres photos : 'images/nom.jpg' =====
 const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
 const IMAGES = {
   'hero-bornes': PX(9799991),
@@ -368,7 +355,6 @@ const DOCS_DATA = [];
 const SECTEURS_DATA = {
   'France entière': 'Carte de la France — interventions partout en France'
 };
-// ===== Illustrations de secours (SVG) =====
 const AC = '#E07B1A';
 const sky = (a, b) => `<rect width='800' height='600' fill='${a}'/><rect y='430' width='800' height='170' fill='${b}'/>`;
 const car = (x, y, c) => `<g transform='translate(${x} ${y})'><rect y='40' width='250' height='62' rx='20' fill='${c}'/><path d='M48 40L84 0H178L214 40Z' fill='${c}'/><path d='M76 38L94 10H166L188 38Z' fill='#9fc3d9' opacity='.85'/><circle cx='62' cy='104' r='23' fill='#111'/><circle cx='190' cy='104' r='23' fill='#111'/></g>`;
@@ -403,7 +389,6 @@ function media(scene, imgKey, alt) {
   }
   return d;
 }
-// ===== Contenu =====
 const POLES = [
   { id:'bornes', service:'Bornes électriques', label:'Pôle bornes', titre:'Bornes de recharge pour véhicules électriques', hero:'Bornes de recharge.', accroche:'Du pack résidentiel aux grosses bornes sur étude.',
     alt:'Borne de recharge branchée à une voiture électrique',
@@ -437,7 +422,6 @@ const VALUES = [
   ['04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
 ];
 const NUMS = [[4,'','pôles d\'activité'],[3,'','types de bornes (P1, P2, P3)'],[5,' m','de câble offerts sur le pack P1'],['100','%','partout en France']];
-// ===== SUPABASE (protégé : le site fonctionne même si le script est bloqué) =====
 const SUPABASE_URL = 'https://ghjqhtqqlkmtdhkgzrxw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_xV3RAtbp-72d4HD9CnVglQ_trTODKF4';
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
@@ -445,7 +429,7 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('year').textContent = new Date().getFullYear();
-// ===== En-tête, progression, retour en haut, menu =====
+
 const header = $('top'), nav = $('nav'), menuBtn = $('menu-btn'), prog = $('prog'), topBtn = $('top-btn');
 function onScroll() {
   const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
@@ -454,16 +438,16 @@ function onScroll() {
   topBtn.classList.toggle('show', y > 800);
 }
 window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
-topBtn.addEventListener('click', () => scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }));
+topBtn.addEventListener('click', () => scrollTo({ top:0, behavior: 'auto' }));
 menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
-// ===== Bandeau : défilement rapide des 4 images =====
+
 const hero = $('accueil');
 POLES.forEach((p, i) => {
   const s = el('div', 'slide' + (i === 0 ? ' on' : '')); s.setAttribute('aria-roledescription', 'diapositive');
   s.appendChild(media(p.id, 'hero-' + p.id, p.alt));
   s.appendChild(el('div', 'wrap', `<p class="eyebrow">${p.label}</p>${i === 0 ? '<h1>' : '<h2>'}${p.hero}${i === 0 ? '</h1>' : '</h2>'}<p class="lead">${p.accroche}</p>
-    <div class="btns"><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a><a class="btn" href="#${p.id}">En savoir plus</a></div>`));
+    <div class="btns"><a class="btn main" href="#devis" data-service="${p.service}">Contactez-nous</a><a class="btn" href="#${p.id}">En savoir plus</a></div>`));
   hero.appendChild(s);
 });
 const dots = el('div', 'dots'), dw = el('div', 'wrap'); dots.appendChild(dw); hero.appendChild(dots);
@@ -482,27 +466,23 @@ function show(i) {
 dw.addEventListener('animationend', () => show(cur + 1));
 show(0);
 if (reduced) setInterval(() => { if (!document.hidden) show(cur + 1); }, SLIDE_SECONDS * 1000 + 1500);
-let x0 = null;
-hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive:true });
-hero.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
-document.addEventListener('keydown', (e) => { if (scrollY < innerHeight * .8 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(cur + (e.key === 'ArrowRight' ? 1 : -1)); });
-// ===== Valeurs, pôles, mosaïque, chiffres =====
-VALUES.forEach(([n, t, d], i) => $('values').appendChild(el('div', 'rv', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`)).style.setProperty('--d', (i * .1) + 's'));
-NUMS.forEach(([n, suf, t], i) => { const d = el('div', 'rv', `<strong data-count="${n}" data-suffix="${suf}">0${suf}</strong><span>${t}</span>`); d.style.setProperty('--d', (i * .1) + 's'); $('nums').appendChild(d); });
+
+VALUES.forEach(([n, t, d]) => $('values').appendChild(el('div', 'rv', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`)));
+NUMS.forEach(([n, suf, t]) => $('nums').appendChild(el('div', 'rv', `<strong>${n}${suf}</strong><span>${t}</span>`)));
 POLES.forEach((p, i) => {
   const sec = el('section', 'pole' + (i % 2 ? ' rev light' : '')); sec.id = p.id;
   const pic = el('div', 'pic'); pic.appendChild(media(p.id, 'pole-' + p.id, p.alt));
   const t = el('div', 'txt rv', `<p class="eyebrow">${p.label}</p><h2>${p.titre}</h2><ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
-    <div><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a></div>`);
+    <div><a class="btn main" href="#devis" data-service="${p.service}">Contactez-nous</a></div>`);
   sec.append(pic, t); $('poles').appendChild(sec);
   const tile = el('a', 'mosaic-item'); tile.href = '#' + p.id;
   tile.append(media(p.id, 'pole-' + p.id, p.alt), el('span', 'mosaic-caption', p.titre)); $('mosaic-grid').appendChild(tile);
 });
-// ===== Packs et sélecteur =====
-PACK_ITEMS.forEach((it, i) => {
+
+PACK_ITEMS.forEach((it) => {
   const info = PACKS_DATA[it.key] || {};
   const d = [['Puissance', info.puissance], ['Réseau', info.reseau], ['Usage', info.usage], ['Tarif', info.tarif]].filter(([, v]) => v).map(([a, v]) => `<div><dt>${a} :</dt><dd>${v}</dd></div>`).join('');
-  const card = el('div', 'pack rv'); card.dataset.key = it.key; card.style.setProperty('--d', (i * .12) + 's');
+  const card = el('div', 'pack rv'); card.dataset.key = it.key;
   const pm = el('div', 'pack-media'); pm.appendChild(media(it.scene, it.img, it.alt));
   const body = el('div', 'pack-body', `<span class="tag">${it.tag}</span><h3>Pack ${it.key}</h3><p>${it.desc}</p>${d ? `<dl>${d}</dl>` : ''}`);
   const btn = el('button', 'btn choose-pack', it.cta); btn.type = 'button'; btn.dataset.key = it.key; btn.dataset.value = it.value; btn.dataset.study = it.study ? '1' : '0';
@@ -520,10 +500,10 @@ FINDER.forEach(([label, key]) => {
   });
   $('choices').appendChild(b);
 });
-// ===== Emploi, devis : visuels =====
+
 $('emploi-media').appendChild(media('emploi', 'emploi', 'Carte de la France — interventions partout en France'));
 $('devis-media').appendChild(media('devis', 'devis', 'Plan de bâtiment et casque de chantier'));
-// ===== Documents et secteurs =====
+
 if (DOCS_DATA.length) { $('docs-section').classList.remove('hidden'); DOCS_DATA.forEach((d) => $('docs-list').appendChild(el('div', 'doc', `<h3 style="font-size:1.1rem">${d.titre}</h3><a class="btn sm" href="${d.fichier}" download>Télécharger</a>`))); }
 const hasSecteurs = Object.keys(SECTEURS_DATA).length > 0;
 const secteurWrap = $('secteur-wrap'), secteurSelect = $('secteur-select'), posteSelect = $('poste-select');
@@ -532,7 +512,7 @@ if (hasSecteurs) {
 }
 function syncSecteur() { const show = hasSecteurs && posteSelect.value === 'Technicien IRVE'; secteurWrap.classList.toggle('hidden', !show); secteurSelect.required = show; }
 posteSelect.addEventListener('change', syncSecteur); syncSecteur();
-// ===== Contact et mentions légales =====
+
 function contactLinks() {
   const c = SITE_CONFIG, o = [];
   if (c.email) o.push(`<a href="mailto:${c.email}">${c.email}</a>`);
@@ -549,31 +529,10 @@ $('legal-body').innerHTML = `
   <div><strong>Hébergeur :</strong> Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</div>
   <div><strong>Données personnelles :</strong> les informations des formulaires de devis et de candidature sont enregistrées (base Supabase) pour traiter votre demande, et uniquement pour cela. Les photos facultatives servent à l'étude technique. Les données sont conservées le temps nécessaire au suivi du devis ou de la candidature.</div>
   <div><strong>Vos droits :</strong> accès, rectification et suppression de vos données${SITE_CONFIG.email ? ` en écrivant à ${SITE_CONFIG.email}` : ''}.</div>`;
-function openLegal() { const l = $('legal-body'); l.classList.remove('hidden'); l.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
-$('toggle-legal').addEventListener('click', (e) => { e.preventDefault(); const l = $('legal-body'); if (l.classList.contains('hidden')) openLegal(); else l.classList.add('hidden'); });
-document.querySelectorAll('.open-legal').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openLegal(); }));
-// ===== Apparition au défilement, compteurs, menu actif =====
-function countUp(node) {
-  const end = +node.dataset.count, suf = node.dataset.suffix || '';
-  if (reduced) { node.textContent = end + suf; return; }
-  const t0 = performance.now(), dur = 1300;
-  (function step(t) { const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3))); node.textContent = v + suf; if (k < 1) requestAnimationFrame(step); })(t0);
-}
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(en.target);
-  }), { threshold:.15 });
-  document.querySelectorAll('.rv').forEach((n) => io.observe(n));
-  const links = {}; nav.querySelectorAll('a[href^="#"]').forEach((a) => { links[a.getAttribute('href').slice(1)] = a; });
-  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting && links[en.target.id]) { Object.values(links).forEach((a) => a.classList.remove('active')); links[en.target.id].classList.add('active'); }
-  }), { rootMargin:'-45% 0px -50% 0px' });
-  Object.keys(links).forEach((id) => { const s = $(id); if (s) spy.observe(s); });
-} else {
-  document.querySelectorAll('.rv').forEach((n) => n.classList.add('in')); document.querySelectorAll('[data-count]').forEach(countUp);
-}
-// ===== Devis : pack, étude et photos selon le pôle =====
+function openLegal() { const l = $('legal-body'); l.classList.remove('hidden'); }
+$('toggle-legal').addEventListener('click', (e) => { e.preventDefault(); $('legal-body').classList.toggle('hidden'); });
+document.querySelectorAll('.open-legal').forEach((a) => a.addEventListener('click', () => openLegal()));
+
 const serviceSelect = $('service-select'), packSelect = $('pack-select');
 function syncDevis() {
   const b = serviceSelect.value === 'Bornes électriques';
@@ -588,15 +547,14 @@ document.addEventListener('click', (e) => {
     serviceSelect.value = 'Bornes électriques'; packSelect.value = b.dataset.value; syncDevis();
     const ta = $('quote-message-textarea');
     if (!ta.value.trim()) ta.value = b.dataset.study === '1' ? `Demande d'étude et de devis pour le pack ${b.dataset.key}. Lieu, nombre de places, puissance disponible : ` : `Pack sélectionné : ${b.dataset.value}. `;
-    $('devis').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   }
 });
 $('postuler-irve').addEventListener('click', () => { posteSelect.value = 'Technicien IRVE'; syncSecteur(); $('a-nom').focus(); });
-// ===== Photos facultatives (8 Mo max) =====
+
 const MAX_BYTES = 8 * 1024 * 1024;
 const photoInputs = Array.from(document.querySelectorAll('.site-photo-input'));
 const updateCounter = () => { $('site-photos-counter').textContent = `${photoInputs.filter((i) => i.files && i.files[0]).length} / 4`; };
-const showFb = (node, ok, msg) => { node.textContent = msg; node.className = 'fb ' + (ok ? 'ok' : 'err'); node.scrollIntoView({ behavior:'smooth', block:'nearest' }); };
+const showFb = (node, ok, msg) => { node.textContent = msg; node.className = 'fb ' + (ok ? 'ok' : 'err'); };
 photoInputs.forEach((input, idx) => input.addEventListener('change', () => {
   const slot = input.closest('.slot'); slot.querySelector('.preview')?.remove();
   const file = input.files && input.files[0] ? input.files[0] : null;
@@ -619,7 +577,7 @@ async function uploadPhotos() {
   }
   return urls;
 }
-// ===== Devis -> table "devis" =====
+
 const GENERIC_ERR = 'L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.';
 $('quote-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -647,7 +605,7 @@ $('quote-form').addEventListener('submit', async (e) => {
   } catch (err) { console.error('Erreur envoi devis :', err); showFb(fb, false, GENERIC_ERR); }
   finally { btn.disabled = false; btn.textContent = label; }
 });
-// ===== Candidature -> table "candidatures" =====
+
 $('application-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target, fb = $('application-feedback'); fb.classList.add('hidden');
