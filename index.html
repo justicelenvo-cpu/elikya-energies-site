@@ -35,22 +35,18 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .light{background:var(--light);color:var(--black)}.light .lead,.light .muted{color:#555}
 .sec{padding:6rem 0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
 /* Apparition au défilement */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
-
 /* Illustrations et photos */
 .media{position:absolute;inset:0;background:#141414;overflow:hidden}
 .media svg{width:100%;height:100%;display:block}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
-
 /* Boutons */
 .btn{display:inline-block;padding:.85rem 1.7rem;border-radius:999px;border:1px solid currentColor;font:600 .9rem Inter,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:inherit;text-align:center;transition:transform .2s,background .2s,filter .2s}
 .btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}.light .btn:hover{background:rgba(0,0,0,.07)}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}.btn.main:hover{filter:brightness(.92)}
 .btn.sm{padding:.5rem 1.1rem;font-size:.8rem}.btn.full{width:100%;border-radius:6px}.btn:disabled{opacity:.6;cursor:wait;transform:none}
-
 /* Barre de progression et en-tête */
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
@@ -66,7 +62,6 @@ nav a:hover,nav a.active{opacity:1;color:var(--accent)}nav a.btn:hover{color:#ff
 nav{position:absolute;left:0;right:0;top:4.5rem;background:var(--black);display:none;border-bottom:1px solid var(--line)}
 nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.2rem}
 nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
-
 /* Bandeau : défilement rapide (3 s par image) */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
 .slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
@@ -90,12 +85,10 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 @keyframes fill{to{width:100%}}
 .scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
-
 /* Intro et valeurs */
 .values{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:3.5rem;border-top:1px solid var(--line);padding-top:2.5rem}
 .values b{font:800 1rem Archivo,sans-serif;color:var(--accent);display:block;margin-bottom:.6rem}
 .values h3{font-size:1.25rem;margin-bottom:.5rem}.values p{color:var(--grey);font-size:.95rem}
-
 /* Pôles */
 .pole{display:grid;min-height:36rem}
 @media(min-width:900px){.pole{grid-template-columns:1fr 1fr}.pole.rev .pic{order:2}}
@@ -107,7 +100,6 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .pts{list-style:none;padding:0;margin:1.75rem 0;display:grid;gap:.9rem}
 .pts li{padding-left:1.6rem;position:relative;font-size:.95rem}
 .pts li::before{content:"";position:absolute;left:0;top:.65rem;width:.8rem;height:2px;background:var(--accent)}
-
 /* Mosaïque */
 .mosaic-grid{display:grid;grid-template-columns:repeat(2,1fr)}
 @media(min-width:900px){.mosaic-grid{grid-template-columns:repeat(4,1fr)}}
@@ -115,12 +107,10 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .mosaic-item::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.05) 60%)}
 .mosaic-item .media img,.mosaic-item .media svg{transition:transform .6s,opacity .4s}.mosaic-item:hover .media img,.mosaic-item:hover .media svg{transform:scale(1.08)}
 .mosaic-caption{position:absolute;z-index:2;left:1.25rem;right:1.25rem;bottom:1.15rem;font:700 1rem Archivo,sans-serif;color:#fff}
-
 /* Chiffres */
 .nums{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:3rem}
 .nums strong{display:block;font:800 clamp(3rem,7vw,5rem) Archivo,sans-serif;line-height:1;color:var(--accent)}
 .nums span{color:#555;font-size:.95rem}
-
 /* Sélecteur et packs */
 .finder{margin-top:2.5rem;display:grid;gap:1rem}
 .finder h3{font-size:1.2rem}
@@ -139,11 +129,9 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}}
 .pack h3{font-size:1.8rem;font-weight:800}.pack p{color:var(--grey);font-size:.95rem}
 .pack dl{margin:0;display:grid;gap:.3rem;font-size:.9rem}.pack dt{display:inline;color:var(--grey)}.pack dd{display:inline;margin:0 0 0 .3rem}
 .pack .btn{margin-top:auto}
-
 /* Documents */
 .docs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:2.5rem}
 .doc{border:1px solid var(--line);border-radius:8px;padding:1.5rem;display:grid;gap:1rem;background:var(--dark)}
-
 /* Formulaires */
 .two{display:grid;gap:3rem}@media(min-width:900px){.two{grid-template-columns:5fr 7fr;align-items:start}}
 .card{background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:2rem}
@@ -171,14 +159,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .job ul{margin:0;padding-left:1.2rem;color:var(--grey);font-size:.95rem}
 .photo{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
 .contact a{margin-right:1.2rem;font-weight:600}
-
 footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
 footer .wrap{display:grid;gap:1.5rem}
 .footer-meta{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
 .legal{display:grid;gap:.6rem;max-width:50rem}.legal strong{color:#fff}
 #top-btn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:55;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
 #top-btn.show{opacity:1;visibility:visible;transform:none}
-
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition:none}
 .slide,.slide .media img,.slide .media svg,.pack,.btn{transition:none}.dots button.on i{animation:none;width:100%}.scroll-hint{animation:none}}
@@ -186,7 +172,6 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
 </head>
 <body>
 <div id="prog"></div>
-
 <header id="top">
   <div class="wrap bar">
     <a href="#accueil" class="brand"><img src="logo-elikya.png" alt="" onerror="this.style.display='none'" />Elikya Énergies</a>
@@ -204,10 +189,8 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
     <button id="menu-btn" type="button" class="btn sm" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
-
 <main>
 <section class="hero" id="accueil" aria-roledescription="carrousel" aria-label="Nos pôles d'activité"></section>
-
 <section class="sec" id="intro">
   <div class="wrap">
     <p class="eyebrow rv">Elikya Énergies</p>
@@ -216,9 +199,7 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
     <div class="values" id="values"></div>
   </div>
 </section>
-
 <div id="poles"></div>
-
 <section id="en-images" style="padding:0">
   <div class="wrap" style="padding:4rem 1.5rem 1.5rem">
     <p class="eyebrow rv">En images</p>
@@ -227,7 +208,6 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
   </div>
   <div class="mosaic-grid" id="mosaic-grid"></div>
 </section>
-
 <section class="sec light" id="chiffres">
   <div class="wrap">
     <p class="eyebrow rv">En bref</p>
@@ -235,7 +215,6 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
     <div class="nums" id="nums"></div>
   </div>
 </section>
-
 <section class="sec light" id="packs" style="padding-top:0">
   <div class="wrap" style="border-top:1px solid #ddd;padding-top:5rem">
     <p class="eyebrow rv">Bornes de recharge</p>
@@ -249,7 +228,6 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
     <div class="packs" id="packs-list"></div>
   </div>
 </section>
-
 <section class="sec hidden" id="docs-section">
   <div class="wrap">
     <p class="eyebrow">Documentation</p>
@@ -257,7 +235,6 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
     <div class="docs" id="docs-list"></div>
   </div>
 </section>
-
 <section class="sec" id="emploi">
   <div class="wrap">
     <p class="eyebrow rv">Recrutement</p>
@@ -266,7 +243,7 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
       <div style="display:grid;gap:1.5rem" class="rv">
         <article class="job">
           <h3 style="font-size:1.5rem">Technicien IRVE</h3>
-          <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France, réparties en 4 secteurs.</p>
+          <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France.</p>
           <ul><li>Rémunération : fixe + prime d'intervention</li><li>Carte carburant fournie</li></ul>
           <button type="button" id="postuler-irve" class="btn main sm" style="justify-self:start">Postuler à ce poste</button>
         </article>
@@ -293,7 +270,6 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
     </div>
   </div>
 </section>
-
 <section class="sec light" id="devis">
   <div class="wrap">
     <div class="two">
@@ -349,7 +325,6 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
   </div>
 </section>
 </main>
-
 <footer id="mentions">
   <div class="wrap">
     <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
@@ -359,33 +334,40 @@ html{scroll-behavior:auto}.rv,.slide .wrap>*{opacity:1;transform:none;transition
   </div>
 </footer>
 <button id="top-btn" type="button" aria-label="Retour en haut">↑</button>
-
 <script>
 // ===== À REMPLIR : un bloc vide reste masqué =====
-const SITE_CONFIG = { email:'', telephone:'', whatsapp:'', raisonSociale:'', siret:'', adresse:'', directeurPublication:'' };
-
+const SITE_CONFIG = {
+  email: 'contact@groupeelikiaenergie.com',
+  telephone: '+33 6 05 50 44 42',
+  whatsapp: '',
+  raisonSociale: '',
+  siret: '',
+  adresse: '',
+  directeurPublication: ''
+};
 // ===== Photos (Pexels, libres de droits). Pour utiliser vos propres photos : 'images/nom.jpg' =====
 const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
 const IMAGES = {
-  'hero-bornes': PX(9799991),       // voiture électrique branchée sur un parking extérieur
-  'hero-solaire': PX(356036),       // panneaux solaires sous un ciel bleu
-  'hero-eclairage': PX(3089470),    // rue le soir avec lampadaires allumés
-  'hero-maintenance': PX(257736),   // main d'électricien sur un tableau de disjoncteurs
-  'pole-bornes': PX(9800002),       // gros plan d'un véhicule branché sur une borne
-  'pole-solaire': PX(9875411),      // technicien posant des panneaux solaires sur un toit
-  'pole-eclairage': PX(1756957),    // parking éclairé de nuit
-  'pole-maintenance': PX(5767595),  // tableau électrique avec disjoncteurs
-  'pack-p1': PX(3846205),           // voiture blanche branchée, gros plan de la prise
-  'pack-p2': PX(9800006),           // borne de recharge extérieure en plein jour
-  'pack-p3': PX(9799740),           // voiture en charge avec d'autres véhicules en arrière-plan
-  'emploi': PX(9875418),            // installateur en lunettes de sécurité sur un toit
-  'devis': ''                       // vide : l'illustration « plan de bâtiment » s'affiche
+  'hero-bornes': PX(9799991),
+  'hero-solaire': PX(356036),
+  'hero-eclairage': PX(3089470),
+  'hero-maintenance': PX(257736),
+  'pole-bornes': PX(9800002),
+  'pole-solaire': PX(9875411),
+  'pole-eclairage': PX(1756957),
+  'pole-maintenance': PX(5767595),
+  'pack-p1': PX(3846205),
+  'pack-p2': PX(9800006),
+  'pack-p3': PX(9799740),
+  'emploi': PX(9875418),
+  'devis': ''
 };
-const SLIDE_SECONDS = 3;            // durée d'affichage de chaque image du bandeau (modifiable ici ET dans le CSS : .dots button.on i)
-const PACKS_DATA = {};    // { P1:{puissance:'',reseau:'',usage:'',tarif:''}, P2:{...}, P3:{...} }
-const DOCS_DATA = [];     // [{ titre:'Catalogue', fichier:'catalogue.pdf' }]
-const SECTEURS_DATA = {}; // { 'Secteur 1':'Régions ou départements…', ... } : le champ n'apparaît que s'il est rempli
-
+const SLIDE_SECONDS = 3;
+const PACKS_DATA = {};
+const DOCS_DATA = [];
+const SECTEURS_DATA = {
+  'France entière': 'Carte de la France — interventions partout en France'
+};
 // ===== Illustrations de secours (SVG) =====
 const AC = '#E07B1A';
 const sky = (a, b) => `<rect width='800' height='600' fill='${a}'/><rect y='430' width='800' height='170' fill='${b}'/>`;
@@ -395,6 +377,7 @@ const lamp = (x) => `<rect x='${x}' y='150' width='8' height='290' fill='#2b2f36
 const person = (x, y) => `<g transform='translate(${x} ${y})'><circle r='24' fill='#c58b62'/><path d='M-28 -4A28 24 0 0 1 28 -4Z' fill='#f2c200'/><rect x='-32' y='24' width='64' height='110' rx='16' fill='${AC}'/><rect x='-32' y='62' width='64' height='10' fill='#eee'/><rect x='-26' y='134' width='22' height='80' fill='#2b2f36'/><rect x='4' y='134' width='22' height='80' fill='#2b2f36'/></g>`;
 const grid = (x, y, w, h, cols, rows, fill, stroke) => { let s = ''; const cw = w / cols, rh = h / rows; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) s += `<rect x='${x + c * cw + 2}' y='${y + r * rh + 2}' width='${cw - 4}' height='${rh - 4}' fill='${fill}' stroke='${stroke}' stroke-width='2'/>`; return s; };
 const breakers = () => { let s = ''; for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) s += `<rect x='${372 + c * 38}' y='${160 + r * 120}' width='30' height='80' rx='4' fill='#e9e9e9'/><rect x='${380 + c * 38}' y='${170 + r * 120}' width='14' height='26' fill='${AC}'/>`; return s; };
+const franceMap = () => `<rect width='800' height='600' fill='#101822'/><circle cx='400' cy='300' r='220' fill='${AC}' opacity='.08'/><path d='M380 115 L445 135 L495 190 L565 215 L595 275 L555 345 L515 415 L455 465 L395 495 L325 465 L255 445 L215 385 L235 320 L275 265 L295 195 L340 140 Z' fill='#1c2838' stroke='${AC}' stroke-width='4'/><circle cx='400' cy='235' r='7' fill='${AC}'/><circle cx='330' cy='315' r='6' fill='#fff' opacity='.75'/><circle cx='485' cy='325' r='6' fill='#fff' opacity='.75'/><circle cx='395' cy='415' r='6' fill='#fff' opacity='.75'/><text x='400' y='545' text-anchor='middle' fill='#e5e7eb' font-family='Archivo,sans-serif' font-size='24' font-weight='700'>FRANCE ENTIÈRE</text>`;
 const SCENES = {
   bornes: () => sky('#14202e', '#1f2630') + `<circle cx='650' cy='110' r='60' fill='#f5b25a' opacity='.35'/>` + column(150, 230, 1.4) + car(380, 330, '#cfd6de') + `<path d='M237 345C290 460 360 430 395 400' fill='none' stroke='${AC}' stroke-width='7'/>`,
   solaire: () => sky('#8ec9f0', '#6a8f5b') + `<circle cx='680' cy='90' r='50' fill='#ffd45c'/><rect x='180' y='300' width='440' height='170' fill='#eadfc8'/><polygon points='140,300 400,150 660,300' fill='#4a3f3a'/>` + grid(290, 232, 220, 66, 4, 2, '#1f3b63', '#8fb4d9') + `<rect x='370' y='380' width='60' height='90' fill='#7a5a3c'/><rect x='230' y='350' width='70' height='60' fill='#9fc3d9'/><rect x='500' y='350' width='70' height='60' fill='#9fc3d9'/>`,
@@ -403,7 +386,7 @@ const SCENES = {
   p1: () => sky('#cfe3f0', '#9aa39a') + `<rect width='800' height='430' fill='#e7e2d8'/><rect x='420' y='110' width='340' height='320' fill='#c9c3b6'/><path d='M420 190H760M420 270H760M420 350H760' stroke='#b4ae9f' stroke-width='3'/><rect x='300' y='220' width='70' height='110' rx='10' fill='#fff' stroke='#ccc' stroke-width='3'/><circle cx='335' cy='262' r='9' fill='${AC}'/>` + car(430, 360, '#9bb0c4') + `<path d='M335 330C340 420 400 430 450 410' fill='none' stroke='${AC}' stroke-width='6'/>`,
   p2: () => sky('#bfe0f5', '#6b6f75') + `<rect y='170' width='800' height='260' fill='#d8d4cc'/><rect y='170' width='800' height='34' fill='${AC}'/><rect x='80' y='250' width='260' height='180' fill='#9fc3d9' opacity='.7'/>` + column(400, 240, 1.2) + car(500, 345, '#7b8fa6') + `<path d='M470 330C500 440 540 430 560 405' fill='none' stroke='${AC}' stroke-width='6'/>`,
   p3: () => sky('#c5def0', '#5f646b') + car(110, 360, '#7b8fa6') + car(470, 360, '#cfd6de') + column(70, 250, 1.05) + column(230, 250, 1.05) + column(390, 250, 1.05) + column(550, 250, 1.05),
-  emploi: () => sky('#cfe3f0', '#8a8f96') + person(240, 240) + person(360, 250) + column(520, 230, 1.3),
+  emploi: () => franceMap(),
   devis: () => `<defs><pattern id='bp' width='40' height='40' patternUnits='userSpaceOnUse'><path d='M40 0H0V40' fill='none' stroke='#2b5e94' stroke-width='1'/></pattern></defs><rect width='800' height='600' fill='#0f3a66'/><rect width='800' height='600' fill='url(#bp)'/><rect x='140' y='110' width='520' height='340' fill='none' stroke='#cfe3f7' stroke-width='4'/><path d='M140 280H420M420 110V450M540 280H660' fill='none' stroke='#cfe3f7' stroke-width='3'/><path d='M560 540A80 70 0 0 1 720 540Z' fill='#f2c200'/><rect x='540' y='536' width='200' height='16' rx='8' fill='#d9a800'/>`
 };
 function media(scene, imgKey, alt) {
@@ -420,7 +403,6 @@ function media(scene, imgKey, alt) {
   }
   return d;
 }
-
 // ===== Contenu =====
 const POLES = [
   { id:'bornes', service:'Bornes électriques', label:'Pôle bornes', titre:'Bornes de recharge pour véhicules électriques', hero:'Bornes de recharge.', accroche:'Du pack résidentiel aux grosses bornes sur étude.',
@@ -451,21 +433,18 @@ const FINDER = [['Ma maison ou mon garage','P1'],['Un commerce ou un supermarch�
 const VALUES = [
   ['01','5 m de câble offerts sur le pack P1','Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
   ['02','Des grosses bornes sur étude','Pour les supermarchés et grands sites, nous étudions votre site puis établissons un devis.'],
-  ['03','Partout en France','Nos interventions sont organisées en 4 secteurs.'],
+  ['03','Partout en France','Interventions partout en France.'],
   ['04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
 ];
-const NUMS = [[4,'','pôles d\'activité'],[3,'','types de bornes (P1, P2, P3)'],[5,' m','de câble offerts sur le pack P1'],[4,'','secteurs en France']];
-
+const NUMS = [[4,'','pôles d\'activité'],[3,'','types de bornes (P1, P2, P3)'],[5,' m','de câble offerts sur le pack P1'],['100','%','partout en France']];
 // ===== SUPABASE (protégé : le site fonctionne même si le script est bloqué) =====
 const SUPABASE_URL = 'https://ghjqhtqqlkmtdhkgzrxw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_xV3RAtbp-72d4HD9CnVglQ_trTODKF4';
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('year').textContent = new Date().getFullYear();
-
 // ===== En-tête, progression, retour en haut, menu =====
 const header = $('top'), nav = $('nav'), menuBtn = $('menu-btn'), prog = $('prog'), topBtn = $('top-btn');
 function onScroll() {
@@ -478,7 +457,6 @@ window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
 topBtn.addEventListener('click', () => scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }));
 menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
-
 // ===== Bandeau : défilement rapide des 4 images =====
 const hero = $('accueil');
 POLES.forEach((p, i) => {
@@ -508,7 +486,6 @@ let x0 = null;
 hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive:true });
 hero.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
 document.addEventListener('keydown', (e) => { if (scrollY < innerHeight * .8 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(cur + (e.key === 'ArrowRight' ? 1 : -1)); });
-
 // ===== Valeurs, pôles, mosaïque, chiffres =====
 VALUES.forEach(([n, t, d], i) => $('values').appendChild(el('div', 'rv', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`)).style.setProperty('--d', (i * .1) + 's'));
 NUMS.forEach(([n, suf, t], i) => { const d = el('div', 'rv', `<strong data-count="${n}" data-suffix="${suf}">0${suf}</strong><span>${t}</span>`); d.style.setProperty('--d', (i * .1) + 's'); $('nums').appendChild(d); });
@@ -521,7 +498,6 @@ POLES.forEach((p, i) => {
   const tile = el('a', 'mosaic-item'); tile.href = '#' + p.id;
   tile.append(media(p.id, 'pole-' + p.id, p.alt), el('span', 'mosaic-caption', p.titre)); $('mosaic-grid').appendChild(tile);
 });
-
 // ===== Packs et sélecteur =====
 PACK_ITEMS.forEach((it, i) => {
   const info = PACKS_DATA[it.key] || {};
@@ -544,11 +520,9 @@ FINDER.forEach(([label, key]) => {
   });
   $('choices').appendChild(b);
 });
-
 // ===== Emploi, devis : visuels =====
-$('emploi-media').appendChild(media('emploi', 'emploi', 'Installateur en tenue de sécurité sur un chantier'));
+$('emploi-media').appendChild(media('emploi', 'emploi', 'Carte de la France — interventions partout en France'));
 $('devis-media').appendChild(media('devis', 'devis', 'Plan de bâtiment et casque de chantier'));
-
 // ===== Documents et secteurs =====
 if (DOCS_DATA.length) { $('docs-section').classList.remove('hidden'); DOCS_DATA.forEach((d) => $('docs-list').appendChild(el('div', 'doc', `<h3 style="font-size:1.1rem">${d.titre}</h3><a class="btn sm" href="${d.fichier}" download>Télécharger</a>`))); }
 const hasSecteurs = Object.keys(SECTEURS_DATA).length > 0;
@@ -558,7 +532,6 @@ if (hasSecteurs) {
 }
 function syncSecteur() { const show = hasSecteurs && posteSelect.value === 'Technicien IRVE'; secteurWrap.classList.toggle('hidden', !show); secteurSelect.required = show; }
 posteSelect.addEventListener('change', syncSecteur); syncSecteur();
-
 // ===== Contact et mentions légales =====
 function contactLinks() {
   const c = SITE_CONFIG, o = [];
@@ -579,7 +552,6 @@ $('legal-body').innerHTML = `
 function openLegal() { const l = $('legal-body'); l.classList.remove('hidden'); l.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
 $('toggle-legal').addEventListener('click', (e) => { e.preventDefault(); const l = $('legal-body'); if (l.classList.contains('hidden')) openLegal(); else l.classList.add('hidden'); });
 document.querySelectorAll('.open-legal').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openLegal(); }));
-
 // ===== Apparition au défilement, compteurs, menu actif =====
 function countUp(node) {
   const end = +node.dataset.count, suf = node.dataset.suffix || '';
@@ -601,7 +573,6 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.rv').forEach((n) => n.classList.add('in')); document.querySelectorAll('[data-count]').forEach(countUp);
 }
-
 // ===== Devis : pack, étude et photos selon le pôle =====
 const serviceSelect = $('service-select'), packSelect = $('pack-select');
 function syncDevis() {
@@ -621,7 +592,6 @@ document.addEventListener('click', (e) => {
   }
 });
 $('postuler-irve').addEventListener('click', () => { posteSelect.value = 'Technicien IRVE'; syncSecteur(); $('a-nom').focus(); });
-
 // ===== Photos facultatives (8 Mo max) =====
 const MAX_BYTES = 8 * 1024 * 1024;
 const photoInputs = Array.from(document.querySelectorAll('.site-photo-input'));
@@ -649,7 +619,6 @@ async function uploadPhotos() {
   }
   return urls;
 }
-
 // ===== Devis -> table "devis" =====
 const GENERIC_ERR = 'L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.';
 $('quote-form').addEventListener('submit', async (e) => {
@@ -678,7 +647,6 @@ $('quote-form').addEventListener('submit', async (e) => {
   } catch (err) { console.error('Erreur envoi devis :', err); showFb(fb, false, GENERIC_ERR); }
   finally { btn.disabled = false; btn.textContent = label; }
 });
-
 // ===== Candidature -> table "candidatures" =====
 $('application-form').addEventListener('submit', async (e) => {
   e.preventDefault();
