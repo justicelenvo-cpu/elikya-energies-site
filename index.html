@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance</title>
-<meta name="description" content="Elikya Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique." />
+<meta name="description" content="Elikya Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique. Interventions partout en France." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.groupeelikiaenergie.com/" />
 <meta property="og:type" content="website" />
@@ -15,45 +15,59 @@
 <meta name="twitter:card" content="summary" />
 <link rel="icon" type="image/png" href="/logo-elikya.png" />
 <link rel="apple-touch-icon" href="/logo-elikya.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Elikya Énergies","url":"https://www.groupeelikiaenergie.com/","logo":"https://www.groupeelikiaenergie.com/logo-elikya.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--accent:#B45309;--black:#0A0A0A;--dark:#141414;--light:#F3F3F1;--line:#2A2A2A;--grey:#9A9A9A}
+:root{--accent:#B45309;/* À remplacer par la couleur exacte du logo */--black:#0A0A0A;--dark:#141414;--light:#F3F3F1;--line:#2A2A2A;--grey:#9A9A9A}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;scroll-behavior:auto}
+html{scroll-padding-top:5rem}
 body{font-family:Inter,system-ui,sans-serif;background:var(--black);color:#fff;line-height:1.6}
 main,section,.pole,.wrap{max-width:100%;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
 .hidden{display:none!important}
-.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:"";width:2rem;height:2px;background:var(--accent)}
 .big{font-size:clamp(2rem,5vw,3.6rem);font-weight:800}
 .lead{font-size:1.05rem;color:var(--grey);max-width:42rem;margin-top:1.25rem}
 .light{background:var(--light);color:var(--black)}.light .lead,.light .muted{color:#555}
 .sec{padding:6rem 0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.view:not(.hidden){animation:vin .45s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(12px)}}
+
+/* Apparition au défilement */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* Photos et illustrations */
 .media{position:absolute;inset:0;background:#141414;overflow:hidden}
 .media svg{width:100%;height:100%;display:block}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+
+/* Boutons */
 .btn{display:inline-block;padding:.85rem 1.7rem;border-radius:999px;border:1px solid currentColor;font:600 .9rem Inter,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:inherit;text-align:center;transition:transform .2s,background .2s,filter .2s}
 .btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}.light .btn:hover{background:rgba(0,0,0,.07)}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}.btn.main:hover{filter:brightness(.92)}
 .btn.sm{padding:.5rem 1.1rem;font-size:.8rem}.btn.full{width:100%;border-radius:6px}.btn:disabled{opacity:.6;cursor:wait;transform:none}
 .actions{display:flex;flex-wrap:wrap;gap:.8rem}
-#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:70}
 
-/* En-tête */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
+/* En-tête (se masque en descendant, réapparaît en remontant) */
+header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,transform .35s}
 header.solid{background:rgba(10,10,10,.97);border-bottom:1px solid var(--line)}
+header.hide{transform:translateY(-100%)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif}
 .brand img{height:2.4rem;width:auto}
 nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;align-items:center}
 nav a{text-decoration:none;font-size:.85rem;font-weight:500;opacity:.9;transition:color .2s}
-nav a:hover,nav a.active{opacity:1;color:var(--accent)}nav a.btn:hover{color:#fff}nav a.btn.active{color:#fff}
+nav a:hover,nav a.active{opacity:1;color:var(--accent)}nav a.btn:hover,nav a.btn.active{color:#fff}
 #menu-btn{display:none}
 @media(max-width:1080px){#menu-btn{display:inline-block}
 nav{position:absolute;left:0;right:0;top:4.5rem;background:var(--black);display:none;border-bottom:1px solid var(--line)}
@@ -64,8 +78,13 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav l
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
 .slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto}
-.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.3))}
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.3))}
+.slide .media{transform:scale(1.1);transition:transform 4.5s ease-out}
+.slide.on .media{transform:scale(1)}
 .slide .wrap{position:relative;z-index:2;padding-bottom:9rem;width:100%}
+.slide .wrap>*{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.slide.on .wrap>*{opacity:1;transform:none}
+.slide.on .wrap>:nth-child(2){transition-delay:.1s}.slide.on .wrap>:nth-child(3){transition-delay:.2s}.slide.on .wrap>:nth-child(4){transition-delay:.3s}
 .slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
 .slide p.lead{color:#e5e5e5}
 .slide .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
@@ -76,29 +95,59 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav l
 .dots button.on i{animation:fill 3s linear forwards}
 .hero:hover .dots button.on i{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
-.scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl}
+.scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
 
-/* Accueil : valeurs, cartes des pôles, chiffres */
+/* Valeurs, pour qui, pôles */
 .values{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:3.5rem;border-top:1px solid var(--line);padding-top:2.5rem}
 .values b{font:800 1rem Archivo,sans-serif;color:var(--accent);display:block;margin-bottom:.6rem}
 .values h3{font-size:1.25rem;margin-bottom:.5rem}.values p{color:var(--grey);font-size:.95rem}
+.who{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:2.5rem}
+.whoc{background:#fff;border:1px solid #ddd;border-top:4px solid var(--accent);border-radius:8px;padding:1.8rem;display:grid;gap:.8rem;align-content:start;transition:transform .25s,box-shadow .25s}
+.whoc:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.whoc h3{font-size:1.3rem}.whoc p{color:#555;font-size:.95rem}.whoc a{color:var(--accent);font-weight:600;text-decoration:none;font-size:.9rem}
 .pcards{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:2.5rem}
 .pcard{display:flex;flex-direction:column;background:var(--dark);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s}
-.pcard:hover{transform:translateY(-4px);border-color:var(--accent)}
+.pcard:hover{transform:translateY(-5px);border-color:var(--accent)}
 .pcard-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pcard-media .media{transition:transform .6s}.pcard:hover .pcard-media .media{transform:scale(1.06)}
 .pcard-body{padding:1.4rem;display:grid;gap:.6rem;flex:1;align-content:start}
 .pcard-body h3{font-size:1.2rem}.pcard-body p{color:var(--grey);font-size:.92rem}
 .pcard-body .more{color:var(--accent);font-weight:600;font-size:.88rem;margin-top:.4rem}
+
+/* Méthode en 4 étapes */
+.steps{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:3rem;list-style:none;padding:0}
+.step{position:relative;padding-top:3.6rem}
+.step::before{content:attr(data-n);position:absolute;top:0;left:0;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 1rem Archivo,sans-serif;z-index:1}
+.step::after{content:"";position:absolute;top:1.3rem;left:3.1rem;right:-1.2rem;height:2px;background:var(--accent);opacity:.4;transform:scaleX(0);transform-origin:left;transition:transform .9s ease .4s}
+.step.in::after{transform:scaleX(1)}.step:last-child::after{display:none}
+.step h3{font-size:1.15rem;margin-bottom:.4rem}.step p{color:#555;font-size:.93rem}
+
+/* Chiffres */
 .nums{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:3rem}
 .nums strong{display:block;font:800 clamp(3rem,7vw,5rem) Archivo,sans-serif;line-height:1;color:var(--accent)}
-.nums span{color:#555;font-size:.95rem}
+.nums span{color:var(--grey);font-size:.95rem}.light .nums span{color:#555}
+
+/* FAQ */
+.faq{margin-top:2.5rem;max-width:52rem;border-top:1px solid #ccc}
+.faq details{border-bottom:1px solid #ccc}
+.faq summary{list-style:none;cursor:pointer;padding:1.3rem 3rem 1.3rem 0;font:700 1.05rem Archivo,Inter,sans-serif;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--accent);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq .ans{padding:0 3rem 1.4rem 0;color:#444;font-size:.97rem;animation:vin .3s ease}
+
+/* Bandeau d'appel */
+.band{background:var(--accent);color:#fff;padding:4.5rem 0}
+.band .big{max-width:22ch}.band .btn{border-color:#fff}
+.band .btn.main{background:#fff;color:var(--accent);border-color:#fff}.band .btn:hover{background:rgba(255,255,255,.18)}.band .btn.main:hover{background:#fff;filter:none}
 
 /* Sous-sections isolées */
 .sub{min-height:100vh;min-height:100svh;padding:4.5rem 0 4rem}
 .sub .page{padding-top:2.5rem}
 .sub.light{background:var(--light);color:var(--black)}
 .back{align-self:flex-start;margin-bottom:2rem}
-.pole{display:grid;min-height:calc(100svh - 4.5rem)}
+.pole{display:grid;min-height:calc(100svh - 8.5rem)}
 @media(min-width:900px){.pole{grid-template-columns:1fr 1fr}.pole.rev .pic{order:2}}
 .pic{position:relative;min-height:22rem;overflow:hidden}
 .txt{padding:3rem 1.5rem;display:flex;flex-direction:column;justify-content:center;max-width:40rem}
@@ -107,17 +156,20 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav l
 .pts{list-style:none;padding:0;margin:1.75rem 0;display:grid;gap:.9rem}
 .pts li{padding-left:1.6rem;position:relative;font-size:.95rem}
 .pts li::before{content:"";position:absolute;left:0;top:.65rem;width:.8rem;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.6rem;font-size:.85rem}
+.chips b{color:var(--accent);margin-right:.3rem}
+.chips span{border:1px solid currentColor;border-radius:999px;padding:.25rem .8rem;opacity:.85}
 
 /* Packs */
-.finder{margin-top:2.5rem;display:grid;gap:1rem}
-.finder h3{font-size:1.2rem}
+.finder{margin-top:2.5rem;display:grid;gap:1rem}.finder h3{font-size:1.2rem}
 .choices{display:flex;flex-wrap:wrap;gap:.7rem}
 .choices button{padding:.7rem 1.2rem;border-radius:999px;border:1px solid #bbb;background:#fff;font:500 .9rem Inter,sans-serif;cursor:pointer;transition:all .2s}
 .choices button:hover{border-color:var(--accent)}
 .choices button[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
-.finder-result{background:#fff;border:1px solid #ddd;border-left:4px solid var(--accent);border-radius:6px;padding:1.1rem 1.25rem;display:grid;gap:.8rem;justify-items:start}
+.finder-result{background:#fff;border:1px solid #ddd;border-left:4px solid var(--accent);border-radius:6px;padding:1.1rem 1.25rem;display:grid;gap:.8rem;justify-items:start;animation:vin .3s ease}
 .packs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:2.5rem}
-.pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pack:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
 .pack.pick{outline:3px solid var(--accent);outline-offset:3px}
 .pack-media{position:relative;aspect-ratio:4/3;overflow:hidden}
 .pack-body{padding:1.75rem;display:flex;flex-direction:column;gap:1rem;flex:1}
@@ -134,17 +186,18 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav l
 .light .card{background:#fff;border-color:#ddd}
 form{display:grid;gap:1rem}.row{display:grid;gap:1rem}@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
 label.l{display:block;font-size:.85rem;font-weight:600;margin-bottom:.3rem}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:.7rem .85rem;border-radius:6px;border:1px solid #444;background:#1b1b1b;color:#fff;font:inherit}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:.7rem .85rem;border-radius:6px;border:1px solid #444;background:#1b1b1b;color:#fff;font:inherit;transition:border-color .2s,box-shadow .2s}
 .light input[type=text],.light input[type=email],.light input[type=tel],.light select,.light textarea{background:#fff;color:#111;border-color:#ccc}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,83,9,.2)}
 .consent{display:flex;gap:.6rem;font-size:.8rem;color:var(--grey);align-items:flex-start}.consent input{margin-top:.25rem}
 .light .consent{color:#555}
-.fb{font-size:.9rem;padding:.8rem;border-radius:6px;border:1px solid}
+.fb{font-size:.9rem;padding:.8rem;border-radius:6px;border:1px solid;animation:vin .3s ease}
 .fb.ok{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}.fb.err{background:#fef2f2;color:#991b1b;border-color:#fca5a5}
-.study-note{font-size:.85rem;padding:.75rem .9rem;border-radius:6px;border:1px solid var(--accent);background:rgba(180,83,9,.1)}
+.study-note{font-size:.85rem;padding:.75rem .9rem;border-radius:6px;border:1px solid var(--accent);background:rgba(180,83,9,.1);animation:vin .3s ease}
 .photos{border:1px solid #ccc;border-radius:6px;padding:1rem;display:grid;gap:.75rem}
 .pgrid{display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr)}@media(min-width:640px){.pgrid{grid-template-columns:repeat(4,1fr)}}
-.slot{position:relative;min-height:6rem;border:1px dashed #888;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fafafa}
+.slot{position:relative;min-height:6rem;border:1px dashed #888;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fafafa;transition:border-color .2s}
+.slot:hover{border-color:var(--accent)}
 .slot label{cursor:pointer;width:100%;height:100%;padding:.8rem;font-size:.8rem;display:flex;align-items:center;justify-content:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .preview{position:absolute;inset:0;background:#fff;border:1px solid #111;border-radius:6px;padding:.4rem;display:flex;flex-direction:column;justify-content:space-between}
@@ -154,21 +207,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .job ul{margin:0;padding-left:1.2rem;color:var(--grey);font-size:.95rem}
 .photo{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
 
-/* Contactez-nous */
+/* Contact, mentions, pied de page */
 .clist{display:grid;gap:1rem;margin-top:2.5rem;max-width:34rem}
-.clist a{display:grid;gap:.15rem;padding:1.1rem 1.3rem;border:1px solid #ddd;border-radius:8px;background:#fff;text-decoration:none;transition:border-color .2s}
-.clist a:hover{border-color:var(--accent)}
+.clist a{display:grid;gap:.15rem;padding:1.1rem 1.3rem;border:1px solid #ddd;border-radius:8px;background:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
+.clist a:hover{border-color:var(--accent);transform:translateX(4px)}
 .clist small{color:#666;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
 .clist strong{font-size:1.15rem;color:var(--black)}
-
-/* Mentions légales et pied de page */
 .legal{display:grid;gap:.9rem;max-width:50rem;color:var(--grey);font-size:.95rem;margin-top:2rem}.legal strong{color:#fff}
 footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
 footer .wrap{display:grid;gap:1.5rem}
-.footer-meta{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
-#top-btn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:55;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
+.flinks{display:flex;flex-wrap:wrap;gap:1.2rem}.flinks a{text-decoration:none}.flinks a:hover{color:#fff}
+.footer-meta{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
+#fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:55;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#top-btn{position:fixed;right:1.2rem;bottom:4.8rem;z-index:55;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);background:#1b1b1b;color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
 #top-btn.show{opacity:1;visibility:visible;transform:none}
-@media(prefers-reduced-motion:reduce){.slide,.btn,.pcard{transition:none}.dots button.on i{animation:none;width:100%}}
+@media(prefers-reduced-motion:reduce){
+.rv,.slide .wrap>*{opacity:1;transform:none;transition:none}.view:not(.hidden){animation:none}
+.slide,.slide .media,.btn,.pcard,.pack,.whoc{transition:none}.dots button.on i{animation:none;width:100%}.scroll-hint{animation:none}.step::after{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -195,42 +250,74 @@ footer .wrap{display:grid;gap:1.5rem}
 
 <main>
 
-<!-- ACCUEIL (seule page qui défile sur plusieurs sections) -->
+<!-- ACCUEIL -->
 <div class="view" data-view="accueil">
   <section class="hero" id="accueil" aria-roledescription="carrousel" aria-label="Nos pôles d'activité"></section>
 
   <section class="sec" id="intro">
     <div class="wrap">
-      <p class="eyebrow">Elikya Énergies</p>
-      <h2 class="big" style="max-width:20ch">L'énergie qui s'installe, se branche et s'entretient.</h2>
-      <p class="lead">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage extérieur et d'entrepôts, puis nous assurons le suivi et la maintenance électrique des installations.</p>
+      <p class="eyebrow rv">Elikya Énergies</p>
+      <h2 class="big rv" style="max-width:20ch;--d:.08s">L'énergie qui s'installe, se branche et s'entretient.</h2>
+      <p class="lead rv" style="--d:.16s">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage extérieur et d'entrepôts, puis nous assurons le suivi et la maintenance électrique des installations.</p>
       <div class="values" id="values"></div>
     </div>
   </section>
 
-  <section class="sec" id="poles-home" style="padding-top:0">
+  <section class="sec light" id="pourqui">
     <div class="wrap">
-      <p class="eyebrow">Nos pôles</p>
-      <h2 class="big">Nos 4 univers d'intervention</h2>
-      <p class="lead">Cliquez sur un pôle pour en savoir plus.</p>
+      <p class="eyebrow rv">Pour qui</p>
+      <h2 class="big rv" style="--d:.08s">Une solution pour chaque site.</h2>
+      <div class="who" id="who"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="poles-home">
+    <div class="wrap">
+      <p class="eyebrow rv">Nos pôles</p>
+      <h2 class="big rv" style="--d:.08s">Nos 4 univers d'intervention</h2>
+      <p class="lead rv" style="--d:.16s">Cliquez sur un pôle pour en savoir plus.</p>
       <div class="pcards" id="pcards"></div>
     </div>
   </section>
 
-  <section class="sec light" id="chiffres">
+  <section class="sec light" id="methode">
     <div class="wrap">
-      <p class="eyebrow">En bref</p>
-      <h2 class="big">Du pack résidentiel aux grosses bornes sur étude.</h2>
+      <p class="eyebrow rv">Notre méthode</p>
+      <h2 class="big rv" style="--d:.08s">Un projet, quatre étapes.</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="chiffres">
+    <div class="wrap">
+      <p class="eyebrow rv">En bref</p>
+      <h2 class="big rv" style="--d:.08s">Du pack résidentiel aux grosses bornes sur étude.</h2>
       <div class="nums" id="nums"></div>
-      <div class="actions" style="margin-top:2.5rem">
+      <div class="actions rv" style="margin-top:2.5rem">
         <a class="btn main" href="#packs">Voir les packs de bornes</a>
         <a class="btn" href="#devis">Demander un devis</a>
       </div>
     </div>
   </section>
+
+  <section class="sec light" id="faq">
+    <div class="wrap">
+      <p class="eyebrow rv">Questions fréquentes</p>
+      <h2 class="big rv" style="--d:.08s">Vos questions, nos réponses.</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="big rv">Un projet ? Parlons-en.</h2>
+      <p class="rv" style="margin:1.2rem 0 2rem;max-width:40rem;opacity:.92;--d:.1s">Décrivez-nous votre besoin : nous étudions votre demande et revenons vers vous avec une proposition.</p>
+      <div class="actions rv" style="--d:.2s"><a class="btn main" href="#devis">Demander un devis</a><a class="btn" href="#contact">Contactez-nous</a></div>
+    </div>
+  </section>
 </div>
 
-<!-- PAGES DES PÔLES (générées par le script : bornes, solaire, éclairage, maintenance) -->
+<!-- PAGES DES PÔLES (générées par le script) -->
 <div id="pole-pages"></div>
 
 <!-- PACKS -->
@@ -288,7 +375,7 @@ footer .wrap{display:grid;gap:1.5rem}
   </div>
 </section>
 
-<!-- DEVIS : « Parlez-nous de votre projet » (sans coordonnées de contact) -->
+<!-- DEVIS (sans coordonnées de contact) -->
 <section class="view sub light hidden" data-view="devis">
   <div class="wrap page">
     <a class="btn sm back" href="#accueil">← Retour à l'accueil</a>
@@ -345,7 +432,7 @@ footer .wrap{display:grid;gap:1.5rem}
   </div>
 </section>
 
-<!-- CONTACTEZ-NOUS : seul endroit du site (avec les mentions légales) où figurent les coordonnées -->
+<!-- CONTACTEZ-NOUS (seul endroit, avec les mentions légales, où figurent les coordonnées) -->
 <section class="view sub light hidden" data-view="contact">
   <div class="wrap page">
     <a class="btn sm back" href="#accueil">← Retour à l'accueil</a>
@@ -369,14 +456,14 @@ footer .wrap{display:grid;gap:1.5rem}
 
 </main>
 
-<!-- Pied de page : visible uniquement sur l'accueil -->
 <footer id="site-footer">
   <div class="wrap">
     <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
-    <div><a class="btn main sm" href="#contact">Contactez-nous</a></div>
+    <div class="flinks"><a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a><a href="#faq">Questions fréquentes</a><a href="#contact">Contactez-nous</a></div>
     <div class="footer-meta"><a href="#mentions">Mentions légales</a><span>© <span id="year"></span> Elikya Énergies</span></div>
   </div>
 </footer>
+<a id="fab" class="btn main sm" href="#devis">Demander un devis</a>
 <button id="top-btn" type="button" aria-label="Retour en haut">↑</button>
 
 <script>
@@ -391,9 +478,9 @@ const SITE_CONFIG = {
   directeurPublication: ''
 };
 
-// ===== PHOTOS : à déposer à la RACINE du dépôt GitHub (à côté de index.html), exactement avec ces noms =====
-// hero-* : bandeau de l'accueil uniquement.  pole-* : cartes de l'accueil et pages des pôles.
-// Si un fichier manque, une illustration dessinée s'affiche à la place (jamais d'icône cassée).
+// ===== PHOTOS : à déposer à la RACINE du dépôt GitHub (à côté de index.html), avec exactement ces noms =====
+// hero-* : bandeau de l'accueil.  pole-* : cartes de l'accueil et pages des pôles.
+// Si un fichier manque, une illustration dessinée s'affiche à la place.
 const IMAGES = {
   'hero-bornes': 'hero-bornes.jpg',
   'hero-solaire': 'hero-solaire.jpg',
@@ -437,7 +524,6 @@ const SCENES = {
   emploi: () => franceMap(),
   devis: () => `<rect width='800' height='600' fill='#f4efe6'/><rect x='110' y='95' width='580' height='390' rx='8' fill='#fffdf9' stroke='#2b3440' stroke-width='4'/><path d='M320 125 L395 150 L455 210 L535 235 L565 305 L515 385 L445 435 L355 450 L275 415 L220 350 L245 275 L285 205 Z' fill='#e6dfd1' stroke='#2b3440' stroke-width='3'/><circle cx='390' cy='240' r='7' fill='${AC}'/><circle cx='315' cy='315' r='6' fill='#2b3440'/><circle cx='475' cy='325' r='6' fill='#2b3440'/><path d='M530 465A85 72 0 0 1 700 465Z' fill='#f2c200' stroke='#b48200' stroke-width='3'/><rect x='510' y='461' width='210' height='16' rx='8' fill='#d9a800'/>`
 };
-// Affiche l'illustration, puis la photo par-dessus si le fichier existe (essaie aussi .jpeg, .png, .webp)
 function media(scene, imgKey, alt) {
   const d = document.createElement('div');
   d.className = 'media'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', alt);
@@ -457,16 +543,16 @@ function media(scene, imgKey, alt) {
 // ===== Contenu =====
 const POLES = [
   { id:'bornes', service:'Bornes électriques', label:'Pôle bornes', titre:'Bornes de recharge pour véhicules électriques', hero:'Bornes de recharge.', accroche:'Du pack résidentiel aux grosses bornes sur étude.',
-    alt:'Borne de recharge branchée à une voiture électrique',
+    alt:'Borne de recharge branchée à une voiture électrique', pour:['Particuliers','Commerces','Parkings d\'entreprise'],
     points:['Pack P1 résidentiel avec différentiel, disjoncteur et 5 m de câble offerts','Packs P2 et P3 pour sites à forte fréquentation : étude préalable puis devis','Pose avec protection électrique dédiée'] },
   { id:'solaire', service:'Panneaux solaires', label:'Pôle solaire', titre:'Panneaux solaires photovoltaïques', hero:'Énergie solaire.', accroche:'Dimensionnement et pose pour toitures et sites d\'activité.',
-    alt:'Panneaux solaires sous un ciel bleu',
+    alt:'Panneaux solaires sous un ciel bleu', pour:['Maisons','Locaux commerciaux','Sites industriels'],
     points:['Maisons, locaux commerciaux et sites industriels','Dimensionnement du système selon le bâtiment','Pose sur toitures résidentielles et bâtiments'] },
   { id:'eclairage', service:'Éclairage public et des entrepôts', label:'Pôle éclairage', titre:'Éclairage extérieur et d\'entrepôts', hero:'Éclairage.', accroche:'Voies, abords, quais et grands volumes.',
-    alt:'Éclairage extérieur éclairant une voie et des bâtiments',
+    alt:'Éclairage extérieur éclairant une voie et des bâtiments', pour:['Collectivités','Entrepôts','Zones d\'activité'],
     points:['Voies et espaces publics','Quais, zones de manœuvre et allées d\'entrepôts','Éclairage extérieur et surfaces de stockage'] },
   { id:'maintenance', service:'Maintenance technique', label:'Pôle maintenance', titre:'Maintenance électrique', hero:'Maintenance.', accroche:'Contrôle, dépannage et suivi sur site.',
-    alt:'Technicien devant une installation électrique',
+    alt:'Technicien devant une installation électrique', pour:['Tous sites équipés','Installations existantes'],
     points:['Inspection et contrôle des protections','Remise en état et dépannage','Suivi régulier des équipements énergétiques'] }
 ];
 const PACK_ITEMS = [
@@ -487,7 +573,28 @@ const VALUES = [
   ['03','Partout en France','Interventions partout en France.'],
   ['04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
 ];
-const NUMS = [[4,'','pôles d\'activité'],[3,'','types de bornes (P1, P2, P3)'],[5,' m','de câble offerts sur le pack P1'],['100','%','partout en France']];
+const WHO = [
+  { t:'Particuliers', d:'Une borne de recharge pour votre maison ou votre garage, des panneaux solaires pour votre toiture.', service:'Bornes électriques' },
+  { t:'Entreprises et commerces', d:'Des bornes plus puissantes pour supermarchés, commerces et parkings d\'entreprise, ainsi que l\'éclairage et la maintenance de vos sites.', service:'Bornes électriques' },
+  { t:'Collectivités', d:'Éclairage extérieur des voies et des espaces publics, et suivi technique des installations.', service:'Éclairage public et des entrepôts' }
+];
+const STEPS = [
+  ['Échange et photos','Vous nous décrivez votre besoin. Quelques photos du site nous aident à préparer la suite.'],
+  ['Étude','Nous analysons votre demande. Pour les packs P2 et P3, nous étudions d\'abord votre site.'],
+  ['Devis','Nous établissons un devis adapté à votre installation.'],
+  ['Pose et suivi','Nous installons, puis nous assurons le contrôle, le dépannage et la maintenance.']
+];
+const FAQ = [
+  ['Que comprend le pack P1 ?','Le pack P1 est une borne résidentielle. Le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
+  ['Pourquoi les packs P2 et P3 sont-ils sur étude ?','Ce sont des bornes de plus forte capacité, pour des supermarchés, des commerces ou de grands parkings. Chaque site étant différent, nous l\'étudions d\'abord, puis nous établissons un devis.'],
+  ['Dois-je envoyer des photos ?','Les photos sont facultatives mais utiles : zone de pose, tableau électrique, passage de câble et vue d\'ensemble. Elles nous aident à préparer votre devis.'],
+  ['Et si la distance de câble dépasse 5 m ?','Précisez-la dans votre demande de devis. Nous la prenons en compte dans notre proposition.'],
+  ['Intervenez-vous partout en France ?','Oui, nos interventions couvrent la France entière.'],
+  ['Assurez-vous aussi la maintenance ?','Oui : inspection, contrôle des protections, remise en état, dépannage et suivi régulier des équipements.'],
+  ['Comment vous contacter ?','Utilisez la page « Contactez-nous » pour une question, ou le formulaire de devis pour un projet.'],
+  ['Puis-je travailler avec vous ?','Oui. Consultez la page « Emploi » : le poste de technicien IRVE est ouvert et vous pouvez aussi envoyer une candidature spontanée.']
+];
+const NUMS = [[4,'','pôles d\'activité'],[3,'','types de bornes (P1, P2, P3)'],[5,' m','de câble offerts sur le pack P1'],[100,' %','partout en France']];
 const BACK = '<a class="btn sm back" href="#accueil">← Retour à l\'accueil</a>';
 
 // ===== SUPABASE (inchangé ; le site fonctionne même si le script est bloqué) =====
@@ -500,18 +607,23 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('year').textContent = new Date().getFullYear();
 
-// ===== En-tête, progression, retour en haut, menu =====
-let current = 'accueil';
-const header = $('top'), nav = $('nav'), menuBtn = $('menu-btn'), prog = $('prog'), topBtn = $('top-btn');
+// ===== En-tête dynamique, progression, boutons flottants =====
+let current = 'accueil', lastY = 0;
+const header = $('top'), nav = $('nav'), menuBtn = $('menu-btn'), prog = $('prog'), topBtn = $('top-btn'), fab = $('fab');
 function onScroll() {
   const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
   header.classList.toggle('solid', y > 40 || current !== 'accueil');
+  if (!nav.classList.contains('open')) {
+    if (y > 420 && y > lastY + 6) header.classList.add('hide');
+    else if (y < lastY - 6 || y <= 420) header.classList.remove('hide');
+  }
+  lastY = y;
   prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
   topBtn.classList.toggle('show', y > 800);
 }
 window.addEventListener('scroll', onScroll, { passive:true });
-topBtn.addEventListener('click', () => scrollTo({ top:0, behavior:'auto' }));
-menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+topBtn.addEventListener('click', () => scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }));
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); header.classList.remove('hide'); });
 
 // ===== Bandeau : 4 images qui défilent rapidement (hero-*) =====
 const hero = $('accueil');
@@ -538,15 +650,27 @@ function show(i) {
 dw.addEventListener('animationend', () => show(cur + 1));
 show(0);
 if (reduced) setInterval(() => { if (current === 'accueil' && !document.hidden) show(cur + 1); }, SLIDE_SECONDS * 1000 + 1500);
+let x0 = null;
+hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive:true });
+hero.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+document.addEventListener('keydown', (e) => { if (current === 'accueil' && scrollY < innerHeight * .8 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(cur + (e.key === 'ArrowRight' ? 1 : -1)); });
 
-// ===== Accueil : valeurs, cartes des pôles (pole-*), chiffres =====
-VALUES.forEach(([n, t, d]) => $('values').appendChild(el('div', '', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`)));
-NUMS.forEach(([n, suf, t]) => $('nums').appendChild(el('div', '', `<strong>${n}${suf}</strong><span>${t}</span>`)));
-POLES.forEach((p) => {
-  const a = el('a', 'pcard'); a.href = '#' + p.id;
+// ===== Accueil : valeurs, pour qui, pôles, méthode, chiffres, FAQ =====
+const stagger = (node, i) => { node.style.setProperty('--d', (i * .1) + 's'); return node; };
+VALUES.forEach(([n, t, d], i) => $('values').appendChild(stagger(el('div', 'rv', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`), i)));
+WHO.forEach((w, i) => $('who').appendChild(stagger(el('div', 'whoc rv', `<h3>${w.t}</h3><p>${w.d}</p><a href="#devis" data-service="${w.service}">Faire une demande →</a>`), i)));
+POLES.forEach((p, i) => {
+  const a = el('a', 'pcard rv'); a.href = '#' + p.id; stagger(a, i);
   const pm = el('div', 'pcard-media'); pm.appendChild(media(p.id, 'pole-' + p.id, p.alt));
   a.append(pm, el('div', 'pcard-body', `<h3>${p.titre}</h3><p>${p.accroche}</p><span class="more">En savoir plus →</span>`));
   $('pcards').appendChild(a);
+});
+STEPS.forEach(([t, d], i) => { const li = el('li', 'step rv', `<h3>${t}</h3><p>${d}</p>`); li.dataset.n = i + 1; $('steps').appendChild(stagger(li, i)); });
+NUMS.forEach(([n, suf, t], i) => $('nums').appendChild(stagger(el('div', 'rv', `<strong data-count="${n}" data-suffix="${suf}">0${suf}</strong><span>${t}</span>`), i)));
+FAQ.forEach(([q, a]) => {
+  const d = el('details', '', `<summary>${q}</summary><div class="ans">${a}</div>`);
+  d.addEventListener('toggle', () => { if (d.open) $('faq-list').querySelectorAll('details').forEach((o) => { if (o !== d) o.open = false; }); });
+  $('faq-list').appendChild(d);
 });
 
 // ===== Pages des pôles (sous-sections isolées) =====
@@ -555,7 +679,9 @@ POLES.forEach((p, i) => {
   const grid = el('div', 'pole' + (i % 2 ? ' rev' : ''));
   const pic = el('div', 'pic'); pic.appendChild(media(p.id, 'pole-' + p.id, p.alt));
   const extra = p.id === 'bornes' ? '<a class="btn" href="#packs">Voir les packs</a>' : '';
-  const t = el('div', 'txt', `${BACK}<p class="eyebrow">${p.label}</p><h2>${p.titre}</h2><ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
+  const t = el('div', 'txt', `${BACK}<p class="eyebrow">${p.label}</p><h2>${p.titre}</h2>
+    <div class="chips" style="margin-top:1.2rem"><b>Pour :</b>${p.pour.map(x => `<span>${x}</span>`).join('')}</div>
+    <ul class="pts">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
     <div class="actions"><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a>${extra}</div>`);
   grid.append(pic, t); sec.appendChild(grid); $('pole-pages').appendChild(sec);
 });
@@ -620,21 +746,44 @@ $('legal-body').innerHTML = `
 
 // ===== NAVIGATION : une seule page visible à la fois (le bouton Retour du navigateur fonctionne) =====
 const VIEWS = ['accueil', 'bornes', 'solaire', 'eclairage', 'maintenance', 'packs', 'emploi', 'devis', 'contact', 'mentions'];
-const ALIASES = { 'contactez-nous': 'contact', 'intro': 'accueil' };
+const ANCHORS = ['intro', 'pourqui', 'poles-home', 'methode', 'chiffres', 'faq'];
+const ALIASES = { 'contactez-nous': 'contact' };
 function route() {
   let name = location.hash.replace('#', '') || 'accueil';
   name = ALIASES[name] || name;
+  const anchor = ANCHORS.includes(name) ? name : null;
+  if (anchor) name = 'accueil';
   if (!VIEWS.includes(name)) name = 'accueil';
   current = name;
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('hidden', v.dataset.view !== name));
   $('site-footer').classList.toggle('hidden', name !== 'accueil');
+  fab.classList.toggle('hidden', ['devis', 'contact', 'mentions'].includes(name));
   nav.querySelectorAll('a[href^="#"]').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + name));
   nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
-  window.scrollTo(0, 0);
+  header.classList.remove('hide');
+  if (anchor) setTimeout(() => $(anchor).scrollIntoView({ behavior:'auto' }), 30); else window.scrollTo(0, 0);
+  lastY = window.scrollY;
   onScroll();
 }
 window.addEventListener('hashchange', route);
 route();
+
+// ===== Apparition au défilement, compteurs animés =====
+function countUp(node) {
+  const end = +node.dataset.count, suf = node.dataset.suffix || '';
+  if (reduced) { node.textContent = end + suf; return; }
+  const t0 = performance.now(), dur = 1400;
+  (function step(t) { const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3))); node.textContent = v + suf; if (k < 1) requestAnimationFrame(step); })(t0);
+}
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(en.target);
+  }), { threshold:.15 });
+  document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+} else {
+  document.querySelectorAll('.rv').forEach((n) => n.classList.add('in')); document.querySelectorAll('[data-count]').forEach(countUp);
+}
 
 // ===== Devis : pack, étude et photos selon le pôle =====
 const serviceSelect = $('service-select'), packSelect = $('pack-select');
