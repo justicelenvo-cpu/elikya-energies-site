@@ -21,29 +21,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--accent:#B45309;/* À remplacer par la couleur exacte du logo */--black:#0A0A0A;--dark:#141414;--light:#F3F3F1;--line:#2A2A2A;--grey:#9A9A9A}
+:root{--accent:#B45309;/* À remplacer par la couleur exacte du logo */--ink:#0A0A0A;--dark:#0A0A0A;--panel:#141414;--gray:#F3F3F1;--line:#E2E2DE;--dline:#2A2A2A;--mut:#555;--dmut:#A3A3A3}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;scroll-behavior:auto}
-html{scroll-padding-top:5rem}
-body{font-family:Inter,system-ui,sans-serif;background:var(--black);color:#fff;line-height:1.6}
-main,section,.pole,.wrap{max-width:100%;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:clip}
+html{scroll-padding-top:4.5rem}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.6}
+h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
 .hidden{display:none!important}
-.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
-.eyebrow::before{content:"";width:2rem;height:2px;background:var(--accent)}
-.big{font-size:clamp(2rem,5vw,3.6rem);font-weight:800}
-.lead{font-size:1.05rem;color:var(--grey);max-width:42rem;margin-top:1.25rem}
-.light{background:var(--light);color:var(--black)}.light .lead,.light .muted{color:#555}
-.sec{padding:6rem 0}
+.muted{color:var(--mut)}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.big{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+.lead{font-size:1.05rem;color:var(--mut);max-width:42rem;margin-top:1.2rem}
+.dark{background:var(--dark);color:#fff}.dark .lead,.dark .muted{color:var(--dmut)}
+.gray{background:var(--gray)}
+.sec{padding:6.5rem 0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .view:not(.hidden){animation:vin .45s ease both}
 @keyframes vin{from{opacity:0;transform:translateY(12px)}}
 
 /* Apparition au défilement */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
+.rv,.rv-l,.rv-r,.rv-z{opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.rv{transform:translateY(34px)}.rv-l{transform:translateX(-50px)}.rv-r{transform:translateX(50px)}.rv-z{transform:scale(.92)}
+.in{opacity:1!important;transform:none!important}
 
 /* Photos et illustrations */
 .media{position:absolute;inset:0;background:#141414;overflow:hidden}
@@ -52,84 +54,168 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 
 /* Boutons */
 .btn{display:inline-block;padding:.85rem 1.7rem;border-radius:999px;border:1px solid currentColor;font:600 .9rem Inter,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:inherit;text-align:center;transition:transform .2s,background .2s,filter .2s}
-.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}.light .btn:hover{background:rgba(0,0,0,.07)}
-.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}.btn.main:hover{filter:brightness(.92)}
+.btn:hover{background:rgba(0,0,0,.06);transform:translateY(-2px)}
+.dark .btn:hover,.hero .btn:hover,.band .btn:hover{background:rgba(255,255,255,.16)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}.btn.main:hover{background:var(--accent);filter:brightness(.92)}
 .btn.sm{padding:.5rem 1.1rem;font-size:.8rem}.btn.full{width:100%;border-radius:6px}.btn:disabled{opacity:.6;cursor:wait;transform:none}
-.actions{display:flex;flex-wrap:wrap;gap:.8rem}
-#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:70}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}.center .actions{justify-content:center}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:90}
 
-/* En-tête (se masque en descendant, réapparaît en remontant) */
-header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,transform .35s}
-header.solid{background:rgba(10,10,10,.97);border-bottom:1px solid var(--line)}
+/* En-tête (transparent sur le bandeau, blanc ensuite) et grand menu */
+header{position:fixed;inset:0 0 auto 0;z-index:80;color:#fff;transition:background .3s,color .3s,transform .35s,box-shadow .3s}
+header.solid,header.menu-open{background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 header.hide{transform:translateY(-100%)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif}
+.bar{display:flex;align-items:center;gap:1.2rem;height:4.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif;margin-right:auto}
 .brand img{height:2.4rem;width:auto}
-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;align-items:center}
-nav a{text-decoration:none;font-size:.85rem;font-weight:500;opacity:.9;transition:color .2s}
-nav a:hover,nav a.active{opacity:1;color:var(--accent)}nav a.btn:hover,nav a.btn.active{color:#fff}
-#menu-btn{display:none}
-@media(max-width:1080px){#menu-btn{display:inline-block}
-nav{position:absolute;left:0;right:0;top:4.5rem;background:var(--black);display:none;border-bottom:1px solid var(--line)}
-nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.2rem}
-nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav li a.btn{margin-top:.8rem;border-bottom:0}}
+.topnav{display:none;gap:1.5rem}
+@media(min-width:1100px){.topnav{display:flex}}
+.topnav a{text-decoration:none;font-size:.85rem;font-weight:500;position:relative;padding:.3rem 0}
+.topnav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
+.topnav a:hover::after,.topnav a.active::after{transform:scaleX(1)}
+#menu-btn{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;color:inherit;font:600 .85rem Inter,sans-serif;cursor:pointer;padding:.5rem}
+.burger{width:1.4rem;height:1rem;position:relative;display:block}
+.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .3s,opacity .3s,top .3s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:7px}.burger i:nth-child(3){top:14px}
+header.menu-open .burger i:nth-child(1){top:7px;transform:rotate(45deg)}
+header.menu-open .burger i:nth-child(2){opacity:0}
+header.menu-open .burger i:nth-child(3){top:7px;transform:rotate(-45deg)}
+#mega{position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);border-top:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.18);max-height:calc(100svh - 4.5rem);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+header.menu-open #mega{opacity:1;visibility:visible;transform:none}
+.mcols{display:grid;gap:2rem 3rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:2.5rem 0 3rem}
+.mcols h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+.mcols a{display:block;text-decoration:none;padding:.35rem 0;font-size:.95rem;transition:color .2s,transform .2s}
+.mcols a:hover{color:var(--accent);transform:translateX(4px)}
 
-/* Bandeau d'accueil */
-.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--black)}
+/* Navigation latérale par points (accueil) */
+#sidedots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:70;display:none;flex-direction:column;gap:.9rem}
+@media(min-width:1000px){#sidedots.show{display:flex}}
+#sidedots a{position:relative;width:.7rem;height:.7rem;border-radius:50%;background:rgba(120,120,120,.55);border:1px solid rgba(255,255,255,.7);transition:transform .25s,background .25s}
+#sidedots a:hover,#sidedots a.on{background:var(--accent);transform:scale(1.5)}
+#sidedots a span{position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);white-space:nowrap;background:#111;color:#fff;font-size:.72rem;padding:.25rem .6rem;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+#sidedots a:hover span{opacity:1}
+
+/* Bandeau d'accueil : 4 images qui défilent rapidement */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--dark);color:#fff}
 .slide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto}
-.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.3))}
-.slide .media{transform:scale(1.1);transition:transform 4.5s ease-out}
-.slide.on .media{transform:scale(1)}
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.28))}
+.slide .media{transform:scale(1.1);transition:transform 4.5s ease-out}.slide.on .media{transform:scale(1)}
 .slide .wrap{position:relative;z-index:2;padding-bottom:9rem;width:100%}
+@media(min-width:760px){.slide .wrap{padding-bottom:14rem}}
 .slide .wrap>*{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
 .slide.on .wrap>*{opacity:1;transform:none}
 .slide.on .wrap>:nth-child(2){transition-delay:.1s}.slide.on .wrap>:nth-child(3){transition-delay:.2s}.slide.on .wrap>:nth-child(4){transition-delay:.3s}
 .slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;max-width:15ch}
 .slide p.lead{color:#e5e5e5}
 .slide .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.dots{position:absolute;bottom:3rem;left:0;right:0;z-index:5}
+.claims{position:absolute;left:0;right:0;bottom:6rem;z-index:6;display:none}
+@media(min-width:760px){.claims{display:block}}
+.claims .wrap{display:grid;gap:1.5rem;grid-template-columns:1fr 1fr}
+.claim{border-left:3px solid var(--accent);padding:.3rem 0 .3rem 1rem;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent)}
+.claim small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#ddd}
+.claim strong{display:block;font:800 1.15rem Archivo,sans-serif;margin:.2rem 0}
+.claim span{font-size:.88rem;color:#ddd}
+.dots{position:absolute;bottom:2.3rem;left:0;right:0;z-index:7}
 .dots .wrap{display:flex;gap:.6rem}
 .dots button{width:3.2rem;height:5px;border:0;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer;padding:0;overflow:hidden}
 .dots button i{display:block;height:100%;width:0;background:var(--accent)}
 .dots button.on i{animation:fill 3s linear forwards}
 .hero:hover .dots button.on i{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
-.scroll-hint{position:absolute;right:1.5rem;bottom:3rem;z-index:5;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl;animation:bob 2s ease-in-out infinite}
+.scroll-hint{position:absolute;right:1.5rem;bottom:2.3rem;z-index:7;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#ddd;writing-mode:vertical-rl;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 
-/* Valeurs, pour qui, pôles */
-.values{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:3.5rem;border-top:1px solid var(--line);padding-top:2.5rem}
-.values b{font:800 1rem Archivo,sans-serif;color:var(--accent);display:block;margin-bottom:.6rem}
-.values h3{font-size:1.25rem;margin-bottom:.5rem}.values p{color:var(--grey);font-size:.95rem}
-.who{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:2.5rem}
-.whoc{background:#fff;border:1px solid #ddd;border-top:4px solid var(--accent);border-radius:8px;padding:1.8rem;display:grid;gap:.8rem;align-content:start;transition:transform .25s,box-shadow .25s}
-.whoc:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(0,0,0,.12)}
-.whoc h3{font-size:1.3rem}.whoc p{color:#555;font-size:.95rem}.whoc a{color:var(--accent);font-weight:600;text-decoration:none;font-size:.9rem}
-.pcards{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:2.5rem}
-.pcard{display:flex;flex-direction:column;background:var(--dark);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s}
-.pcard:hover{transform:translateY(-5px);border-color:var(--accent)}
-.pcard-media{position:relative;aspect-ratio:4/3;overflow:hidden}
-.pcard-media .media{transition:transform .6s}.pcard:hover .pcard-media .media{transform:scale(1.06)}
-.pcard-body{padding:1.4rem;display:grid;gap:.6rem;flex:1;align-content:start}
-.pcard-body h3{font-size:1.2rem}.pcard-body p{color:var(--grey);font-size:.92rem}
-.pcard-body .more{color:var(--accent);font-weight:600;font-size:.88rem;margin-top:.4rem}
+/* Engagements (Four Core Values) */
+.vgrid{display:grid;gap:3rem;align-items:center;margin-top:3.5rem}
+@media(min-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
+.vpic{position:relative;aspect-ratio:4/5;max-height:36rem;border-radius:10px;overflow:hidden;width:100%}
+.vlist{display:grid;gap:1.8rem}
+.vitem{padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.vitem small{font-size:.7rem;letter-spacing:.2em;color:var(--accent);font-weight:700}
+.vitem h3{font-size:1.35rem;margin:.4rem 0 .5rem}.vitem h3 b{color:var(--accent);margin-right:.5rem}
+.vitem p{color:var(--mut);font-size:.97rem}
 
-/* Méthode en 4 étapes */
-.steps{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:3rem;list-style:none;padding:0}
-.step{position:relative;padding-top:3.6rem}
-.step::before{content:attr(data-n);position:absolute;top:0;left:0;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 1rem Archivo,sans-serif;z-index:1}
-.step::after{content:"";position:absolute;top:1.3rem;left:3.1rem;right:-1.2rem;height:2px;background:var(--accent);opacity:.4;transform:scaleX(0);transform-origin:left;transition:transform .9s ease .4s}
-.step.in::after{transform:scaleX(1)}.step:last-child::after{display:none}
-.step h3{font-size:1.15rem;margin-bottom:.4rem}.step p{color:#555;font-size:.93rem}
+/* Pôles en onglets */
+.tabs{display:grid;gap:2rem;margin-top:3rem}
+@media(min-width:900px){.tabs{grid-template-columns:17rem 1fr}}
+.tablist{display:flex;gap:.5rem;overflow-x:auto}
+@media(min-width:900px){.tablist{flex-direction:column;gap:.3rem;overflow:visible}}
+.tab{flex:0 0 auto;text-align:left;background:none;border:0;border-left:3px solid var(--dline);color:var(--dmut);padding:1rem 1.2rem;cursor:pointer;font:600 1rem Archivo,sans-serif;position:relative;transition:color .25s,border-color .25s}
+.tab small{display:block;font:500 .75rem Inter,sans-serif;letter-spacing:.1em;margin-bottom:.2rem}
+.tab:hover{color:#fff}.tab.on{color:#fff;border-color:var(--accent)}
+.tab i{position:absolute;left:-3px;bottom:0;height:3px;width:0;background:var(--accent)}
+.tab.on i{animation:tfill 5s linear forwards}
+@keyframes tfill{to{width:calc(100% + 3px)}}
+.tpanels{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--panel)}
+.tpanel{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.tpanel.on{opacity:1;visibility:visible}
+.tpanel::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.05) 65%)}
+.tpbody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:1.6rem;display:grid;gap:.7rem;justify-items:start}
+.tpbody h3{font-size:clamp(1.3rem,2.6vw,2rem)}.tpbody p{color:#ddd;font-size:.95rem;max-width:34rem}
+
+/* Méthode (étapes reliées à l'image centrale) */
+.method{display:grid;gap:2.5rem;margin-top:3.5rem;align-items:center}
+@media(min-width:900px){.method{grid-template-columns:1fr 1fr 1fr}}
+.mcenter{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.18);width:100%;max-width:26rem;margin:0 auto}
+.mcol{display:grid;gap:2.6rem}
+.mitem{position:relative;display:grid;gap:.4rem;padding-left:3.4rem}
+.mitem .n{position:absolute;left:0;top:0;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 1rem Archivo,sans-serif}
+.mitem h3{font-size:1.15rem}.mitem p{color:var(--mut);font-size:.93rem}
+.mline{display:none;position:absolute;top:1.2rem;height:2px;background:var(--accent);width:0;transition:width .9s ease .5s}
+@media(min-width:900px){.mline{display:block}.mcol.l .mline{right:-3.2rem}.mcol.r .mline{left:-3.2rem}.mitem.in .mline{width:2.8rem}.mcol.r .mitem{padding-left:3.4rem}}
+
+/* Pour qui : panneaux qui s'élargissent */
+.wpanels{display:flex;flex-direction:column;margin-top:3rem}
+@media(min-width:800px){.wpanels{flex-direction:row;height:34rem}}
+.wpanel{position:relative;flex:1;min-height:15rem;overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.22,1,.36,1);border-right:1px solid #000}
+@media(min-width:800px){.wpanel.on{flex:3.2}}
+.wpanel::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.2))}
+.wbody{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:1.6rem;display:grid;gap:.6rem;justify-items:start}
+.wbody h3{font-size:1.4rem}.wbody p,.wbody a{opacity:1;max-height:none}
+.wbody p{color:#ddd;font-size:.93rem;max-width:26rem}.wbody a{color:var(--accent);font-weight:600;text-decoration:none;font-size:.9rem}
+@media(min-width:800px){.wpanel:not(.on) .wbody p,.wpanel:not(.on) .wbody a{opacity:0;max-height:0;overflow:hidden}.wbody p,.wbody a{transition:opacity .4s .15s}}
+.ic{display:inline-grid;place-items:center;width:3rem;height:3rem;border-radius:50%;border:1px solid currentColor;color:var(--accent)}
+.ic svg{width:1.4rem;height:1.4rem}
 
 /* Chiffres */
-.nums{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:3rem}
-.nums strong{display:block;font:800 clamp(3rem,7vw,5rem) Archivo,sans-serif;line-height:1;color:var(--accent)}
-.nums span{color:var(--grey);font-size:.95rem}.light .nums span{color:#555}
+.nums{display:grid;gap:2.2rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:3.2rem}
+.nums strong{display:block;font:800 clamp(3.2rem,8vw,5.6rem) Archivo,sans-serif;line-height:1;color:var(--accent)}
+.nums span{color:var(--mut);font-size:.95rem}
+.scenes{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;justify-content:center;font:700 1.05rem Archivo,sans-serif}
+.scenes span::before{content:"· ";color:var(--accent)}.scenes span:first-child::before{content:""}
+
+/* Comparaison « VS » */
+.vs{display:grid;gap:1.5rem;margin-top:3rem;position:relative}
+@media(min-width:800px){.vs{grid-template-columns:1fr 1fr}}
+.vsc{position:relative;border-radius:10px;overflow:hidden;background:var(--dark);color:#fff;text-align:left;display:flex;flex-direction:column}
+.vsm{position:relative;aspect-ratio:16/10}
+.vsb{padding:1.5rem;display:grid;gap:.6rem;justify-items:start}
+.vsb small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.vsb h3{font-size:1.4rem}.vsb p{color:var(--dmut);font-size:.94rem}
+.vsbadge{display:none;position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:3;width:3.4rem;height:3.4rem;border-radius:50%;background:#fff;color:var(--ink);place-items:center;font:800 1rem Archivo,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(min-width:800px){.vsbadge{display:grid}}
+.icons3{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:3rem;text-align:left}
+.ico{display:grid;gap:.6rem;justify-items:start}.ico h3{font-size:1.1rem}.ico p{color:var(--mut);font-size:.93rem}
+.dark .ico p{color:var(--dmut)}.dark .ico{border-top:1px solid var(--dline);padding-top:1.4rem}
+
+/* Sections à fond photo (éclairage, maintenance) */
+.bgsec{position:relative;overflow:hidden;color:#fff;background:var(--dark)}
+.bgsec::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.62))}
+.bgsec>.wrap{position:relative;z-index:2}
+
+/* Couverture : 2 scénarios */
+.scen{display:grid;margin-top:3rem}
+@media(min-width:800px){.scen{grid-template-columns:1fr 1fr}}
+.sp{position:relative;min-height:26rem;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.35))}
+.sp .spb{position:relative;z-index:2;padding:2.2rem 1.8rem;display:grid;gap:.5rem}
+.sp small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#ddd}
+.sp strong{font:800 clamp(3.4rem,9vw,6.4rem) Archivo,sans-serif;line-height:1}
+.sp .u{font-size:1.1rem;font-weight:600}.sp .d{font-size:.9rem;color:#ddd;max-width:28rem}
 
 /* FAQ */
-.faq{margin-top:2.5rem;max-width:52rem;border-top:1px solid #ccc}
+.faq{margin:2.5rem auto 0;max-width:52rem;border-top:1px solid #ccc;text-align:left}
 .faq details{border-bottom:1px solid #ccc}
 .faq summary{list-style:none;cursor:pointer;padding:1.3rem 3rem 1.3rem 0;font:700 1.05rem Archivo,Inter,sans-serif;position:relative}
 .faq summary::-webkit-details-marker{display:none}
@@ -137,15 +223,20 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav l
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq .ans{padding:0 3rem 1.4rem 0;color:#444;font-size:.97rem;animation:vin .3s ease}
 
+/* Documentation */
+.docs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,22rem));justify-content:center;margin-top:2.5rem}
+.doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:2rem;display:grid;gap:.9rem;justify-items:center;text-align:center;transition:transform .25s,box-shadow .25s}
+.doc:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(0,0,0,.1)}
+.doc p{color:var(--mut);font-size:.93rem}
+
 /* Bandeau d'appel */
 .band{background:var(--accent);color:#fff;padding:4.5rem 0}
 .band .big{max-width:22ch}.band .btn{border-color:#fff}
-.band .btn.main{background:#fff;color:var(--accent);border-color:#fff}.band .btn:hover{background:rgba(255,255,255,.18)}.band .btn.main:hover{background:#fff;filter:none}
+.band .btn.main{background:#fff;color:var(--accent);border-color:#fff}.band .btn.main:hover{background:#fff;filter:none}
 
 /* Sous-sections isolées */
 .sub{min-height:100vh;min-height:100svh;padding:4.5rem 0 4rem}
 .sub .page{padding-top:2.5rem}
-.sub.light{background:var(--light);color:var(--black)}
 .back{align-self:flex-start;margin-bottom:2rem}
 .pole{display:grid;min-height:calc(100svh - 8.5rem)}
 @media(min-width:900px){.pole{grid-template-columns:1fr 1fr}.pole.rev .pic{order:2}}
@@ -157,40 +248,34 @@ nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav l
 .pts li{padding-left:1.6rem;position:relative;font-size:.95rem}
 .pts li::before{content:"";position:absolute;left:0;top:.65rem;width:.8rem;height:2px;background:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.6rem;font-size:.85rem}
-.chips b{color:var(--accent);margin-right:.3rem}
-.chips span{border:1px solid currentColor;border-radius:999px;padding:.25rem .8rem;opacity:.85}
+.chips b{color:var(--accent);margin-right:.3rem}.chips span{border:1px solid currentColor;border-radius:999px;padding:.25rem .8rem;opacity:.85}
 
 /* Packs */
 .finder{margin-top:2.5rem;display:grid;gap:1rem}.finder h3{font-size:1.2rem}
 .choices{display:flex;flex-wrap:wrap;gap:.7rem}
 .choices button{padding:.7rem 1.2rem;border-radius:999px;border:1px solid #bbb;background:#fff;font:500 .9rem Inter,sans-serif;cursor:pointer;transition:all .2s}
 .choices button:hover{border-color:var(--accent)}
-.choices button[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
+.choices button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .finder-result{background:#fff;border:1px solid #ddd;border-left:4px solid var(--accent);border-radius:6px;padding:1.1rem 1.25rem;display:grid;gap:.8rem;justify-items:start;animation:vin .3s ease}
 .packs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:2.5rem}
-.pack{background:var(--black);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pack{background:var(--dark);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .pack:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
 .pack.pick{outline:3px solid var(--accent);outline-offset:3px}
 .pack-media{position:relative;aspect-ratio:4/3;overflow:hidden}
 .pack-body{padding:1.75rem;display:flex;flex-direction:column;gap:1rem;flex:1}
 .pack .tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.pack h3{font-size:1.8rem;font-weight:800}.pack p{color:var(--grey);font-size:.95rem}
-.pack dl{margin:0;display:grid;gap:.3rem;font-size:.9rem}.pack dt{display:inline;color:var(--grey)}.pack dd{display:inline;margin:0 0 0 .3rem}
+.pack h3{font-size:1.8rem;font-weight:800}.pack p{color:var(--dmut);font-size:.95rem}
+.pack dl{margin:0;display:grid;gap:.3rem;font-size:.9rem}.pack dt{display:inline;color:var(--dmut)}.pack dd{display:inline;margin:0 0 0 .3rem}
 .pack .btn{margin-top:auto}
-.docs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:2.5rem}
-.doc{border:1px solid var(--line);border-radius:8px;padding:1.5rem;display:grid;gap:1rem;background:var(--dark)}
 
 /* Formulaires */
 .two{display:grid;gap:3rem}@media(min-width:900px){.two{grid-template-columns:5fr 7fr;align-items:start}}
-.card{background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:2rem}
-.light .card{background:#fff;border-color:#ddd}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:2rem}
 form{display:grid;gap:1rem}.row{display:grid;gap:1rem}@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
 label.l{display:block;font-size:.85rem;font-weight:600;margin-bottom:.3rem}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:.7rem .85rem;border-radius:6px;border:1px solid #444;background:#1b1b1b;color:#fff;font:inherit;transition:border-color .2s,box-shadow .2s}
-.light input[type=text],.light input[type=email],.light input[type=tel],.light select,.light textarea{background:#fff;color:#111;border-color:#ccc}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:.7rem .85rem;border-radius:6px;border:1px solid #ccc;background:#fff;color:#111;font:inherit;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,83,9,.2)}
-.consent{display:flex;gap:.6rem;font-size:.8rem;color:var(--grey);align-items:flex-start}.consent input{margin-top:.25rem}
-.light .consent{color:#555}
+.consent{display:flex;gap:.6rem;font-size:.8rem;color:var(--mut);align-items:flex-start}.consent input{margin-top:.25rem}
 .fb{font-size:.9rem;padding:.8rem;border-radius:6px;border:1px solid;animation:vin .3s ease}
 .fb.ok{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}.fb.err{background:#fef2f2;color:#991b1b;border-color:#fca5a5}
 .study-note{font-size:.85rem;padding:.75rem .9rem;border-radius:6px;border:1px solid var(--accent);background:rgba(180,83,9,.1);animation:vin .3s ease}
@@ -203,8 +288,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .preview{position:absolute;inset:0;background:#fff;border:1px solid #111;border-radius:6px;padding:.4rem;display:flex;flex-direction:column;justify-content:space-between}
 .preview img{height:3.8rem;width:100%;object-fit:cover;border-radius:4px}.preview div{display:flex;justify-content:space-between;font-size:.7rem}
 .preview button{background:none;border:0;color:#b91c1c;text-decoration:underline;font-size:.7rem;cursor:pointer;padding:0}
-.job{border:1px solid var(--line);border-radius:8px;padding:2rem;display:grid;gap:1rem;background:var(--dark)}
-.job ul{margin:0;padding-left:1.2rem;color:var(--grey);font-size:.95rem}
+.job{border:1px solid var(--line);border-radius:8px;padding:2rem;display:grid;gap:1rem;background:var(--gray)}
+.job ul{margin:0;padding-left:1.2rem;color:var(--mut);font-size:.95rem}
 .photo{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
 
 /* Contact, mentions, pied de page */
@@ -212,41 +297,36 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .clist a{display:grid;gap:.15rem;padding:1.1rem 1.3rem;border:1px solid #ddd;border-radius:8px;background:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .clist a:hover{border-color:var(--accent);transform:translateX(4px)}
 .clist small{color:#666;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-.clist strong{font-size:1.15rem;color:var(--black)}
-.legal{display:grid;gap:.9rem;max-width:50rem;color:var(--grey);font-size:.95rem;margin-top:2rem}.legal strong{color:#fff}
-footer{background:#050505;border-top:1px solid var(--line);padding:3rem 0;font-size:.85rem;color:var(--grey)}
+.clist strong{font-size:1.15rem;color:var(--ink)}
+.legal{display:grid;gap:.9rem;max-width:50rem;color:var(--mut);font-size:.95rem;margin-top:2rem}.legal strong{color:var(--ink)}
+footer{background:#050505;color:var(--dmut);padding:3rem 0;font-size:.85rem}
 footer .wrap{display:grid;gap:1.5rem}
 .flinks{display:flex;flex-wrap:wrap;gap:1.2rem}.flinks a{text-decoration:none}.flinks a:hover{color:#fff}
 .footer-meta{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
-#fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:55;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-#top-btn{position:fixed;right:1.2rem;bottom:4.8rem;z-index:55;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);background:#1b1b1b;color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
+#fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:75;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#top-btn{position:fixed;right:1.2rem;bottom:4.8rem;z-index:75;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
 #top-btn.show{opacity:1;visibility:visible;transform:none}
 @media(prefers-reduced-motion:reduce){
-.rv,.slide .wrap>*{opacity:1;transform:none;transition:none}.view:not(.hidden){animation:none}
-.slide,.slide .media,.btn,.pcard,.pack,.whoc{transition:none}.dots button.on i{animation:none;width:100%}.scroll-hint{animation:none}.step::after{transform:none;transition:none}}
+.rv,.rv-l,.rv-r,.rv-z,.slide .wrap>*{opacity:1;transform:none;transition:none}.view:not(.hidden){animation:none}
+.slide,.slide .media,.btn,.pack,.wpanel,.doc,.mline{transition:none}.dots button.on i,.tab.on i{animation:none;width:100%}.scroll-hint{animation:none}.mline{width:2.8rem}}
 </style>
 </head>
 <body>
+<noscript><p style="padding:1rem;text-align:center">Ce site nécessite JavaScript pour s'afficher.</p></noscript>
 <div id="prog"></div>
 
 <header id="top">
   <div class="wrap bar">
-    <a href="#accueil" class="brand"><img src="logo-elikya.png" alt="" onerror="this.style.display='none'" />Elikya Énergies</a>
-    <nav id="nav" aria-label="Navigation principale">
-      <ul>
-        <li><a href="#bornes">Bornes</a></li>
-        <li><a href="#solaire">Solaire</a></li>
-        <li><a href="#eclairage">Éclairage</a></li>
-        <li><a href="#maintenance">Maintenance</a></li>
-        <li><a href="#packs">Packs</a></li>
-        <li><a href="#emploi">Emploi</a></li>
-        <li><a href="#devis">Devis</a></li>
-        <li><a class="btn main sm" href="#contact">Contactez-nous</a></li>
-      </ul>
+    <a href="#accueil" class="brand"><img src="logo-elikya.png" alt="" onerror="this.style.display='none'" /><span>Elikya Énergies</span></a>
+    <nav class="topnav" id="topnav" aria-label="Navigation principale">
+      <a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a>
     </nav>
-    <button id="menu-btn" type="button" class="btn sm" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="btn main sm" href="#contact">Contactez-nous</a>
+    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mega"><span class="burger"><i></i><i></i><i></i></span><span>Menu</span></button>
   </div>
+  <div id="mega" role="navigation" aria-label="Menu complet"><div class="wrap mcols" id="mcols"></div></div>
 </header>
+<nav id="sidedots" aria-label="Sections de l'accueil"></nav>
 
 <main>
 
@@ -254,57 +334,105 @@ footer .wrap{display:grid;gap:1.5rem}
 <div class="view" data-view="accueil">
   <section class="hero" id="accueil" aria-roledescription="carrousel" aria-label="Nos pôles d'activité"></section>
 
-  <section class="sec" id="intro">
-    <div class="wrap">
+  <section class="sec" id="sec-valeurs">
+    <div class="wrap center">
       <p class="eyebrow rv">Elikya Énergies</p>
-      <h2 class="big rv" style="max-width:20ch;--d:.08s">L'énergie qui s'installe, se branche et s'entretient.</h2>
+      <h2 class="big rv" style="--d:.08s">Nos engagements</h2>
       <p class="lead rv" style="--d:.16s">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage extérieur et d'entrepôts, puis nous assurons le suivi et la maintenance électrique des installations.</p>
-      <div class="values" id="values"></div>
-    </div>
-  </section>
-
-  <section class="sec light" id="pourqui">
-    <div class="wrap">
-      <p class="eyebrow rv">Pour qui</p>
-      <h2 class="big rv" style="--d:.08s">Une solution pour chaque site.</h2>
-      <div class="who" id="who"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="poles-home">
-    <div class="wrap">
-      <p class="eyebrow rv">Nos pôles</p>
-      <h2 class="big rv" style="--d:.08s">Nos 4 univers d'intervention</h2>
-      <p class="lead rv" style="--d:.16s">Cliquez sur un pôle pour en savoir plus.</p>
-      <div class="pcards" id="pcards"></div>
-    </div>
-  </section>
-
-  <section class="sec light" id="methode">
-    <div class="wrap">
-      <p class="eyebrow rv">Notre méthode</p>
-      <h2 class="big rv" style="--d:.08s">Un projet, quatre étapes.</h2>
-      <ol class="steps" id="steps"></ol>
-    </div>
-  </section>
-
-  <section class="sec" id="chiffres">
-    <div class="wrap">
-      <p class="eyebrow rv">En bref</p>
-      <h2 class="big rv" style="--d:.08s">Du pack résidentiel aux grosses bornes sur étude.</h2>
-      <div class="nums" id="nums"></div>
-      <div class="actions rv" style="margin-top:2.5rem">
-        <a class="btn main" href="#packs">Voir les packs de bornes</a>
-        <a class="btn" href="#devis">Demander un devis</a>
+      <div class="vgrid">
+        <div class="vpic rv-l" data-px id="vpic"></div>
+        <div class="vlist" id="vlist" style="text-align:left"></div>
       </div>
     </div>
   </section>
 
-  <section class="sec light" id="faq">
-    <div class="wrap">
+  <section class="sec dark" id="sec-poles">
+    <div class="wrap center">
+      <p class="eyebrow rv">Nos pôles</p>
+      <h2 class="big rv" style="--d:.08s">Quatre pôles, un seul interlocuteur</h2>
+      <p class="lead rv" style="--d:.16s">Du pack résidentiel aux grosses bornes sur étude, de l'éclairage à la maintenance.</p>
+      <div class="tabs rv" style="text-align:left;--d:.2s"><div class="tablist" id="tablist" role="tablist"></div><div class="tpanels" id="tpanels"></div></div>
+    </div>
+  </section>
+
+  <section class="sec gray" id="sec-methode">
+    <div class="wrap center">
+      <p class="eyebrow rv">Notre méthode</p>
+      <h2 class="big rv" style="--d:.08s">Un projet, quatre étapes.</h2>
+      <div class="method" id="method" style="text-align:left"><div class="mcol l" id="mcol-l"></div><div class="mcenter rv-z" id="mcenter"></div><div class="mcol r" id="mcol-r"></div></div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="sec-pourqui" style="padding-bottom:0">
+    <div class="wrap center">
+      <p class="eyebrow rv">Pour qui</p>
+      <h2 class="big rv" style="--d:.08s">Une solution pour chaque site.</h2>
+    </div>
+    <div class="wpanels" id="wpanels"></div>
+  </section>
+
+  <section class="sec" id="sec-chiffres">
+    <div class="wrap center">
+      <p class="eyebrow rv">En bref</p>
+      <h2 class="big rv" style="--d:.08s">Du pack résidentiel aux grosses bornes sur étude.</h2>
+      <div class="nums" id="nums"></div>
+      <div class="scenes rv"><span>Votre maison</span><span>Votre commerce</span><span>Votre parking</span><span>Vos voies et vos quais</span></div>
+    </div>
+  </section>
+
+  <section class="bgsec sec" id="sec-eclairage" data-px>
+    <div class="wrap center">
+      <p class="eyebrow rv">Éclairage</p>
+      <h2 class="big rv" style="--d:.08s">Éclairer les voies, les quais et les grands volumes</h2>
+      <p class="lead rv" style="--d:.16s">Éclairage extérieur, voies, abords, zones de travail et surfaces d'entrepôts.</p>
+      <div class="icons3" id="ico-ecl"></div>
+      <div class="actions rv" style="margin-top:2.5rem;justify-content:center"><a class="btn main" href="#eclairage">En savoir plus</a><a class="btn" href="#devis" data-service="Éclairage public et des entrepôts">Demander un devis</a></div>
+    </div>
+  </section>
+
+  <section class="sec gray" id="sec-packs">
+    <div class="wrap center">
+      <p class="eyebrow rv">Bornes de recharge</p>
+      <h2 class="big rv" style="--d:.08s">Deux façons d'équiper votre site</h2>
+      <p class="lead rv" style="--d:.16s">Le pack P1 est une borne résidentielle avec 5 m de câble offerts. Les packs P2 et P3 sont de plus grosses bornes pour sites à forte fréquentation, sur étude puis sur devis.</p>
+      <div class="vs" id="vs"></div>
+      <div class="icons3" id="ico-vs"></div>
+      <div class="actions rv" style="margin-top:2.5rem;justify-content:center"><a class="btn main" href="#packs">Voir les packs</a><a class="btn" href="#devis">Demander un devis</a></div>
+    </div>
+  </section>
+
+  <section class="bgsec sec" id="sec-maintenance" data-px>
+    <div class="wrap center">
+      <p class="eyebrow rv">Maintenance</p>
+      <h2 class="big rv" style="--d:.08s">Un seul interlocuteur, de la pose au suivi</h2>
+      <p class="lead rv" style="--d:.16s">Nous posons, puis nous vérifions, dépannons et entretenons.</p>
+      <div class="icons3" id="ico-mnt"></div>
+      <div class="actions rv" style="margin-top:2.5rem;justify-content:center"><a class="btn main" href="#maintenance">En savoir plus</a><a class="btn" href="#devis" data-service="Maintenance technique">Demander un devis</a></div>
+    </div>
+  </section>
+
+  <section id="sec-couverture" style="padding:6.5rem 0 0">
+    <div class="wrap center">
+      <p class="eyebrow rv">Couverture</p>
+      <h2 class="big rv" style="--d:.08s">Partout en France</h2>
+      <p class="lead rv" style="--d:.16s">Du particulier au grand site, nos interventions couvrent la France entière.</p>
+    </div>
+    <div class="scen" id="scen"></div>
+  </section>
+
+  <section class="sec" id="sec-faq">
+    <div class="wrap center">
       <p class="eyebrow rv">Questions fréquentes</p>
       <h2 class="big rv" style="--d:.08s">Vos questions, nos réponses.</h2>
       <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="sec gray" id="sec-docs">
+    <div class="wrap center">
+      <p class="eyebrow rv" id="docs-eyebrow">Documentation</p>
+      <h2 class="big rv" style="--d:.08s" id="docs-title">À télécharger</h2>
+      <div class="docs" id="docs-home"></div>
     </div>
   </section>
 
@@ -321,7 +449,7 @@ footer .wrap{display:grid;gap:1.5rem}
 <div id="pole-pages"></div>
 
 <!-- PACKS -->
-<section class="view sub light hidden" data-view="packs">
+<section class="view sub gray hidden" data-view="packs">
   <div class="wrap page">
     <a class="btn sm back" href="#accueil">← Retour à l'accueil</a>
     <p class="eyebrow">Bornes de recharge</p>
@@ -333,7 +461,6 @@ footer .wrap{display:grid;gap:1.5rem}
       <div class="finder-result hidden" id="finder-result" aria-live="polite"></div>
     </div>
     <div class="packs" id="packs-list"></div>
-    <div class="docs hidden" id="docs-list"></div>
   </div>
 </section>
 
@@ -347,7 +474,7 @@ footer .wrap{display:grid;gap:1.5rem}
       <div style="display:grid;gap:1.5rem">
         <article class="job">
           <h3 style="font-size:1.5rem">Technicien IRVE</h3>
-          <p style="color:var(--grey)">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France.</p>
+          <p class="muted">Bornes de recharge, maintenance, éclairage public et entrepôts, photovoltaïque. Interventions partout en France.</p>
           <ul><li>Rémunération : fixe + prime d'intervention</li><li>Carte carburant fournie</li></ul>
           <button type="button" id="postuler-irve" class="btn main sm" style="justify-self:start">Postuler à ce poste</button>
         </article>
@@ -376,7 +503,7 @@ footer .wrap{display:grid;gap:1.5rem}
 </section>
 
 <!-- DEVIS (sans coordonnées de contact) -->
-<section class="view sub light hidden" data-view="devis">
+<section class="view sub gray hidden" data-view="devis">
   <div class="wrap page">
     <a class="btn sm back" href="#accueil">← Retour à l'accueil</a>
     <div class="two">
@@ -433,7 +560,7 @@ footer .wrap{display:grid;gap:1.5rem}
 </section>
 
 <!-- CONTACTEZ-NOUS (seul endroit, avec les mentions légales, où figurent les coordonnées) -->
-<section class="view sub light hidden" data-view="contact">
+<section class="view sub hidden" data-view="contact">
   <div class="wrap page">
     <a class="btn sm back" href="#accueil">← Retour à l'accueil</a>
     <p class="eyebrow">Contact</p>
@@ -459,8 +586,8 @@ footer .wrap{display:grid;gap:1.5rem}
 <footer id="site-footer">
   <div class="wrap">
     <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
-    <div class="flinks"><a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a><a href="#faq">Questions fréquentes</a><a href="#contact">Contactez-nous</a></div>
-    <div class="footer-meta"><a href="#mentions">Mentions légales</a><span>© <span id="year"></span> Elikya Énergies</span></div>
+    <div class="flinks"><a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a><a href="#sec-faq">Questions fréquentes</a><a href="#contact">Contactez-nous</a></div>
+    <div class="footer-meta"><a href="#mentions">Mentions légales</a><span>© <span id="year"></span> Elikya Énergies. Tous droits réservés.</span></div>
   </div>
 </footer>
 <a id="fab" class="btn main sm" href="#devis">Demander un devis</a>
@@ -479,26 +606,20 @@ const SITE_CONFIG = {
 };
 
 // ===== PHOTOS : à déposer à la RACINE du dépôt GitHub (à côté de index.html), avec exactement ces noms =====
-// hero-* : bandeau de l'accueil.  pole-* : cartes de l'accueil et pages des pôles.
-// Si un fichier manque, une illustration dessinée s'affiche à la place.
+// Si un fichier manque, une illustration dessinée s'affiche à la place (jamais d'icône cassée).
 const IMAGES = {
-  'hero-bornes': 'hero-bornes.jpg',
-  'hero-solaire': 'hero-solaire.jpg',
-  'hero-eclairage': 'hero-eclairage.jpg',
-  'hero-maintenance': 'hero-maintenance.jpg',
-  'pole-bornes': 'pole-bornes.jpg',
-  'pole-solaire': 'pole-solaire.jpg',
-  'pole-eclairage': 'pole-eclairage.jpg',
-  'pole-maintenance': 'pole-maintenance.jpg',
-  'pack-p1': 'pack-p1.jpg',
-  'pack-p2': 'pack-p2.jpg',
-  'pack-p3': 'pack-p3.jpg',
-  'emploi': 'emploi.jpg',
-  'devis': 'casque-carte.jpg'
+  'hero-bornes': 'hero-bornes.jpg', 'hero-solaire': 'hero-solaire.jpg', 'hero-eclairage': 'hero-eclairage.jpg', 'hero-maintenance': 'hero-maintenance.jpg',
+  'pole-bornes': 'pole-bornes.jpg', 'pole-solaire': 'pole-solaire.jpg', 'pole-eclairage': 'pole-eclairage.jpg', 'pole-maintenance': 'pole-maintenance.jpg',
+  'pack-p1': 'pack-p1.jpg', 'pack-p2': 'pack-p2.jpg', 'pack-p3': 'pack-p3.jpg',
+  'emploi': 'emploi.jpg', 'devis': 'casque-carte.jpg',
+  'values': 'engagements.jpg',
+  'who-0': 'pour-particuliers.jpg', 'who-1': 'pour-entreprises.jpg', 'who-2': 'pour-collectivites.jpg',
+  'bg-eclairage': 'fond-eclairage.jpg', 'bg-maintenance': 'fond-maintenance.jpg',
+  'scenario-0': 'scenario-particuliers.jpg', 'scenario-1': 'scenario-sites.jpg'
 };
 const SLIDE_SECONDS = 3;
-const PACKS_DATA = {};
-const DOCS_DATA = [];
+const PACKS_DATA = {};   // { P1:{puissance:'',reseau:'',usage:'',tarif:''}, P2:{...}, P3:{...} }
+const DOCS_DATA = [];    // [{ titre:'Catalogue', fichier:'catalogue.pdf' }]
 const SECTEURS_DATA = {
   'France entière': 'Carte de la France — interventions partout en France'
 };
@@ -524,6 +645,7 @@ const SCENES = {
   emploi: () => franceMap(),
   devis: () => `<rect width='800' height='600' fill='#f4efe6'/><rect x='110' y='95' width='580' height='390' rx='8' fill='#fffdf9' stroke='#2b3440' stroke-width='4'/><path d='M320 125 L395 150 L455 210 L535 235 L565 305 L515 385 L445 435 L355 450 L275 415 L220 350 L245 275 L285 205 Z' fill='#e6dfd1' stroke='#2b3440' stroke-width='3'/><circle cx='390' cy='240' r='7' fill='${AC}'/><circle cx='315' cy='315' r='6' fill='#2b3440'/><circle cx='475' cy='325' r='6' fill='#2b3440'/><path d='M530 465A85 72 0 0 1 700 465Z' fill='#f2c200' stroke='#b48200' stroke-width='3'/><rect x='510' y='461' width='210' height='16' rx='8' fill='#d9a800'/>`
 };
+// Affiche l'illustration, puis la photo par-dessus si le fichier existe (essaie aussi .jpeg, .png, .webp)
 function media(scene, imgKey, alt) {
   const d = document.createElement('div');
   d.className = 'media'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', alt);
@@ -539,6 +661,21 @@ function media(scene, imgKey, alt) {
   }
   return d;
 }
+
+// ===== Icônes =====
+const IC = {
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5L10 21a2.1 2.1 0 0 1-3-3z"/>',
+  map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  lamp:'<path d="M7 21h10M12 21V7m0 0H6a4 4 0 0 1 4-4h2"/>',
+  home:'<path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-6h6v6"/>',
+  store:'<path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16"/><path d="M9 20v-6h6v6"/>',
+  building:'<path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3"/>',
+  doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>',
+  mail:'<path d="M3 6h18v12H3z"/><path d="M3 7l9 7 9-7"/>'
+};
+const ic = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 // ===== Contenu =====
 const POLES = [
@@ -567,22 +704,41 @@ const PACK_ITEMS = [
     value:'Pack P3 : grosse borne (sur étude et devis)' }
 ];
 const FINDER = [['Ma maison ou mon garage','P1'],['Un commerce ou un supermarché','P2'],['Un grand parking ou plusieurs bornes','P3']];
+const CLAIMS = [
+  ['Pour les particuliers','Pack P1 : borne résidentielle','Différentiel, disjoncteur et 5 m de câble offerts.'],
+  ['Pour les sites à forte fréquentation','Packs P2 et P3 : grosses bornes','Étude de votre site, puis devis.']
+];
 const VALUES = [
-  ['01','5 m de câble offerts sur le pack P1','Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
-  ['02','Des grosses bornes sur étude','Pour les supermarchés et grands sites, nous étudions votre site puis établissons un devis.'],
-  ['03','Partout en France','Interventions partout en France.'],
-  ['04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
+  ['OFFRE','01','5 m de câble offerts sur le pack P1','Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
+  ['SUR MESURE','02','Des grosses bornes sur étude','Pour les supermarchés et grands sites, nous étudions votre site puis établissons un devis.'],
+  ['COUVERTURE','03','Partout en France','Interventions partout en France.'],
+  ['SUIVI','04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
 ];
 const WHO = [
-  { t:'Particuliers', d:'Une borne de recharge pour votre maison ou votre garage, des panneaux solaires pour votre toiture.', service:'Bornes électriques' },
-  { t:'Entreprises et commerces', d:'Des bornes plus puissantes pour supermarchés, commerces et parkings d\'entreprise, ainsi que l\'éclairage et la maintenance de vos sites.', service:'Bornes électriques' },
-  { t:'Collectivités', d:'Éclairage extérieur des voies et des espaces publics, et suivi technique des installations.', service:'Éclairage public et des entrepôts' }
+  { t:'Particuliers', d:'Une borne de recharge pour votre maison ou votre garage, des panneaux solaires pour votre toiture.', service:'Bornes électriques', ic:'home', scene:'p1', alt:'Borne de recharge installée à la maison' },
+  { t:'Entreprises et commerces', d:'Des bornes plus puissantes pour supermarchés, commerces et parkings d\'entreprise, ainsi que l\'éclairage et la maintenance de vos sites.', service:'Bornes électriques', ic:'store', scene:'p2', alt:'Borne de recharge sur le parking d\'un commerce' },
+  { t:'Collectivités', d:'Éclairage extérieur des voies et des espaces publics, et suivi technique des installations.', service:'Éclairage public et des entrepôts', ic:'building', scene:'eclairage', alt:'Éclairage extérieur d\'une voie publique' }
 ];
 const STEPS = [
   ['Échange et photos','Vous nous décrivez votre besoin. Quelques photos du site nous aident à préparer la suite.'],
   ['Étude','Nous analysons votre demande. Pour les packs P2 et P3, nous étudions d\'abord votre site.'],
   ['Devis','Nous établissons un devis adapté à votre installation.'],
   ['Pose et suivi','Nous installons, puis nous assurons le contrôle, le dépannage et la maintenance.']
+];
+const ICO_ECL = [
+  ['map','Voies et espaces publics','Éclairage extérieur des voies, des abords et des espaces publics.'],
+  ['lamp','Quais et allées d\'entrepôts','Éclairage des quais, des zones de manœuvre et des allées d\'entrepôts.'],
+  ['bolt','Surfaces de stockage','Éclairage extérieur et des grands volumes et surfaces de stockage.']
+];
+const ICO_VS = [
+  ['home','Maison ou garage','Pack P1 : borne résidentielle, avec différentiel, disjoncteur et 5 m de câble offerts.'],
+  ['store','Commerce ou grand site','Packs P2 et P3 : étude préalable de votre site, puis devis.'],
+  ['shield','Protection électrique dédiée','Pose avec protection électrique dédiée.']
+];
+const ICO_MNT = [
+  ['shield','Inspection et contrôle des protections','Vérification périodique et contrôle des protections sur site.'],
+  ['wrench','Remise en état et dépannage','Dépannage sur site et remise en état des installations.'],
+  ['bolt','Suivi régulier des équipements','Un suivi régulier de vos équipements énergétiques.']
 ];
 const FAQ = [
   ['Que comprend le pack P1 ?','Le pack P1 est une borne résidentielle. Le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
@@ -595,6 +751,14 @@ const FAQ = [
   ['Puis-je travailler avec vous ?','Oui. Consultez la page « Emploi » : le poste de technicien IRVE est ouvert et vous pouvez aussi envoyer une candidature spontanée.']
 ];
 const NUMS = [[4,'','pôles d\'activité'],[3,'','types de bornes (P1, P2, P3)'],[5,' m','de câble offerts sur le pack P1'],[100,' %','partout en France']];
+const MEGA = [
+  ['Pôles',[['Bornes de recharge','#bornes'],['Panneaux solaires','#solaire'],['Éclairage','#eclairage'],['Maintenance','#maintenance']]],
+  ['Offres',[['Packs P1, P2, P3','#packs'],['Quel pack pour mon site ?','#packs'],['Demander un devis','#devis']]],
+  ['Entreprise',[['Nos engagements','#sec-valeurs'],['Notre méthode','#sec-methode'],['Pour qui','#sec-pourqui'],['Questions fréquentes','#sec-faq']]],
+  ['Nous rejoindre',[['Offres d\'emploi','#emploi'],['Candidature spontanée','#emploi']]],
+  ['Contact',[['Contactez-nous','#contact'],['Mentions légales','#mentions']]]
+];
+const SIDE = [['accueil','Accueil'],['sec-valeurs','Nos engagements'],['sec-poles','Nos pôles'],['sec-methode','Méthode'],['sec-pourqui','Pour qui'],['sec-chiffres','En chiffres'],['sec-eclairage','Éclairage'],['sec-packs','Packs'],['sec-maintenance','Maintenance'],['sec-couverture','Couverture'],['sec-faq','Questions fréquentes'],['sec-docs','Documentation']];
 const BACK = '<a class="btn sm back" href="#accueil">← Retour à l\'accueil</a>';
 
 // ===== SUPABASE (inchangé ; le site fonctionne même si le script est bloqué) =====
@@ -605,27 +769,48 @@ const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stag = (n, i, base) => { n.style.setProperty('--d', ((base || 0) + i * .1) + 's'); return n; };
 $('year').textContent = new Date().getFullYear();
 
-// ===== En-tête dynamique, progression, boutons flottants =====
-let current = 'accueil', lastY = 0;
-const header = $('top'), nav = $('nav'), menuBtn = $('menu-btn'), prog = $('prog'), topBtn = $('top-btn'), fab = $('fab');
+// ===== En-tête, grand menu, progression, parallaxe =====
+let current = 'accueil', lastY = 0, ticking = false;
+const header = $('top'), menuBtn = $('menu-btn'), prog = $('prog'), topBtn = $('top-btn'), fab = $('fab'), side = $('sidedots');
+const parallaxEls = Array.from(document.querySelectorAll('[data-px]'));
+function parallax() {
+  if (reduced || current !== 'accueil') return;
+  const vh = innerHeight;
+  parallaxEls.forEach((s) => {
+    const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+    const m = s.querySelector('.media'); if (!m) return;
+    const k = (r.top + r.height / 2 - vh / 2) / vh;
+    m.style.transform = `translate3d(0,${(-k * 40).toFixed(1)}px,0) scale(1.12)`;
+  });
+}
 function onScroll() {
-  const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight, menuOpen = header.classList.contains('menu-open');
   header.classList.toggle('solid', y > 40 || current !== 'accueil');
-  if (!nav.classList.contains('open')) {
+  if (!menuOpen) {
     if (y > 420 && y > lastY + 6) header.classList.add('hide');
     else if (y < lastY - 6 || y <= 420) header.classList.remove('hide');
   }
   lastY = y;
   prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
   topBtn.classList.toggle('show', y > 800);
+  parallax();
 }
-window.addEventListener('scroll', onScroll, { passive:true });
+window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive:true });
 topBtn.addEventListener('click', () => scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }));
-menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); header.classList.remove('hide'); });
+function setMenu(open) { header.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', String(open)); header.classList.remove('hide'); }
+menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!header.classList.contains('menu-open')); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', (e) => { if (header.classList.contains('menu-open') && !e.target.closest('#mega') && !e.target.closest('#menu-btn')) setMenu(false); });
+MEGA.forEach(([t, links]) => $('mcols').appendChild(el('div', '', `<h4>${t}</h4>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}`)));
+$('mega').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 
-// ===== Bandeau : 4 images qui défilent rapidement (hero-*) =====
+// ===== Navigation latérale par points =====
+SIDE.forEach(([id, label]) => { const a = el('a', '', `<span>${label}</span>`); a.href = '#' + id; a.dataset.id = id; a.setAttribute('aria-label', label); side.appendChild(a); });
+
+// ===== Bandeau : 4 images qui défilent rapidement (hero-*) + deux encarts =====
 const hero = $('accueil');
 POLES.forEach((p, i) => {
   const s = el('div', 'slide' + (i === 0 ? ' on' : '')); s.setAttribute('aria-roledescription', 'diapositive');
@@ -634,6 +819,7 @@ POLES.forEach((p, i) => {
     <div class="btns"><a class="btn main" href="#devis" data-service="${p.service}">Demander un devis</a><a class="btn" href="#${p.id}">En savoir plus</a></div>`));
   hero.appendChild(s);
 });
+const claims = el('div', 'claims', `<div class="wrap">${CLAIMS.map(([a, b, c]) => `<div class="claim"><small>${a}</small><strong>${b}</strong><span>${c}</span></div>`).join('')}</div>`); hero.appendChild(claims);
 const dots = el('div', 'dots'), dw = el('div', 'wrap'); dots.appendChild(dw); hero.appendChild(dots);
 hero.appendChild(el('span', 'scroll-hint', 'Défiler'));
 const slides = hero.querySelectorAll('.slide'), dotBtns = [];
@@ -655,27 +841,91 @@ hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { pas
 hero.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
 document.addEventListener('keydown', (e) => { if (current === 'accueil' && scrollY < innerHeight * .8 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(cur + (e.key === 'ArrowRight' ? 1 : -1)); });
 
-// ===== Accueil : valeurs, pour qui, pôles, méthode, chiffres, FAQ =====
-const stagger = (node, i) => { node.style.setProperty('--d', (i * .1) + 's'); return node; };
-VALUES.forEach(([n, t, d], i) => $('values').appendChild(stagger(el('div', 'rv', `<b>${n}</b><h3>${t}</h3><p>${d}</p>`), i)));
-WHO.forEach((w, i) => $('who').appendChild(stagger(el('div', 'whoc rv', `<h3>${w.t}</h3><p>${w.d}</p><a href="#devis" data-service="${w.service}">Faire une demande →</a>`), i)));
+// ===== Engagements =====
+$('vpic').appendChild(media('bornes', 'values', 'Borne de recharge installée'));
+VALUES.forEach(([lab, n, t, d], i) => $('vlist').appendChild(stag(el('div', 'vitem rv-r', `<small>${lab}</small><h3><b>${n}.</b>${t}</h3><p>${d}</p>`), i, .1)));
+
+// ===== Pôles en onglets (défilement automatique) =====
+let tabI = 0, tabT = null, tabsSeen = false;
 POLES.forEach((p, i) => {
-  const a = el('a', 'pcard rv'); a.href = '#' + p.id; stagger(a, i);
-  const pm = el('div', 'pcard-media'); pm.appendChild(media(p.id, 'pole-' + p.id, p.alt));
-  a.append(pm, el('div', 'pcard-body', `<h3>${p.titre}</h3><p>${p.accroche}</p><span class="more">En savoir plus →</span>`));
-  $('pcards').appendChild(a);
+  const b = el('button', 'tab' + (i === 0 ? ' on' : ''), `<small>0${i + 1}</small>${p.label.replace('Pôle ', '')}<i></i>`);
+  b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => { setTab(i); startTabs(); }); $('tablist').appendChild(b);
+  const pn = el('div', 'tpanel' + (i === 0 ? ' on' : '')); pn.appendChild(media(p.id, 'pole-' + p.id, p.alt));
+  pn.appendChild(el('div', 'tpbody', `<h3>${p.titre}</h3><p>${p.points[0]}. ${p.points[1]}.</p><div class="actions"><a class="btn main sm" href="#${p.id}">En savoir plus</a><a class="btn sm" href="#devis" data-service="${p.service}">Demander un devis</a></div>`));
+  $('tpanels').appendChild(pn);
 });
-STEPS.forEach(([t, d], i) => { const li = el('li', 'step rv', `<h3>${t}</h3><p>${d}</p>`); li.dataset.n = i + 1; $('steps').appendChild(stagger(li, i)); });
-NUMS.forEach(([n, suf, t], i) => $('nums').appendChild(stagger(el('div', 'rv', `<strong data-count="${n}" data-suffix="${suf}">0${suf}</strong><span>${t}</span>`), i)));
+function setTab(i) {
+  tabI = i;
+  $('tablist').querySelectorAll('.tab').forEach((t, k) => { t.classList.remove('on'); void t.offsetWidth; t.classList.toggle('on', k === i); });
+  $('tpanels').querySelectorAll('.tpanel').forEach((t, k) => t.classList.toggle('on', k === i));
+}
+function startTabs() { clearInterval(tabT); if (!reduced) tabT = setInterval(() => { if (current === 'accueil' && tabsSeen && !document.hidden) setTab((tabI + 1) % POLES.length); }, 5000); }
+startTabs();
+
+// ===== Méthode : étapes reliées à l'illustration centrale =====
+$('mcenter').appendChild(media('bornes', '', 'Illustration d\'une borne de recharge'));
+STEPS.forEach(([t, d], i) => {
+  const it = el('div', 'mitem ' + (i < 2 ? 'rv-l' : 'rv-r'), `<span class="n">${i + 1}</span><h3>${t}</h3><p>${d}</p><i class="mline"></i>`);
+  stag(it, i % 2, .1); $(i < 2 ? 'mcol-l' : 'mcol-r').appendChild(it);
+});
+
+// ===== Pour qui : panneaux qui s'élargissent =====
+function setW(i) { $('wpanels').querySelectorAll('.wpanel').forEach((p, k) => p.classList.toggle('on', k === i)); }
+WHO.forEach((w, i) => {
+  const p = el('div', 'wpanel' + (i === 0 ? ' on' : '')); p.tabIndex = 0;
+  p.appendChild(media(w.scene, 'who-' + i, w.alt));
+  p.appendChild(el('div', 'wbody', `<span class="ic">${ic(w.ic)}</span><h3>${w.t}</h3><p>${w.d}</p><a href="#devis" data-service="${w.service}">Faire une demande →</a>`));
+  ['mouseenter', 'focus', 'click'].forEach((ev) => p.addEventListener(ev, () => setW(i)));
+  $('wpanels').appendChild(p);
+});
+
+// ===== Chiffres =====
+NUMS.forEach(([n, suf, t], i) => $('nums').appendChild(stag(el('div', 'rv-z', `<strong data-count="${n}" data-suffix="${suf}">0${suf}</strong><span>${t}</span>`), i)));
+
+// ===== Sections à icônes, fonds photo, comparaison =====
+const iconItems = (box, arr) => arr.forEach(([i, t, d], k) => box.appendChild(stag(el('div', 'ico rv', `<span class="ic" style="color:var(--accent)">${ic(i)}</span><h3>${t}</h3><p>${d}</p>`), k, .1)));
+iconItems($('ico-ecl'), ICO_ECL); iconItems($('ico-mnt'), ICO_MNT); iconItems($('ico-vs'), ICO_VS);
+document.querySelectorAll('#ico-ecl .ico,#ico-mnt .ico').forEach((n) => n.parentElement.parentElement.parentElement.classList.contains('bgsec') && n.classList.add('d'));
+$('sec-eclairage').insertBefore(media('eclairage', 'bg-eclairage', 'Éclairage extérieur'), $('sec-eclairage').firstChild);
+$('sec-maintenance').insertBefore(media('maintenance', 'bg-maintenance', 'Technicien devant une installation électrique'), $('sec-maintenance').firstChild);
+[['p1', 'pack-p1', 'Pack P1', 'Pour les particuliers', 'Borne résidentielle', 'Offerts : différentiel, disjoncteur et 5 m de câble.', 'P1', 'Choisir ce pack', 'rv-l'],
+ ['p2', 'pack-p2', 'Packs P2 et P3', 'Pour les sites à forte fréquentation', 'Grosses bornes sur étude', 'Supermarché, commerce, grand parking : étude de votre site, puis devis.', 'P2', 'Demander une étude et un devis', 'rv-r']].forEach(([sc, key, , small, h, p, pk, cta, anim]) => {
+  const it = PACK_ITEMS.find((x) => x.key === pk);
+  const c = el('div', 'vsc ' + anim), m = el('div', 'vsm'); m.appendChild(media(sc, key, it.alt));
+  const b = el('div', 'vsb', `<small>${small}</small><h3>${h}</h3><p>${p}</p>`);
+  const btn = el('button', 'btn main sm choose-pack', cta); btn.type = 'button'; btn.dataset.key = it.key; btn.dataset.value = it.value; btn.dataset.study = it.study ? '1' : '0';
+  b.appendChild(btn); c.append(m, b); $('vs').appendChild(c);
+});
+$('vs').appendChild(el('span', 'vsbadge', 'VS'));
+[['p1', 'scenario-0', 'Pour les particuliers', 5, ' m', 'de câble offerts', 'Pack P1 : le différentiel et le disjoncteur sont offerts aussi.'],
+ ['p3', 'scenario-1', 'Pour les sites à forte fréquentation', null, 'Sur étude', 'puis sur devis', 'Packs P2 et P3 : supermarchés, commerces, grands parkings.']].forEach(([sc, key, small, num, big, u, d]) => {
+  const s = el('div', 'sp'); s.setAttribute('data-px', ''); s.appendChild(media(sc, key, small));
+  s.appendChild(el('div', 'spb', `<small>${small}</small>${num !== null ? `<strong data-count="${num}" data-suffix="${big}">0${big}</strong>` : `<strong style="font-size:clamp(2.6rem,7vw,4.6rem)">${big}</strong>`}<span class="u">${u}</span><span class="d">${d}</span>`));
+  $('scen').appendChild(s); parallaxEls.push(s);
+});
+
+// ===== FAQ (une seule question ouverte à la fois) =====
 FAQ.forEach(([q, a]) => {
   const d = el('details', '', `<summary>${q}</summary><div class="ans">${a}</div>`);
   d.addEventListener('toggle', () => { if (d.open) $('faq-list').querySelectorAll('details').forEach((o) => { if (o !== d) o.open = false; }); });
   $('faq-list').appendChild(d);
 });
 
+// ===== Documentation : vos fichiers s'il y en a, sinon deux actions =====
+(function () {
+  let items;
+  if (DOCS_DATA.length) items = DOCS_DATA.map((d) => ({ t:d.titre, d:'Document à télécharger.', href:d.fichier, cta:'Télécharger', dl:true, ic:'doc' }));
+  else {
+    $('docs-eyebrow').textContent = 'Prochaine étape'; $('docs-title').textContent = 'Passez à l\'action.';
+    items = [{ t:'Demander un devis', d:'Décrivez votre besoin : nous revenons vers vous avec une proposition.', href:'#devis', cta:'Demander un devis', ic:'doc' },
+             { t:'Contactez-nous', d:'Une question ? Retrouvez nos coordonnées.', href:'#contact', cta:'Contactez-nous', ic:'mail' }];
+  }
+  items.forEach((d, i) => $('docs-home').appendChild(stag(el('div', 'doc rv', `<span class="ic">${ic(d.ic)}</span><h3>${d.t}</h3><p>${d.d}</p><a class="btn main sm" href="${d.href}"${d.dl ? ' download' : ''}>${d.cta}</a>`), i)));
+})();
+
 // ===== Pages des pôles (sous-sections isolées) =====
 POLES.forEach((p, i) => {
-  const sec = el('section', 'view sub hidden' + (i % 2 ? ' light' : '')); sec.dataset.view = p.id;
+  const sec = el('section', 'view sub hidden' + (i % 2 ? '' : ' dark')); sec.dataset.view = p.id;
   const grid = el('div', 'pole' + (i % 2 ? ' rev' : ''));
   const pic = el('div', 'pic'); pic.appendChild(media(p.id, 'pole-' + p.id, p.alt));
   const extra = p.id === 'bornes' ? '<a class="btn" href="#packs">Voir les packs</a>' : '';
@@ -708,7 +958,6 @@ FINDER.forEach(([label, key]) => {
   });
   $('choices').appendChild(b);
 });
-if (DOCS_DATA.length) { $('docs-list').classList.remove('hidden'); DOCS_DATA.forEach((d) => $('docs-list').appendChild(el('div', 'doc', `<h3 style="font-size:1.1rem">${d.titre}</h3><a class="btn sm" href="${d.fichier}" download>Télécharger</a>`))); }
 
 // ===== Emploi et devis : visuels =====
 $('emploi-media').appendChild(media('emploi', 'emploi', 'Carte de la France : interventions partout en France'));
@@ -717,9 +966,7 @@ $('devis-media').appendChild(media('devis', 'devis', 'Casque de chantier et cart
 // ===== Secteurs =====
 const hasSecteurs = Object.keys(SECTEURS_DATA).length > 0;
 const secteurWrap = $('secteur-wrap'), secteurSelect = $('secteur-select'), posteSelect = $('poste-select');
-if (hasSecteurs) {
-  secteurSelect.innerHTML = '<option value="">Choisir un secteur</option>' + Object.entries(SECTEURS_DATA).map(([n, z]) => `<option value="${n}">${z ? n + ' : ' + z : n}</option>`).join('');
-}
+if (hasSecteurs) secteurSelect.innerHTML = '<option value="">Choisir un secteur</option>' + Object.entries(SECTEURS_DATA).map(([n, z]) => `<option value="${n}">${z ? n + ' : ' + z : n}</option>`).join('');
 function syncSecteur() { const s = hasSecteurs && posteSelect.value === 'Technicien IRVE'; secteurWrap.classList.toggle('hidden', !s); secteurSelect.required = s; }
 posteSelect.addEventListener('change', syncSecteur); syncSecteur();
 
@@ -744,45 +991,58 @@ $('legal-body').innerHTML = `
   <div><strong>Données personnelles :</strong> les informations des formulaires de devis et de candidature sont enregistrées (base Supabase) pour traiter votre demande, et uniquement pour cela. Les photos facultatives servent à l'étude technique. Les données sont conservées le temps nécessaire au suivi du devis ou de la candidature.</div>
   <div><strong>Vos droits :</strong> accès, rectification et suppression de vos données${SITE_CONFIG.email ? ` en écrivant à ${SITE_CONFIG.email}` : ''}.</div>`;
 
-// ===== NAVIGATION : une seule page visible à la fois (le bouton Retour du navigateur fonctionne) =====
+// ===== NAVIGATION : une page à la fois (le bouton Retour du navigateur fonctionne) =====
 const VIEWS = ['accueil', 'bornes', 'solaire', 'eclairage', 'maintenance', 'packs', 'emploi', 'devis', 'contact', 'mentions'];
-const ANCHORS = ['intro', 'pourqui', 'poles-home', 'methode', 'chiffres', 'faq'];
-const ALIASES = { 'contactez-nous': 'contact' };
+const ALIASES = { 'contactez-nous': 'contact', 'faq': 'sec-faq', 'intro': 'sec-valeurs' };
 function route() {
   let name = location.hash.replace('#', '') || 'accueil';
   name = ALIASES[name] || name;
-  const anchor = ANCHORS.includes(name) ? name : null;
-  if (anchor) name = 'accueil';
+  let anchor = null;
+  if (name.startsWith('sec-') && $(name)) { anchor = name; name = 'accueil'; }
   if (!VIEWS.includes(name)) name = 'accueil';
+  const wasHome = current === 'accueil';
   current = name;
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('hidden', v.dataset.view !== name));
   $('site-footer').classList.toggle('hidden', name !== 'accueil');
+  side.classList.toggle('show', name === 'accueil');
   fab.classList.toggle('hidden', ['devis', 'contact', 'mentions'].includes(name));
-  nav.querySelectorAll('a[href^="#"]').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + name));
-  nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
-  header.classList.remove('hide');
-  if (anchor) setTimeout(() => $(anchor).scrollIntoView({ behavior:'auto' }), 30); else window.scrollTo(0, 0);
-  lastY = window.scrollY;
-  onScroll();
+  document.querySelectorAll('#topnav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + name));
+  setMenu(false);
+  const smooth = wasHome && !reduced ? 'smooth' : 'auto';
+  if (anchor) { const go = () => $(anchor).scrollIntoView({ behavior: smooth }); wasHome ? go() : setTimeout(go, 40); }
+  else window.scrollTo({ top:0, behavior: name === 'accueil' ? smooth : 'auto' });
+  lastY = window.scrollY; onScroll();
 }
 window.addEventListener('hashchange', route);
-route();
+document.addEventListener('click', (e) => {
+  const l = e.target.closest('a[href^="#"]'); if (!l) return;
+  const h = l.getAttribute('href');
+  if (h.length > 1 && h === location.hash) { e.preventDefault(); route(); }
+});
 
-// ===== Apparition au défilement, compteurs animés =====
+// ===== Apparition au défilement, compteurs animés, points latéraux =====
 function countUp(node) {
   const end = +node.dataset.count, suf = node.dataset.suffix || '';
   if (reduced) { node.textContent = end + suf; return; }
-  const t0 = performance.now(), dur = 1400;
+  const t0 = performance.now(), dur = 1500;
   (function step(t) { const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3))); node.textContent = v + suf; if (k < 1) requestAnimationFrame(step); })(t0);
 }
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
-    en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(en.target);
+    en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (en.target.matches('[data-count]')) countUp(en.target);
+    io.unobserve(en.target);
   }), { threshold:.15 });
-  document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+  document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-z,.sp').forEach((n) => io.observe(n));
+  const dotLinks = {}; side.querySelectorAll('a').forEach((a) => { dotLinks[a.dataset.id] = a; });
+  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting && dotLinks[en.target.id]) { Object.values(dotLinks).forEach((a) => a.classList.remove('on')); dotLinks[en.target.id].classList.add('on'); }
+  }), { rootMargin:'-45% 0px -50% 0px' });
+  SIDE.forEach(([id]) => { const s = $(id); if (s) spy.observe(s); });
+  new IntersectionObserver((en) => { tabsSeen = en[0].isIntersecting; }, { threshold:.3 }).observe($('sec-poles'));
 } else {
-  document.querySelectorAll('.rv').forEach((n) => n.classList.add('in')); document.querySelectorAll('[data-count]').forEach(countUp);
+  document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-z,.sp').forEach((n) => n.classList.add('in')); document.querySelectorAll('[data-count]').forEach(countUp); tabsSeen = true;
 }
 
 // ===== Devis : pack, étude et photos selon le pôle =====
@@ -886,6 +1146,8 @@ $('application-form').addEventListener('submit', async (e) => {
   } catch (err) { console.error('Erreur envoi candidature :', err); showFb(fb, false, GENERIC_ERR); }
   finally { btn.disabled = false; btn.textContent = label; }
 });
+
+route();
 </script>
 </body>
 </html>
