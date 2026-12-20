@@ -339,6 +339,25 @@ footer .wrap{display:grid;gap:1.5rem}
 #loader{display:none}.rv,.rv-l,.rv-r,.rv-z,.slide .wrap>*{opacity:1;transform:none;transition:none}.split .w>span{transform:none;transition:none}
 .view:not(.hidden){animation:none}.slide,.slide .media,.btn,.pack,.wpanel,.doc,.vsc,.mline{transition:none}
 .dots button.on i,.tab.on i{animation:none;width:100%}.scroll-hint,.mtrack,.mitem.in .n{animation:none}.mline{width:2.8rem}}
+
+/* ===== COUCHE DYNAMISME ===== */
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,rgba(251,146,60,.17),rgba(96,165,250,.06) 45%,transparent 70%);mix-blend-mode:screen;display:none;will-change:transform}
+@media(pointer:fine){#glow{display:block}}
+.mfx{scale:1.18}
+.clipr{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.22,1,.36,1)}
+.clipr.in{clip-path:inset(0 0 0 0)}
+.hs .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.hs .w>span{display:inline-block;transform:translateY(118%);transition:transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i)*.08s + .1s)}
+.slide.on .hs .w>span{transform:none}
+.bigword{overflow:hidden;white-space:nowrap;background:var(--navy);padding:1rem 0;line-height:1}
+.bigword.light{background:var(--paper)}
+.bigword span{display:inline-block;font:800 clamp(4.5rem,15vw,12rem) Archivo,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);will-change:transform;text-transform:uppercase}
+.bigword.light span{-webkit-text-stroke:1.5px rgba(10,16,32,.3)}
+#sec-poles.pin{height:320vh;padding:0}
+#sec-poles.pin>.wrap{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:5.5rem;padding-bottom:2rem}
+#sec-poles.pin .tabs{margin-top:1.6rem}
+#sec-poles.pin .tpanels{aspect-ratio:auto;height:min(56vh,31rem)}
+#sec-poles.pin .tab.on i{animation:none}
 </style>
 </head>
 <body>
@@ -649,7 +668,7 @@ const IMAGES = {
   'pack-p1': 'pack-p1.jpg', 'pack-p2': 'pack-p2.jpg', 'pack-p3': 'pack-p3.jpg',
   'emploi': 'emploi.jpg', 'devis': 'casque-carte.jpg',
   'values': 'engagements.jpg',
-  'methode': 'methode.jpg',                       // <<< PHOTO « NOTRE MÉTHODE » (carrée, sujet centré, affichée dans un cercle)
+  'methode': 'methode.jpg',                       // photo « Notre méthode » (carrée, sujet centré, affichée dans un cercle)
   'who-0': 'pour-particuliers.jpg', 'who-1': 'pour-entreprises.jpg', 'who-2': 'pour-collectivites.jpg',
   'bg-eclairage': 'fond-eclairage.jpg', 'bg-maintenance': 'fond-maintenance.jpg',
   'scenario-0': 'scenario-particuliers.jpg', 'scenario-1': 'scenario-sites.jpg'
@@ -1219,6 +1238,131 @@ $('application-form').addEventListener('submit', async (e) => {
   } catch (err) { console.error('Erreur envoi candidature :', err); showFb(fb, false, GENERIC_ERR); }
   finally { btn.disabled = false; btn.textContent = label; }
 });
+
+/* ===== COUCHE DYNAMISME ===== */
+(function () {
+  if (reduced) return;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // 1) Titres du bandeau : mot par mot à chaque image
+  document.querySelectorAll('.slide h1,.slide h2').forEach((h) => {
+    const t = h.textContent.trim(); h.setAttribute('aria-label', t); h.classList.add('hs');
+    h.innerHTML = t.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  });
+
+  // 2) Apparitions supplémentaires (rejouées dans les deux sens)
+  const rvIO = new IntersectionObserver((es) => es.forEach((en) => en.target.classList.toggle('in', en.isIntersecting)), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  const addRv = (sel, cls, step) => document.querySelectorAll(sel).forEach((n, i) => {
+    if (n.matches('.rv,.rv-l,.rv-r,.rv-z')) return;
+    n.classList.add(cls); n.style.setProperty('--d', ((i % 6) * step) + 's'); rvIO.observe(n);
+  });
+  addRv('.faq details', 'rv', .06); addRv('.scenes span', 'rv-z', .08); addRv('.pts li', 'rv-l', .1);
+  addRv('.chips span', 'rv-z', .06); addRv('.clist a', 'rv-l', .1);
+  document.querySelectorAll('.vsm,.pack-media,.photo,.pic').forEach((n) => { n.classList.add('clipr'); rvIO.observe(n); });
+
+  // 3) Défilement à plusieurs vitesses (profondeur)
+  const TR = [], live = new Set();
+  const trk = (sel, s, alt, kind) => document.querySelectorAll(sel).forEach((n, i) => {
+    if (kind === 'm' && n.closest('[data-px]')) return;
+    const c = { n, s: (alt && i % 2 ? -1 : 1) * s }; n._c = c; if (kind === 'm') n.classList.add('mfx'); TR.push(c);
+  });
+  trk('[data-view="accueil"] section:not(.hero) .big', 26);
+  trk('[data-view="accueil"] section:not(.hero) .eyebrow', -14);
+  trk('[data-view="accueil"] section:not(.hero) .lead', 16);
+  trk('.vitem', 18, true); trk('.mitem', 22, true); trk('.nums > div', 24, true); trk('.ico', 16, true);
+  trk('.vsw', 20, true); trk('#docs-home > div', 14, true); trk('.scenes', 10);
+  trk('.pack-media .media', 34, false, 'm'); trk('.vsm .media', 34, false, 'm'); trk('.photo .media', 30, false, 'm');
+  trk('.pic .media', 40, false, 'm'); trk('.wpanel .media', 30, false, 'm'); trk('.tpanel .media', 24, false, 'm');
+  const lio = new IntersectionObserver((es) => { es.forEach((en) => { en.isIntersecting ? live.add(en.target._c) : live.delete(en.target._c); }); fx(); }, { rootMargin: '25% 0px' });
+  TR.forEach((c) => lio.observe(c.n));
+
+  // 4) Grands mots qui glissent avec le défilement
+  const BW = [];
+  function bigword(before, txt, light, dir) {
+    const d = el('div', 'bigword' + (light ? ' light' : '')); d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<span>${txt}</span>`;
+    before.parentNode.insertBefore(d, before); BW.push({ d, s: d.firstChild, dir });
+  }
+  bigword($('sec-methode'), 'Énergie &nbsp;·&nbsp; Recharge &nbsp;·&nbsp; Solaire &nbsp;·&nbsp; Lumière &nbsp;·&nbsp; Maintenance', false, 1);
+  bigword($('sec-chiffres'), 'Elikya Énergies &nbsp;·&nbsp; Partout en France &nbsp;·&nbsp; Elikya Énergies', true, -1);
+
+  // 5) « Nos pôles » : la section reste fixe et change de pôle en défilant (ordinateur)
+  const pol = $('sec-poles'); let pinOn = false;
+  const _st = startTabs;
+  startTabs = function () { if (pinOn) { clearInterval(tabT); return; } _st(); };
+  function setPin() {
+    const want = innerWidth >= 900;
+    if (want !== pinOn) { pinOn = want; pol.classList.toggle('pin', want); if (want) clearInterval(tabT); else startTabs(); }
+  }
+  document.querySelectorAll('#tablist .tab').forEach((b, i) => b.addEventListener('click', () => {
+    if (!pinOn) return;
+    const r = pol.getBoundingClientRect();
+    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * ((i + .5) / POLES.length), behavior: 'smooth' });
+  }));
+
+  // 6) « Pour qui » : les panneaux s'ouvrent l'un après l'autre
+  let wI = 0, wHover = false, wSeen = false; const wp = $('wpanels');
+  wp.addEventListener('mouseenter', () => { wHover = true; }); wp.addEventListener('mouseleave', () => { wHover = false; });
+  new IntersectionObserver((e) => { wSeen = e[0].isIntersecting; }, { threshold: .4 }).observe(wp);
+  setInterval(() => { if (wSeen && !wHover && current === 'accueil' && !document.hidden) { wI = (wI + 1) % WHO.length; setW(wI); } }, 3200);
+
+  // 7) Effets liés au défilement
+  const heroWraps = Array.from(document.querySelectorAll('.hero .slide .wrap')), claimsEl = document.querySelector('.hero .claims');
+  const tabEls = Array.from(document.querySelectorAll('#tablist .tab'));
+  function fx() {
+    const vh = innerHeight, y = scrollY;
+    live.forEach((c) => {
+      const r = c.n.getBoundingClientRect(), k = clamp((r.top + r.height / 2 - vh / 2) / vh, -1.2, 1.2);
+      c.n.style.translate = `0 ${(-k * c.s).toFixed(1)}px`;
+    });
+    if (current !== 'accueil') return;
+    const p = clamp(y / vh, 0, 1);
+    heroWraps.forEach((w) => { w.style.translate = `0 ${(p * 140).toFixed(0)}px`; w.style.opacity = (1 - p * 1.25).toFixed(2); });
+    if (claimsEl) { claimsEl.style.translate = `0 ${(p * 90).toFixed(0)}px`; claimsEl.style.opacity = (1 - p * 1.6).toFixed(2); }
+    BW.forEach(({ d, s, dir }) => {
+      const r = d.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      const q = (vh - r.top) / (vh + r.height), over = Math.max(s.scrollWidth - innerWidth, 0) + innerWidth * .4;
+      s.style.transform = `translate3d(${(dir > 0 ? -q * over : -(1 - q) * over).toFixed(0)}px,0,0)`;
+    });
+    if (pinOn) {
+      const r = pol.getBoundingClientRect(), tot = r.height - vh;
+      if (r.top < vh && r.bottom > 0 && tot > 0) {
+        const q = clamp(-r.top / tot, 0, .9999), n = POLES.length, idx = Math.floor(q * n);
+        if (idx !== tabI) setTab(idx);
+        tabEls.forEach((t, k) => { const b = t.querySelector('i'); if (b) b.style.width = k === idx ? ((q * n - idx) * 100).toFixed(0) + '%' : '0%'; });
+      }
+    }
+  }
+  const _par = parallax; parallax = function () { _par(); fx(); };
+  setPin(); window.addEventListener('resize', () => { setPin(); fx(); });
+
+  // 8) Bandeau de mots lié à la vitesse de défilement + lumière qui suit la souris + boutons « aimantés »
+  const mt = $('mtrack'); mt.style.animation = 'none';
+  const glow = el('div', ''); glow.id = 'glow'; document.body.appendChild(glow);
+  const mag = Array.from(document.querySelectorAll('.btn.main'));
+  let px = innerWidth / 2, py = innerHeight / 2, gx = px, gy = py, moved = false, mx = 0, lastS = scrollY, vel = 0;
+  document.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; moved = true; }, { passive: true });
+  (function tick() {
+    if (fine) {
+      gx += (px - gx) * .12; gy += (py - gy) * .12; glow.style.transform = `translate3d(${(gx - 260).toFixed(0)}px,${(gy - 260).toFixed(0)}px,0)`;
+      if (moved) {
+        mag.forEach((b) => {
+          if (!b.offsetParent) return;
+          const r = b.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+          if (Math.hypot(dx, dy) < 90) b.style.translate = `${(dx * .25).toFixed(1)}px ${(dy * .35).toFixed(1)}px`;
+          else if (b.style.translate) b.style.translate = '';
+        });
+        moved = false;
+      }
+    }
+    const s = scrollY; vel += ((s - lastS) - vel) * .12; lastS = s;
+    if (current === 'accueil') {
+      mx += .7 + vel * .6; const half = mt.scrollWidth / 2 || 1;
+      mt.style.transform = `translate3d(${-(((mx % half) + half) % half)}px,0,0)`;
+    }
+    requestAnimationFrame(tick);
+  })();
+  fx();
+})();
 
 route();
 </script>
