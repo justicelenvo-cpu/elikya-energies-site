@@ -77,6 +77,8 @@ header.hide{transform:translateY(-100%)}
 .bar{display:flex;align-items:center;gap:1.2rem;height:4.5rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif;margin-right:auto}
 .brand img{height:2.8rem;width:2.8rem;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.footer-brand{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:.35rem}
+.footer-brand img{height:2.6rem;width:2.6rem;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .topnav{display:none;gap:1.5rem}
 @media(min-width:1100px){.topnav{display:flex}}
 .topnav a{text-decoration:none;font-size:.85rem;font-weight:500;position:relative;padding:.3rem 0}
@@ -342,12 +344,12 @@ html[data-motion="off"] .mline{width:2.8rem}
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div style="text-align:center"><img src="logo-elikya.png" alt="" style="height:5.5rem;width:5.5rem;object-fit:contain;margin:0 auto .9rem;border-radius:50%;background:#fff;padding:6px" onerror="this.style.display='none'"><span>Elikia Énergies</span><i></i></div></div>
+<div id="loader" aria-hidden="true"><div style="text-align:center"><img data-logo src="/logo-elikya.png" alt="" style="height:5.5rem;width:5.5rem;object-fit:contain;margin:0 auto .9rem;border-radius:50%;background:#fff;padding:6px"><span>Elikia Énergies</span><i></i></div></div>
 <noscript><p style="padding:1rem;text-align:center">Ce site nécessite JavaScript pour s'afficher.</p></noscript>
 <div id="prog"></div>
 <header id="top">
   <div class="wrap bar">
-    <a href="#accueil" class="brand"><img src="logo-elikya.png" alt="Logo Elikia Énergies" onerror="this.style.display='none'" /><span>Elikia Énergies</span></a>
+    <a href="#accueil" class="brand"><img data-logo src="/logo-elikya.png" alt="Logo Elikia Énergies" /><span>Elikia Énergies</span></a>
     <nav class="topnav" id="topnav" aria-label="Navigation principale">
       <a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a>
     </nav>
@@ -598,7 +600,7 @@ html[data-motion="off"] .mline{width:2.8rem}
 </main>
 <footer id="site-footer">
   <div class="wrap">
-    <div><strong style="color:#fff;font-size:1rem">Elikia Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
+    <div class="footer-brand"><img data-logo src="/logo-elikya.png" alt="Logo Elikia Énergies" /><div><strong style="color:#fff;font-size:1rem">Elikia Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div></div>
     <div class="flinks"><a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a><a href="#sec-faq">Questions fréquentes</a><a href="#contact">Contactez-nous</a></div>
     <div class="footer-meta"><a href="#mentions">Mentions légales</a><button type="button" id="motion-btn" class="btn sm"></button><span>© <span id="year"></span> Elikia Énergies. Tous droits réservés.</span></div>
   </div>
@@ -612,7 +614,6 @@ window.addEventListener('error', (e) => {
     console.warn('Image introuvable :', e.target.currentSrc || e.target.src);
   }
 }, true);
-
 // ===== COORDONNÉES (affichées uniquement dans « Contactez-nous » et les mentions légales) =====
 const SITE_CONFIG = {
   email: 'contact@groupeelikiaenergie.com',
@@ -626,6 +627,23 @@ const SITE_CONFIG = {
 // ===== PHOTOS : à déposer à la RACINE du dépôt GitHub (à côté de index.html), avec exactement ces noms =====
 // Le logo « logo-elikya.png » sert aussi d'icône d'onglet et d'aperçu de partage.
 // Si un fichier manque, une illustration dessinée s'affiche à la place (jamais d'icône cassée).
+const LOGO_CANDIDATES = ['/logo-elikya.png', 'logo-elikya.png', './assets/logo-elikya.png', 'assets/logo-elikya.png'];
+function bindLogoFallback(img) {
+  if (!img || img.dataset.logoBound) return;
+  img.dataset.logoBound = '1';
+  let idx = 0;
+  const tryNext = () => {
+    idx += 1;
+    if (idx < LOGO_CANDIDATES.length) {
+      img.src = LOGO_CANDIDATES[idx];
+    } else {
+      img.style.display = 'none';
+    }
+  };
+  img.addEventListener('error', tryNext);
+  if (img.complete && img.naturalWidth === 0) tryNext();
+}
+document.querySelectorAll('img[data-logo]').forEach(bindLogoFallback);
 const IMAGES = {
   'hero-bornes': 'hero-bornes.jpg', 'hero-solaire': 'hero-solaire.jpg', 'hero-eclairage': 'hero-eclairage.jpg', 'hero-maintenance': 'hero-maintenance.jpg',
   'pole-bornes': 'pole-bornes.jpg', 'pole-solaire': 'pole-solaire.jpg', 'pole-eclairage': 'pole-eclairage.jpg', 'pole-maintenance': 'pole-maintenance.jpg',
@@ -1284,4 +1302,3 @@ route();
 </script>
 </body>
 </html>
-```[cite: 4]
