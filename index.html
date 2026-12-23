@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance</title>
-<meta name="description" content="Elikya Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique. Interventions partout en France." />
+<title>Elikia Énergies | Bornes, panneaux solaires, éclairage et maintenance</title>
+<meta name="description" content="Elikia Énergies : installation de bornes de recharge, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique. Interventions partout en France." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.groupeelikiaenergie.com/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Elikya Énergies | Bornes, panneaux solaires, éclairage et maintenance" />
+<meta property="og:title" content="Elikia Énergies | Bornes, panneaux solaires, éclairage et maintenance" />
 <meta property="og:description" content="Installation de bornes de recharge, panneaux solaires, éclairage et maintenance technique." />
 <meta property="og:url" content="https://www.groupeelikiaenergie.com/" />
-<meta property="og:image" content="https://www.groupeelikiaenergie.com/logo-elikya.png" />
+<meta property="og:image" content="https://www.groupeelikiaenergie.com/logo-elikia.png" />
 <meta name="twitter:card" content="summary" />
-<link rel="icon" type="image/png" href="/logo-elikya.png" />
-<link rel="apple-touch-icon" href="/logo-elikya.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Elikya Énergies","url":"https://www.groupeelikiaenergie.com/","logo":"https://www.groupeelikiaenergie.com/logo-elikya.png"}</script>
+<link rel="icon" type="image/png" href="/logo-elikia.png" />
+<link rel="apple-touch-icon" href="/logo-elikia.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Elikia Énergies","url":"https://www.groupeelikiaenergie.com/","logo":"https://www.groupeelikiaenergie.com/logo-elikia.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <noscript><style>#loader{display:none!important}</style></noscript>
 <style>
-:root{--accent:#C2410C;/* À remplacer par la couleur exacte du logo */--accent-l:#FB923C;--blue:#60A5FA;--navy:#070D1A;--navy2:#0B1428;--slate:#101B33;--paper:#EDF0F5}
+:root{--accent:#C2410C;/* À remplacer par une couleur du logo si vous le souhaitez */--accent-l:#FB923C;--blue:#60A5FA;--navy:#070D1A;--navy2:#0B1428;--slate:#101B33;--paper:#EDF0F5}
 .dark{--bg:var(--navy);--fg:#fff;--mut:#A6B4CE;--card:#101B33;--bd:#22304F;--ac:var(--accent-l)}
 .slate{--bg:var(--slate);--fg:#fff;--mut:#AEBCD6;--card:#16233F;--bd:#2A3B5E;--ac:var(--accent-l)}
 .paper{--bg:var(--paper);--fg:#0A1020;--mut:#52607A;--card:#fff;--bd:#D2D9E6;--ac:var(--accent)}
@@ -81,7 +81,7 @@ header.solid,header.menu-open{background:rgba(7,13,26,.92);-webkit-backdrop-filt
 header.hide{transform:translateY(-100%)}
 .bar{display:flex;align-items:center;gap:1.2rem;height:4.5rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.1rem Archivo,sans-serif;margin-right:auto}
-.brand img{height:2.4rem;width:auto}
+.brand img{height:2.8rem;width:2.8rem;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .topnav{display:none;gap:1.5rem}
 @media(min-width:1100px){.topnav{display:flex}}
 .topnav a{text-decoration:none;font-size:.85rem;font-weight:500;position:relative;padding:.3rem 0}
@@ -335,10 +335,16 @@ footer .wrap{display:grid;gap:1.5rem}
 #fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:75;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #top-btn{position:fixed;right:1.2rem;bottom:4.8rem;z-index:75;width:3rem;height:3rem;border-radius:50%;border:1px solid #2A3B5E;background:#101B33;color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
 #top-btn.show{opacity:1;visibility:visible;transform:none}
-@media(prefers-reduced-motion:reduce){
-#loader{display:none}.rv,.rv-l,.rv-r,.rv-z,.slide .wrap>*{opacity:1;transform:none;transition:none}.split .w>span{transform:none;transition:none}
-.view:not(.hidden){animation:none}.slide,.slide .media,.btn,.pack,.wpanel,.doc,.vsc,.mline{transition:none}
-.dots button.on i,.tab.on i{animation:none;width:100%}.scroll-hint,.mtrack,.mitem.in .n{animation:none}.mline{width:2.8rem}}
+
+/* Animations coupées uniquement si le visiteur a choisi « Animations : désactivées » (bouton en bas de page) */
+html[data-motion="off"] #loader{display:none}
+html[data-motion="off"] .rv,html[data-motion="off"] .rv-l,html[data-motion="off"] .rv-r,html[data-motion="off"] .rv-z,html[data-motion="off"] .slide .wrap>*{opacity:1;transform:none;transition:none}
+html[data-motion="off"] .split .w>span{transform:none;transition:none}
+html[data-motion="off"] .view:not(.hidden){animation:none}
+html[data-motion="off"] .slide,html[data-motion="off"] .slide .media,html[data-motion="off"] .btn,html[data-motion="off"] .pack,html[data-motion="off"] .wpanel,html[data-motion="off"] .doc,html[data-motion="off"] .vsc,html[data-motion="off"] .mline{transition:none}
+html[data-motion="off"] .dots button.on i,html[data-motion="off"] .tab.on i{animation:none;width:100%}
+html[data-motion="off"] .scroll-hint,html[data-motion="off"] .mtrack,html[data-motion="off"] .mitem.in .n{animation:none}
+html[data-motion="off"] .mline{width:2.8rem}
 
 /* ===== COUCHE DYNAMISME ===== */
 #glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,rgba(251,146,60,.17),rgba(96,165,250,.06) 45%,transparent 70%);mix-blend-mode:screen;display:none;will-change:transform}
@@ -361,13 +367,13 @@ footer .wrap{display:grid;gap:1.5rem}
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div><span>Elikya Énergies</span><i></i></div></div>
+<div id="loader" aria-hidden="true"><div style="text-align:center"><img src="logo-elikia.png" alt="" style="height:5.5rem;width:5.5rem;object-fit:contain;margin:0 auto .9rem;border-radius:50%;background:#fff;padding:6px" onerror="this.style.display='none'"><span>Elikia Énergies</span><i></i></div></div>
 <noscript><p style="padding:1rem;text-align:center">Ce site nécessite JavaScript pour s'afficher.</p></noscript>
 <div id="prog"></div>
 
 <header id="top">
   <div class="wrap bar">
-    <a href="#accueil" class="brand"><img src="logo-elikya.png" alt="" onerror="this.style.display='none'" /><span>Elikya Énergies</span></a>
+    <a href="#accueil" class="brand"><img src="logo-elikia.png" alt="Logo Elikia Énergies" onerror="this.style.display='none'" /><span>Elikia Énergies</span></a>
     <nav class="topnav" id="topnav" aria-label="Navigation principale">
       <a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a>
     </nav>
@@ -387,7 +393,7 @@ footer .wrap{display:grid;gap:1.5rem}
 
   <section class="sec paper" id="sec-valeurs">
     <div class="wrap center">
-      <p class="eyebrow rv">Elikya Énergies</p>
+      <p class="eyebrow rv">Elikia Énergies</p>
       <h2 class="big">Nos engagements</h2>
       <p class="lead rv" style="--d:.16s">Nous posons des bornes de recharge, des panneaux solaires et de l'éclairage extérieur et d'entrepôts, puis nous assurons le suivi et la maintenance électrique des installations.</p>
       <div class="vgrid">
@@ -401,7 +407,7 @@ footer .wrap{display:grid;gap:1.5rem}
     <div class="wrap center">
       <p class="eyebrow rv">Nos pôles</p>
       <h2 class="big">Quatre pôles, un seul interlocuteur</h2>
-      <p class="lead rv" style="--d:.16s">Du pack résidentiel aux grosses bornes sur étude, de l'éclairage à la maintenance.</p>
+      <p class="lead rv" style="--d:.16s">Du pack résidentiel aux bornes de forte capacité sur étude, de l'éclairage à la maintenance.</p>
       <div class="tabs rv" style="text-align:left;--d:.2s"><div class="tablist" id="tablist" role="tablist"></div><div class="tpanels" id="tpanels"></div></div>
     </div>
   </section>
@@ -429,7 +435,7 @@ footer .wrap{display:grid;gap:1.5rem}
   <section class="sec paper" id="sec-chiffres">
     <div class="wrap center">
       <p class="eyebrow rv">En bref</p>
-      <h2 class="big">Du pack résidentiel aux grosses bornes sur étude.</h2>
+      <h2 class="big">Du pack résidentiel aux bornes de forte capacité sur étude.</h2>
       <div class="nums" id="nums"></div>
       <div class="scenes rv"><span>Votre maison</span><span>Votre commerce</span><span>Votre parking</span><span>Vos voies et vos quais</span></div>
     </div>
@@ -449,7 +455,7 @@ footer .wrap{display:grid;gap:1.5rem}
     <div class="wrap center">
       <p class="eyebrow rv">Bornes de recharge</p>
       <h2 class="big">Deux façons d'équiper votre site</h2>
-      <p class="lead rv" style="--d:.16s">Le pack P1 est une borne résidentielle avec 5 m de câble offerts. Les packs P2 et P3 sont de plus grosses bornes pour sites à forte fréquentation, sur étude puis sur devis.</p>
+      <p class="lead rv" style="--d:.16s">Le pack P1 est une borne résidentielle avec 5 m de câble offerts. Les packs P2 et P3 sont des bornes de recharge de plus forte capacité, destinées aux sites à forte fréquentation, sur étude puis sur devis.</p>
       <div class="vs" id="vs"></div>
       <div class="icons3" id="ico-vs"></div>
       <div class="actions rv" style="margin-top:2.5rem;justify-content:center"><a class="btn main" href="#packs">Voir les packs</a><a class="btn" href="#devis">Demander un devis</a></div>
@@ -509,7 +515,7 @@ footer .wrap{display:grid;gap:1.5rem}
     <a class="btn sm back" href="#accueil">← Retour à l'accueil</a>
     <p class="eyebrow">Bornes de recharge</p>
     <h2 class="big">Packs P1, P2 et P3</h2>
-    <p class="lead">Le pack P1 est une borne résidentielle avec 5 m de câble offerts. Les packs P2 et P3 sont de plus grosses bornes pour sites à forte fréquentation, sur étude puis sur devis.</p>
+    <p class="lead">Le pack P1 est une borne résidentielle avec 5 m de câble offerts. Les packs P2 et P3 sont des bornes de recharge de plus forte capacité, destinées aux sites à forte fréquentation, sur étude puis sur devis.</p>
     <div class="finder">
       <h3>Quel pack pour mon site ?</h3>
       <div class="choices" id="choices" role="group" aria-label="Type de site"></div>
@@ -548,7 +554,7 @@ footer .wrap{display:grid;gap:1.5rem}
             <div id="secteur-wrap" class="hidden"><label class="l" for="secteur-select">Secteur souhaité *</label><select id="secteur-select" name="secteur_souhaite"></select></div>
           </div>
           <div><label class="l" for="a-msg">Expérience et habilitations</label><textarea id="a-msg" name="message" rows="3"></textarea></div>
-          <label class="consent"><input type="checkbox" id="consent-job" required /><span>J'accepte que Elikya Énergies traite ma candidature selon les <a href="#mentions">mentions légales</a>. *</span></label>
+          <label class="consent"><input type="checkbox" id="consent-job" required /><span>J'accepte que Elikia Énergies traite ma candidature selon les <a href="#mentions">mentions légales</a>. *</span></label>
           <button type="submit" class="btn main full">Envoyer ma candidature</button>
           <div id="application-feedback" class="fb hidden" role="status"></div>
         </form>
@@ -588,8 +594,8 @@ footer .wrap{display:grid;gap:1.5rem}
             <div id="bornes-pack-wrapper"><label class="l" for="pack-select">Pack borne</label>
               <select id="pack-select" name="pack_residentiel">
                 <option value="Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)">Pack P1 : borne résidentielle</option>
-                <option value="Pack P2 : grosse borne (sur étude et devis)">Pack P2 : grosse borne (sur étude)</option>
-                <option value="Pack P3 : grosse borne (sur étude et devis)">Pack P3 : grosse borne (sur étude)</option>
+                <option value="Pack P2 : borne de forte capacité (sur étude et devis)">Pack P2 : borne de forte capacité (sur étude)</option>
+                <option value="Pack P3 : borne de forte capacité (sur étude et devis)">Pack P3 : borne de forte capacité (sur étude)</option>
               </select></div>
           </div>
           <div id="etude-note" class="study-note hidden">Pour cette borne, nous étudions d'abord votre site. Décrivez le lieu, le nombre de places et la puissance disponible si vous la connaissez.</div>
@@ -605,7 +611,7 @@ footer .wrap{display:grid;gap:1.5rem}
           </div>
           <div><label class="l" for="quote-message-textarea">Détails du projet *</label>
             <textarea id="quote-message-textarea" name="message" rows="4" required placeholder="Votre besoin, l'adresse du chantier, la distance de câble estimée."></textarea></div>
-          <label class="consent"><input type="checkbox" id="consent-quote" required /><span>J'accepte le traitement de ma demande par Elikya Énergies conformément aux <a href="#mentions">mentions légales</a>. *</span></label>
+          <label class="consent"><input type="checkbox" id="consent-quote" required /><span>J'accepte le traitement de ma demande par Elikia Énergies conformément aux <a href="#mentions">mentions légales</a>. *</span></label>
           <button type="submit" class="btn main full">Envoyer ma demande de devis</button>
           <div id="quote-feedback" class="fb hidden" role="status"></div>
         </form>
@@ -640,9 +646,9 @@ footer .wrap{display:grid;gap:1.5rem}
 
 <footer id="site-footer">
   <div class="wrap">
-    <div><strong style="color:#fff;font-size:1rem">Elikya Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
+    <div><strong style="color:#fff;font-size:1rem">Elikia Énergies</strong><br />Bornes, panneaux solaires, éclairage extérieur et d'entrepôts, maintenance électrique.</div>
     <div class="flinks"><a href="#bornes">Bornes</a><a href="#solaire">Solaire</a><a href="#eclairage">Éclairage</a><a href="#maintenance">Maintenance</a><a href="#packs">Packs</a><a href="#emploi">Emploi</a><a href="#sec-faq">Questions fréquentes</a><a href="#contact">Contactez-nous</a></div>
-    <div class="footer-meta"><a href="#mentions">Mentions légales</a><span>© <span id="year"></span> Elikya Énergies. Tous droits réservés.</span></div>
+    <div class="footer-meta"><a href="#mentions">Mentions légales</a><button type="button" id="motion-btn" class="btn sm"></button><span>© <span id="year"></span> Elikia Énergies. Tous droits réservés.</span></div>
   </div>
 </footer>
 <a id="fab" class="btn main sm" href="#devis">Demander un devis</a>
@@ -661,6 +667,7 @@ const SITE_CONFIG = {
 };
 
 // ===== PHOTOS : à déposer à la RACINE du dépôt GitHub (à côté de index.html), avec exactement ces noms =====
+// Le logo « logo-elikia.png » sert aussi d'icône d'onglet et d'aperçu de partage.
 // Si un fichier manque, une illustration dessinée s'affiche à la place (jamais d'icône cassée).
 const IMAGES = {
   'hero-bornes': 'hero-bornes.jpg', 'hero-solaire': 'hero-solaire.jpg', 'hero-eclairage': 'hero-eclairage.jpg', 'hero-maintenance': 'hero-maintenance.jpg',
@@ -701,19 +708,21 @@ const SCENES = {
   emploi: () => franceMap(),
   devis: () => `<rect width='800' height='600' fill='#f4efe6'/><rect x='110' y='95' width='580' height='390' rx='8' fill='#fffdf9' stroke='#2b3440' stroke-width='4'/><path d='M320 125 L395 150 L455 210 L535 235 L565 305 L515 385 L445 435 L355 450 L275 415 L220 350 L245 275 L285 205 Z' fill='#e6dfd1' stroke='#2b3440' stroke-width='3'/><circle cx='390' cy='240' r='7' fill='${AC}'/><circle cx='315' cy='315' r='6' fill='#2b3440'/><circle cx='475' cy='325' r='6' fill='#2b3440'/><path d='M530 465A85 72 0 0 1 700 465Z' fill='#f2c200' stroke='#b48200' stroke-width='3'/><rect x='510' y='461' width='210' height='16' rx='8' fill='#d9a800'/>`
 };
-// Affiche l'illustration, puis la photo par-dessus si le fichier existe (essaie aussi .jpeg, .png, .webp)
+// Affiche l'illustration, puis la photo par-dessus si le fichier existe (essaie aussi .jpeg, .png, .webp et les extensions en majuscules)
 function media(scene, imgKey, alt) {
   const d = document.createElement('div');
   d.className = 'media'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', alt);
   d.innerHTML = `<svg viewBox='0 0 800 600' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>${SCENES[scene]()}</svg>`;
   const src = IMAGES[imgKey];
   if (src) {
-    const base = src.replace(/\.(jpe?g|png|webp)$/i, ''), exts = ['jpg', 'jpeg', 'png', 'webp']; let i = 0;
-    const img = new Image(); img.alt = ''; img.style.opacity = '0';
-    img.loading = imgKey.startsWith('hero-') ? 'eager' : 'lazy';
+    const base = src.replace(/\.(jpe?g|png|webp)$/i, '');
+    const tries = [src, ...['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'].map((x) => base + '.' + x)].filter((v, i, a) => a.indexOf(v) === i);
+    let i = 0;
+    const img = new Image(); img.alt = ''; img.decoding = 'async'; img.style.opacity = '0';
+    img.loading = /^(hero-|who-|scenario-)/.test(imgKey) ? 'eager' : 'lazy';
     img.onload = () => { img.style.opacity = '1'; };
-    img.onerror = () => { if (i < exts.length) img.src = base + '.' + exts[i++]; else img.remove(); };
-    img.src = src; d.appendChild(img);
+    img.onerror = () => { i++; if (i < tries.length) img.src = tries[i]; else img.remove(); };
+    img.src = tries[0]; d.appendChild(img);
   }
   return d;
 }
@@ -735,7 +744,7 @@ const ic = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 // ===== Contenu =====
 const POLES = [
-  { id:'bornes', service:'Bornes électriques', label:'Pôle bornes', titre:'Bornes de recharge pour véhicules électriques', hero:'Bornes de recharge.', accroche:'Du pack résidentiel aux grosses bornes sur étude.',
+  { id:'bornes', service:'Bornes électriques', label:'Pôle bornes', titre:'Bornes de recharge pour véhicules électriques', hero:'Bornes de recharge.', accroche:'Du pack résidentiel aux bornes de forte capacité sur étude.',
     alt:'Borne de recharge branchée à une voiture électrique', pour:['Particuliers','Commerces','Parkings d\'entreprise'],
     points:['Pack P1 résidentiel avec différentiel, disjoncteur et 5 m de câble offerts','Packs P2 et P3 pour sites à forte fréquentation : étude préalable puis devis','Pose avec protection électrique dédiée'] },
   { id:'solaire', service:'Panneaux solaires', label:'Pôle solaire', titre:'Panneaux solaires photovoltaïques', hero:'Énergie solaire.', accroche:'Dimensionnement et pose pour toitures et sites d\'activité.',
@@ -754,19 +763,19 @@ const PACK_ITEMS = [
     value:'Pack P1 : borne résidentielle (différentiel, disjoncteur et 5 m de câble offerts)' },
   { key:'P2', tag:'Sur étude et devis', scene:'p2', img:'pack-p2', alt:'Borne de recharge extérieure pour commerce ou site d\'entreprise',
     desc:'Borne de plus forte capacité pour supermarché, commerce ou site d\'entreprise. Installation sur étude de votre site, puis devis.', cta:'Demander une étude et un devis', study:true,
-    value:'Pack P2 : grosse borne (sur étude et devis)' },
+    value:'Pack P2 : borne de forte capacité (sur étude et devis)' },
   { key:'P3', tag:'Sur étude et devis', scene:'p3', img:'pack-p3', alt:'Voiture en charge sur un parking avec d\'autres véhicules',
     desc:'Plusieurs bornes de forte capacité pour grands parkings et sites multi-véhicules. Installation sur étude de votre site, puis devis.', cta:'Demander une étude et un devis', study:true,
-    value:'Pack P3 : grosse borne (sur étude et devis)' }
+    value:'Pack P3 : borne de forte capacité (sur étude et devis)' }
 ];
 const FINDER = [['Ma maison ou mon garage','P1'],['Un commerce ou un supermarché','P2'],['Un grand parking ou plusieurs bornes','P3']];
 const CLAIMS = [
   ['Pour les particuliers','Pack P1 : borne résidentielle','Différentiel, disjoncteur et 5 m de câble offerts.'],
-  ['Pour les sites à forte fréquentation','Packs P2 et P3 : grosses bornes','Étude de votre site, puis devis.']
+  ['Pour les sites à forte fréquentation','Packs P2 et P3 : bornes de forte capacité','Étude de votre site, puis devis.']
 ];
 const VALUES = [
   ['OFFRE','01','5 m de câble offerts sur le pack P1','Pour les bornes résidentielles, le différentiel, le disjoncteur et 5 m de câble sont offerts.'],
-  ['SUR MESURE','02','Des grosses bornes sur étude','Pour les supermarchés et grands sites, nous étudions votre site puis établissons un devis.'],
+  ['SUR MESURE','02','Des bornes de forte capacité, étudiées sur site','Pour les surfaces commerciales et les sites de grande envergure, nous procédons à une étude préalable du site, puis nous établissons un devis.'],
   ['COUVERTURE','03','Partout en France','Interventions partout en France.'],
   ['SUIVI','04','De l\'installation au suivi','Nous posons, puis nous vérifions, dépannons et entretenons.']
 ];
@@ -825,7 +834,15 @@ const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Animations ACTIVES par défaut sur tous les appareils ; le visiteur peut les couper avec le bouton du pied de page
+let motionPref = null; try { motionPref = localStorage.getItem('motion'); } catch (e) {}
+const reduced = motionPref === 'off';
+document.documentElement.dataset.motion = reduced ? 'off' : 'on';
+const motionBtn = $('motion-btn');
+motionBtn.textContent = reduced ? 'Animations : désactivées' : 'Animations : activées';
+motionBtn.addEventListener('click', () => { try { localStorage.setItem('motion', reduced ? 'on' : 'off'); } catch (e) {} location.reload(); });
+
 const fine = matchMedia('(pointer: fine)').matches;
 const stag = (n, i, base) => { n.style.setProperty('--d', ((base || 0) + i * .1) + 's'); return n; };
 $('year').textContent = new Date().getFullYear();
@@ -969,7 +986,7 @@ iconItems($('ico-ecl'), ICO_ECL); iconItems($('ico-mnt'), ICO_MNT); iconItems($(
 $('sec-eclairage').insertBefore(media('eclairage', 'bg-eclairage', 'Éclairage extérieur'), $('sec-eclairage').firstChild);
 $('sec-maintenance').insertBefore(media('maintenance', 'bg-maintenance', 'Technicien devant une installation électrique'), $('sec-maintenance').firstChild);
 [['p1', 'pack-p1', 'Pour les particuliers', 'Borne résidentielle', 'Offerts : différentiel, disjoncteur et 5 m de câble.', 'P1', 'Choisir ce pack', 'rv-l'],
- ['p2', 'pack-p2', 'Pour les sites à forte fréquentation', 'Grosses bornes sur étude', 'Supermarché, commerce, grand parking : étude de votre site, puis devis.', 'P2', 'Demander une étude et un devis', 'rv-r']].forEach(([sc, key, small, h, p, pk, cta, anim]) => {
+ ['p2', 'pack-p2', 'Pour les sites à forte fréquentation', 'Bornes de forte capacité, sur étude', 'Supermarché, commerce, grand parking : étude de votre site, puis devis.', 'P2', 'Demander une étude et un devis', 'rv-r']].forEach(([sc, key, small, h, p, pk, cta, anim]) => {
   const it = PACK_ITEMS.find((x) => x.key === pk);
   const w = el('div', 'vsw ' + anim), c = el('div', 'vsc'), m = el('div', 'vsm'); m.appendChild(media(sc, key, it.alt));
   const b = el('div', 'vsb', `<small>${small}</small><h3>${h}</h3><p>${p}</p>`);
@@ -1066,7 +1083,7 @@ posteSelect.addEventListener('change', syncSecteur); syncSecteur();
 
 // ===== Mentions légales =====
 $('legal-body').innerHTML = `
-  <div><strong>Éditeur :</strong> ${SITE_CONFIG.raisonSociale || 'Elikya Énergies'} ${SITE_CONFIG.siret ? `— SIRET : ${SITE_CONFIG.siret}` : ''}</div>
+  <div><strong>Éditeur :</strong> ${SITE_CONFIG.raisonSociale || 'Elikia Énergies'} ${SITE_CONFIG.siret ? `— SIRET : ${SITE_CONFIG.siret}` : ''}</div>
   ${SITE_CONFIG.adresse ? `<div><strong>Adresse :</strong> ${SITE_CONFIG.adresse}</div>` : ''}
   ${SITE_CONFIG.directeurPublication ? `<div><strong>Directeur de la publication :</strong> ${SITE_CONFIG.directeurPublication}</div>` : ''}
   ${SITE_CONFIG.email ? `<div><strong>Contact :</strong> ${SITE_CONFIG.email}</div>` : ''}
@@ -1283,7 +1300,7 @@ $('application-form').addEventListener('submit', async (e) => {
     before.parentNode.insertBefore(d, before); BW.push({ d, s: d.firstChild, dir });
   }
   bigword($('sec-methode'), 'Énergie &nbsp;·&nbsp; Recharge &nbsp;·&nbsp; Solaire &nbsp;·&nbsp; Lumière &nbsp;·&nbsp; Maintenance', false, 1);
-  bigword($('sec-chiffres'), 'Elikya Énergies &nbsp;·&nbsp; Partout en France &nbsp;·&nbsp; Elikya Énergies', true, -1);
+  bigword($('sec-chiffres'), 'Elikia Énergies &nbsp;·&nbsp; Partout en France &nbsp;·&nbsp; Elikia Énergies', true, -1);
 
   // 5) « Nos pôles » : la section reste fixe et change de pôle en défilant (ordinateur)
   const pol = $('sec-poles'); let pinOn = false;
